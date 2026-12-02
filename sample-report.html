@@ -559,10 +559,14 @@
   if (!nav) return;
   var bar = document.createElement('div');
   bar.className = 'parts-bar';
-  bar.innerHTML = '<div class="wrap"></div>';
+  // Same pieces as the site header, compacted: logo mark, the report's
+  // tabs, and the primary button.
+  bar.innerHTML = '<div class="wrap"><a class="parts-home" href="/" aria-label="Codestroller home"><img src="/assets/mark.svg" alt="" width="32" height="32"></a></div>';
   var copy = nav.cloneNode(true);
   copy.setAttribute('aria-label', 'Report parts (pinned)');
   bar.firstChild.appendChild(copy);
+  var cta = document.querySelector('.site-head .nav-end .btn');
+  if (cta) { cta = cta.cloneNode(true); cta.classList.add('parts-cta'); bar.firstChild.appendChild(cta); }
   document.body.appendChild(bar);
   var ids = ['evaluation', 'graded', 'alternatives', 'wireframe'];
   var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
