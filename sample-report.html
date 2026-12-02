@@ -134,7 +134,7 @@
   .r-download { gap: 10px; white-space: nowrap; }
   .r-dl-meta { font-size: 0.8125rem; color: var(--muted); padding-left: 10px; border-left: 1px solid var(--hair); }
   @media print {
-    @page { size: A4; margin: 14mm 12mm; }
+    @page { size: letter; margin: 0.55in 0.5in; }
     html, body, main { background: #fff !important; }
     .site-head, .site-foot, .parts-nav, .parts-bar, .closing, .r-download { display: none !important; }
     main { padding: 0 !important; }
@@ -180,6 +180,67 @@
   }
   @media (max-width: 520px) { .r-people { grid-template-columns: 1fr; } }
   @media print { .r-people { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } .verdict { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important; } }
+  /* Part 3: where they'd go instead. Only Larkspur & Fern is graded; alternatives get relative notes */
+  .alt-verdict { margin-top: 32px; background: var(--inverse); color: var(--on-inverse); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); font-family: var(--display); }
+  .alt-verdict .main { padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
+  .alt-verdict strong { font-size: 2rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+  .alt-verdict p { margin: 0; font-family: var(--read); font-size: 1.125rem; line-height: 1.5; color: #dce6d2; }
+  .alt-verdict .counts { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 24px 32px; border-left: 1px solid rgba(178,235,118,.25); font-size: 1rem; color: #dce6d2; }
+  .alt-verdict .counts span { margin: 0; padding: 0; }
+  .alt-verdict .counts b { display: block; font-family: var(--mono); font-size: 1.75rem; font-weight: 500; color: var(--lemon); }
+  .race { margin-top: 28px; box-shadow: var(--lift); }
+  .race-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid var(--edge); }
+  .race-h h3 { margin: 0; font-size: 1.375rem; font-weight: 600; }
+  .race-h span { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .ar-lane { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-bottom: 1px solid var(--edge); }
+  .ar-who { display: flex; gap: 12px; align-items: center; padding: 14px 20px; background: var(--paper); border-right: 1px solid var(--edge); font-family: var(--display); }
+  .ar-who img { width: 44px; height: 44px; background: var(--page); }
+  .ar-who b { display: block; font-size: 1.0625rem; font-weight: 600; }
+  .ar-who span { font-size: .9375rem; color: var(--muted); }
+  .ar-tracks { padding: 12px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .ar-trk { display: grid; grid-template-columns: 140px minmax(0, 1fr) 200px; gap: 14px; align-items: center; font-family: var(--display); }
+  .ar-trk .ar-site { font-size: .9375rem; font-weight: 600; }
+  .ar-trk.ar-them .ar-site { font-weight: 500; color: var(--muted); }
+  .ar-steps { display: flex; flex-wrap: wrap; gap: 3px; }
+  .ar-steps i { width: 22px; height: 14px; background: var(--forest); }
+  .ar-trk.ar-them .ar-steps i { background: var(--page); box-shadow: inset 0 0 0 1.5px var(--olive); }
+  .ar-steps i.x { background: #b4532f; position: relative; }
+  .ar-steps i.x::after { content: ""; position: absolute; inset: 6px 4px; background: #fff; }
+  .ar-trk .ar-end { font-size: .9375rem; line-height: 1.3; color: var(--text-2); }
+  .ar-trk .ar-end.ar-ok { color: var(--olive); font-weight: 600; }
+  .ar-trk .ar-end.ar-bad { color: #b4532f; font-weight: 600; }
+  .race-key { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 12px 24px; font-family: var(--display); font-size: .9375rem; color: var(--muted); }
+  .race-key span { display: inline-flex; align-items: center; gap: 8px; }
+  .race-key i { width: 18px; height: 11px; display: inline-block; }
+  .alt-method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 28px; font-family: var(--display); }
+  .alt-method div { border-top: 2px solid var(--forest); padding-top: 12px; }
+  .alt-method h4 { margin: 0 0 4px; font-size: 1.0625rem; font-weight: 600; }
+  .alt-method p { margin: 0; font-family: var(--read); font-size: 1rem; line-height: 1.45; color: var(--text-2); }
+  .checked { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--hair); }
+  .checked small { display: block; font-family: var(--mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .checked b { display: block; font-size: 1.0625rem; font-weight: 600; }
+  .checked span { font-size: .9375rem; color: var(--muted); }
+  .lean { align-self: flex-start; font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; }
+  .lean.stay { background: var(--lemon); color: var(--forest); }
+  .lean.away { background: #fbede6; color: #b4532f; }
+  .watching { margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px 20px; border: 1px dashed var(--olive); }
+  .watching b { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--olive); }
+  .watching p { margin: 0; font-family: var(--read); font-size: 1.0625rem; line-height: 1.45; color: var(--text-2); }
+  @media (max-width: 860px) {
+    .alt-verdict { grid-template-columns: 1fr; }
+    .alt-verdict .counts { border-left: 0; border-top: 1px solid rgba(178,235,118,.25); flex-direction: row; flex-wrap: wrap; gap: 12px 28px; }
+    .ar-lane { grid-template-columns: 1fr; }
+    .ar-who { border-right: 0; border-bottom: 1px solid var(--edge); }
+    .ar-trk { grid-template-columns: 110px minmax(0, 1fr); }
+    .ar-trk .ar-end { grid-column: 2; }
+    .alt-method, .watching { grid-template-columns: 1fr; }
+    .race-h span { display: none; }
+  }
+  @media print {
+    .alt-verdict { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important; }
+    .ar-lane, .race, .alt-verdict, .watching { break-inside: avoid; }
+    .alt-method { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  }
   /* Shop photo header, caption set in the shop's own old-style serif */
   .r-photo { position: relative; margin: 0; aspect-ratio: 4.6 / 1; min-height: 180px; overflow: hidden; background: var(--paper); }
   .r-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; display: block; }
@@ -215,8 +276,8 @@
     <div class="r-top"><span class="r-kicker">Sample report</span><a class="btn btn-line btn-sm r-download" data-lead-pdf href="/assets/codestroller-sample-report.pdf" download="Codestroller sample report - Larkspur and Fern.pdf" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Sample Report<span class="r-dl-meta">PDF</span></a></div>
     <figure class="r-photo"><img src="/assets/larkspur-shop.jpg" alt="Inside Larkspur &amp; Fern: bouquets on a long wooden display, a card station and tall front windows" width="980" height="612"><figcaption>Larkspur &amp; Fern · 41 Hollis Street</figcaption></figure>
     <h1><span>Larkspur &amp; Fern,</span><span>as its customers see it</span></h1>
-    <div class="r-meta"><span><b>Site</b> codestroller.com/demo/larkspur-and-fern</span><span><b>Benchmark</b> Bloom Street Flowers</span><span><b>Walked</b> 13 November 2026</span></div>
-    <p class="r-fiction">Larkspur &amp; Fern is a fictional neighbourhood florist we built to show Codestroller at work, and Bloom Street Flowers is its fictional competitor. Everything below comes from a real Codestroll of those two sites: the grades, the customers’ own words, the measurements and the wireframes.</p>
+    <div class="r-meta"><span><b>Site</b> codestroller.com/demo/larkspur-and-fern</span><span><b>Benchmark</b> Bloom Street Flowers</span><span><b>Also checked</b> Petal &amp; Post, The Stem Room</span><span><b>Walked</b> 13 November 2026</span></div>
+    <p class="r-fiction">Larkspur &amp; Fern is a fictional neighbourhood florist we built to show Codestroller at work, and Bloom Street Flowers, Petal &amp; Post and The Stem Room are its fictional competitors. Everything below comes from a real Codestroll of those sites: the grades, the customers’ own words, the measurements and the wireframes.</p>
 
     <div class="r-sum">
       <div class="verdict">
@@ -232,7 +293,7 @@
         <a class="r-person" href="#agent"><span class="preview-tag">New · Agent check</span><div class="person-top"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="pgrade f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Order a bouquet for today and send a wedding enquiry, with no person clicking.</span></a>
       </div>
     </div>
-    <nav class="parts-nav" aria-label="In this report"><span class="parts-k">In this report</span><a href="#evaluation">1 · Evaluation</a><a href="#graded">2 · Graded report</a><a href="#wireframe">3 · Wireframes</a></nav>
+    <nav class="parts-nav" aria-label="In this report"><span class="parts-k">In this report</span><a href="#evaluation">1 · Evaluation</a><a href="#graded">2 · Graded report</a><a href="#alternatives">3 · Where they’d go</a><a href="#wireframe">4 · Wireframes</a></nav>
   </div>
 </section>
 
@@ -339,9 +400,68 @@
   </div>
 </section>
 
-<section class="band" id="wireframe" aria-labelledby="wf-title">
+<section class="band" id="alternatives" aria-labelledby="alt-title">
   <div class="wrap">
     <span class="r-kicker">Part 3</span>
+    <h2 id="alt-title"><span>Where they’d go</span><span>instead</span></h2>
+    <p class="part-intro">Real customers rarely buy from the first site they open. So after each visit, Maya, Derek and Elena did what they would do next: they checked one alternative with the same goal. Only Larkspur &amp; Fern is graded; the alternatives get notes on what was easier there.</p>
+
+    <div class="alt-verdict">
+      <div class="main"><span class="r-kicker" style="color:var(--lemon)">Verdict</span><strong>Two of three would leave, both for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. Neither alternative offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
+      <div class="counts"><span><b>1</b>stayed with Larkspur &amp; Fern</span><span><b>2</b>leaning to an alternative</span><span><b>3</b>fixes, all copy, layout or the cart</span></div>
+    </div>
+
+    <div class="race">
+      <div class="race-h"><h3>Steps to the same answer</h3><span>Same goal · same day</span></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/maya.png" alt="" width="44" height="44"><div><b>Maya</b><span>Story and address</span></div></div>
+          <div class="ar-tracks"><div class="ar-trk"><span class="ar-site">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="3 steps"><i></i><i></i><i></i></span><span class="ar-end ar-ok">3 steps · Got her answer</span></div><div class="ar-trk ar-them"><span class="ar-site">Bloom Street</span><span class="ar-steps" aria-label="1 steps"><i></i></span><span class="ar-end ">1 step · Hours fast, no story</span></div></div></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/derek.png" alt="" width="44" height="44"><div><b>Derek</b><span>Same-day delivery</span></div></div>
+          <div class="ar-tracks"><div class="ar-trk"><span class="ar-site">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Wrong bouquet at checkout</span></div><div class="ar-trk ar-them"><span class="ar-site">Petal &amp; Post</span><span class="ar-steps" aria-label="4 steps"><i></i><i></i><i></i><i></i></span><span class="ar-end ar-ok">4 steps · Ordered in 4 steps</span></div></div></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/elena.png" alt="" width="44" height="44"><div><b>Elena</b><span>Wedding pricing</span></div></div>
+          <div class="ar-tracks"><div class="ar-trk"><span class="ar-site">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Stopped at a contact form</span></div><div class="ar-trk ar-them"><span class="ar-site">The Stem Room</span><span class="ar-steps" aria-label="3 steps"><i></i><i></i><i></i></span><span class="ar-end ar-ok">3 steps · Booked a call</span></div></div></div>
+      <div class="race-key"><span><i style="background:var(--forest)"></i>A step on Larkspur &amp; Fern</span><span><i style="background:var(--page);box-shadow:inset 0 0 0 1.5px var(--olive)"></i>A step on the alternative</span><span><i style="background:#b4532f"></i>Where they stopped</span></div>
+    </div>
+
+    <div class="alt-method">
+      <div><h4>Only you are graded</h4><p>Alternatives get no score, only notes on what was easier there, so the focus stays on what you can change.</p></div>
+      <div><h4>One alternative each</h4><p>You name up to three at sign-up, or we suggest them from your category and area.</p></div>
+      <div><h4>Measured, not opinion</h4><p>Steps are clicks and page loads in a real browser, on the same day, with the same goal.</p></div>
+    </div>
+
+    <div class="visits">
+      <article class="visit" id="maya-alt">
+        <div class="visit-side"><img src="/assets/maya.png" alt="" width="72" height="72"><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="lean stay">Stayed with you</span><div class="checked"><small>Checked instead</small><b>Bloom Street Flowers</b><span>The competitor nearest the shop</span></div></div>
+        <div class="visit-main">
+          <blockquote class="quote">“Bloom Street had the hours right up front, which was nice. But it felt like any flower shop. Larkspur &amp; Fern felt like neighbours. I’d still go there.”</blockquote>
+          <div class="wf"><div><h4>Easier there</h4><ul><li>Today’s hours on the home page, no clicks needed.</li><li>Address and map pinned in the header.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your About page tells a real story, with a 2014 start and a street address.</li><li>Photos of the actual shop, not stock images.</li></ul></div></div>
+          <p class="fix"><b>The fix:</b> add “Open today” hours to the home page. Maya stays either way; this just saves her two clicks.</p>
+        </div>
+      </article>
+      <article class="visit" id="derek-alt">
+        <div class="visit-side"><img src="/assets/derek.png" alt="" width="72" height="72"><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="lean away">Leaning to Petal &amp; Post</span><div class="checked"><small>Checked instead</small><b>Petal &amp; Post</b><span>Delivery-only florist, citywide</span></div></div>
+        <div class="visit-main">
+          <blockquote class="quote">“I just needed to know it would arrive today, and that it was the bouquet I picked. Petal &amp; Post said “order by 2pm” before I’d even scrolled, and the cart showed exactly what I chose. I’d have ordered there.”</blockquote>
+          <div class="wf"><div><h4>Easier there</h4><ul><li>“Order by 2pm for today” in the first screen.</li><li>Prices and Add to cart on every bouquet, and a cart that kept his pick.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your 1pm cutoff works; it just needs saying where people choose.</li><li>The Peony Garden was the bouquet he wanted.</li></ul></div></div>
+          <p class="fix"><b>The fix:</b> make the cart hold the chosen bouquet and count it, then put the 1pm cutoff on every bouquet page.</p>
+        </div>
+      </article>
+      <article class="visit" id="elena-alt">
+        <div class="visit-side"><img src="/assets/elena.png" alt="" width="72" height="72"><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="lean away">Leaning to The Stem Room</span><div class="checked"><small>Checked instead</small><b>The Stem Room</b><span>Events and weddings studio</span></div></div>
+        <div class="visit-main">
+          <blockquote class="quote">“Your wedding page is lovely, but I couldn’t tell if you were in our budget. The Stem Room said “from $2,400” and let us pick a time to talk.”</blockquote>
+          <div class="wf"><div><h4>Easier there</h4><ul><li>A “from” price beside each wedding package.</li><li>A calendar to book a 20-minute call instead of a form.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your wedding story is the warmer one; she saved two of your photos.</li><li>She was only lost at the last step.</li></ul></div></div>
+          <p class="fix"><b>The fix:</b> give a starting price on Weddings &amp; Events and swap “email us” for a booking link with a reply time.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="watching"><b>[ Watching ]</b><p>We re-walk these three alternatives with each monthly stroll. If Petal &amp; Post changes its delivery promise or The Stem Room adds something new, it shows up here first.</p></div>
+  </div>
+</section>
+
+<section class="band" id="wireframe" aria-labelledby="wf-title">
+  <div class="wrap">
+    <span class="r-kicker">Part 4</span>
     <h2 id="wf-title"><span>Wireframes of</span><span>a better site</span></h2>
     <p class="part-intro">Pages laid out again around the customers who struggled, using only facts already on Larkspur &amp; Fern’s site. Outlined in teal: what’s new.</p>
 
@@ -425,7 +545,7 @@
 </dialog>
 
 
-<footer class="site-foot"><div class="wrap"><div class="foot-base" style="margin-top:0"><span>© 2026 Noel Wiggins. All rights reserved.</span><span>Larkspur &amp; Fern and Bloom Street Flowers are fictional demo shops.</span></div></div></footer>
+<footer class="site-foot"><div class="wrap"><div class="foot-base" style="margin-top:0"><span>© 2026 Noel Wiggins. All rights reserved.</span><span>Larkspur &amp; Fern, Bloom Street Flowers, Petal &amp; Post and The Stem Room are fictional demo shops.</span></div></div></footer>
 <script>
 // Section tabs: once the report's own tab row scrolls away, a copy stays
 // pinned at the top, and the tab for the section on screen is highlighted.
@@ -439,7 +559,7 @@
   copy.setAttribute('aria-label', 'Report parts (pinned)');
   bar.firstChild.appendChild(copy);
   document.body.appendChild(bar);
-  var ids = ['evaluation', 'graded', 'wireframe'];
+  var ids = ['evaluation', 'graded', 'alternatives', 'wireframe'];
   var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   function mark(id) {
     document.querySelectorAll('.parts-nav a').forEach(function (a) {
