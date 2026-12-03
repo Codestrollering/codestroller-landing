@@ -189,6 +189,25 @@
   .alt-verdict .counts { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 24px 32px; border-left: 1px solid rgba(178,235,118,.25); font-size: 1rem; color: #dce6d2; }
   .alt-verdict .counts span { margin: 0; padding: 0; }
   .alt-verdict .counts b { display: block; font-family: var(--mono); font-size: 1.75rem; font-weight: 500; color: var(--lemon); }
+  /* worth borrowing: competitor screenshots with the idea marked */
+  .borrow { margin-top: 32px; }
+  .borrow-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .borrow-h h3 { margin: 0; font-size: 1.5rem; font-weight: 560; }
+  .borrow-h span { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .borrow-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .borrow-card { margin: 0; display: flex; flex-direction: column; background: var(--page); box-shadow: var(--lift); border-radius: 8px; overflow: hidden; }
+  .borrow-shot { position: relative; aspect-ratio: 8 / 3; overflow: hidden; border-bottom: 1px solid var(--edge); background: var(--paper); }
+  .borrow-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .borrow-shot .bmk { position: absolute; background: transparent !important; border: 2.5px solid #2F6B1F; border-radius: 6px; box-shadow: 0 0 0 2px rgba(178,235,118,.9); pointer-events: none; }
+  .borrow-card figcaption { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; font-family: var(--display); }
+  .borrow-card .who { display: flex; align-items: center; gap: 8px; font-size: .9375rem; color: var(--muted); }
+  .borrow-card .who img { width: 22px; height: 22px; }
+  .borrow-card b { font-size: 1.125rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .borrow-card p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--text-2); }
+  .borrow-card .you { font-size: .9375rem; color: var(--muted); }
+  .borrow-card .you strong { color: var(--ink); font-weight: 600; }
+  .borrow-note { margin: 14px 0 0; font-family: var(--display); font-size: .9375rem; color: var(--muted); }
+  @media (max-width: 900px) { .borrow-grid { grid-template-columns: 1fr; } }
   .race { margin-top: 28px; box-shadow: var(--lift); }
   .race-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid var(--edge); }
   .race-h h3 { margin: 0; font-size: 1.375rem; font-weight: 600; }
@@ -347,7 +366,7 @@
         <a class="r-person" href="#agent"><span class="preview-tag">New · Agent check</span><div class="person-top"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="pgrade f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Order a bouquet for today and send a wedding enquiry, with no person clicking.</span></a>
       </div>
     </div>
-    <nav class="parts-nav" aria-label="In this report"><span class="parts-k">In this report</span><a href="#evaluation">1 · Evaluation</a><a href="#graded">2 · Graded report</a><a href="#alternatives">3 · Where they’d go</a><a href="#wireframe">4 · Wireframes</a><a href="#handoff">5 · Dev handoff</a></nav>
+    <nav class="parts-nav" aria-label="In this report"><span class="parts-k">In this report</span><a href="#evaluation">1 · Evaluation</a><a href="#graded">2 · Graded report</a><a href="#alternatives">3 · Competitors</a><a href="#wireframe">4 · Wireframes</a><a href="#handoff">5 · Dev handoff</a></nav>
   </div>
 </section>
 
@@ -457,12 +476,32 @@
 <section class="band" id="alternatives" aria-labelledby="alt-title">
   <div class="wrap">
     <span class="r-kicker">Part 3</span>
-    <h2 id="alt-title"><span>Where they’d go</span><span>instead</span></h2>
+    <h2 id="alt-title"><span>How you stack up against</span><span>your competitors</span></h2>
     <p class="part-intro">Real customers rarely buy from the first site they open. So after each visit, Maya, Derek and Elena did what they would do next: they checked one alternative with the same goal. Only Larkspur &amp; Fern is graded; the alternatives get notes on what was easier there.</p>
 
     <div class="alt-verdict">
       <div class="main"><span class="r-kicker" style="color:var(--lemon)">Verdict</span><strong>Two of three would leave, both for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. Neither alternative offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
       <div class="counts"><span><b>1</b>stayed with Larkspur &amp; Fern</span><span><b>2</b>leaning to an alternative</span></div>
+    </div>
+
+
+    <div class="borrow" id="worth-borrowing">
+      <div class="borrow-h"><h3>Worth borrowing</h3><span>From the competitors’ own pages</span></div>
+      <div class="borrow-grid">
+        <figure class="borrow-card">
+          <div class="borrow-shot"><img src="/assets/compare-bloom-street.jpg" alt="Bloom Street Flowers’ home page, with “Open today 9am–7pm” in a bar across the top and the street address in the header" width="1600" height="600" loading="lazy"><span class="bmk" style="left:0.4%;top:0.7%;width:99.2%;height:16.4%"></span><span class="bmk" style="left:68.3%;top:22.4%;width:27.2%;height:16.7%"></span></div>
+          <figcaption><span class="who"><img src="/assets/logo-bloom-street.svg" alt="">Bloom Street Flowers · home page</span><b>Today’s hours and the address, before you scroll</b><p>Maya found both on the first screen. On Larkspur &amp; Fern she needed two clicks to reach them.</p><span class="you"><strong>For you:</strong> add an “Open today” line and the address to the top of the home page.</span></figcaption>
+        </figure>
+        <figure class="borrow-card">
+          <div class="borrow-shot"><img src="/assets/compare-petal-post.jpg" alt="Petal &amp; Post’s home page, with “Order by 2pm for delivery today” in a box above the bouquets, each with a price and an Add to cart button" width="1600" height="600" loading="lazy"><span class="bmk" style="left:4.5%;top:36%;width:91%;height:24.7%"></span></div>
+          <figcaption><span class="who"><img src="/assets/logo-petal-post.svg" alt="">Petal &amp; Post · home page</span><b>The same-day cutoff and fee, up front</b><p>Derek saw “order by 2pm” before he scrolled, and every bouquet had a price and Add to cart.</p><span class="you"><strong>For you:</strong> show the 1pm cutoff on the home page and every bouquet page, not only in the FAQ.</span></figcaption>
+        </figure>
+        <figure class="borrow-card">
+          <div class="borrow-shot"><img src="/assets/compare-stem-room.jpg" alt="The Stem Room’s wedding page, with a “from” price on each package and a panel to book a 20-minute call" width="1600" height="600" loading="lazy"><span class="bmk" style="left:3.1%;top:53.3%;width:26.3%;height:8.8%"></span><span class="bmk" style="left:63.9%;top:38.5%;width:34.8%;height:51.5%"></span></div>
+          <figcaption><span class="who"><img src="/assets/logo-stem-room-sm.svg" alt="">The Stem Room · wedding page</span><b>A starting price and a call you can book</b><p>Elena saw “from $2,400” and picked a time to talk, instead of sending an email and waiting.</p><span class="you"><strong>For you:</strong> add a starting price to Weddings &amp; Events and a booking link with a reply time.</span></figcaption>
+        </figure>
+      </div>
+      <p class="borrow-note">Screenshots of the fictional competitor sites, with the idea worth borrowing outlined.</p>
     </div>
 
     <div class="race">
