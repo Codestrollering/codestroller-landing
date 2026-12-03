@@ -48,15 +48,15 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-text">
-        <h1 id="hero-title" class="rot"><span class="sr">See your site the way your customers, and their AI assistants, do.</span><span class="rot-a" aria-hidden="true"><span>See your site</span><span>the way customers do<i class="rot-comma">,</i></span></span><span class="rot-b" aria-hidden="true"><span>and the way their</span><span>AI assistants do</span></span></h1>
-        <p class="lede">Three of your likely customers — one of them the customer worth most to you — and an AI agent walk your website in real browsers. You get back an evaluation against what they expect, a graded report on where your site fails and succeeds for each of them, and a wireframe of a better site.</p>
+        <h1 id="hero-title">See where customers and <span class="h1-agents">AI shoppers</span> get stuck on your site.</h1>
+        <p class="lede">Codestroller tests your live site in real browsers with three simulated customers, including the kind of customer your business most wants to reach, and an AI agent shopping on someone’s behalf. See where each gets stuck, what to fix first, and a wireframe showing how.</p>
         <form class="check" action="https://app.codestroller.com/stroll.html" method="get">
           <label for="site-url">Your website address</label>
           <div class="check-row">
-            <input id="site-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourshop.com" required>
+            <input id="site-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourshop.com" required aria-describedby="check-facts">
             <button class="btn btn-ink" type="submit">Check my website free</button>
           </div>
-          <ul class="facts" aria-label="What to expect"><li>First stroll free</li><li>About 15 minutes</li><li>Nothing to install</li></ul>
+          <p class="facts" id="check-facts">First test free · About 15 minutes · Nothing to install</p>
           <p class="note">Nothing on your site is changed. Works on any public website, including Shopify, Squarespace, Wix and WordPress.</p>
           <a class="alt" href="/sample-report.html">Or see a sample report first</a>
         </form>
@@ -65,17 +65,17 @@
         <div class="browser">
           <div class="browser-bar"><div class="dots" aria-hidden="true"><span></span><span></span><span></span></div><div class="addr">app.codestroller.com/stroll</div></div>
           <div class="preview">
-            <div class="preview-top"><div class="preview-grade small" aria-hidden="true">1/4</div><div><span class="preview-k">Larkspur &amp; Fern · sample report</span><strong>Not ready yet: one of four visitors got what they came for.</strong></div></div>
+            <div class="preview-top"><div class="preview-grade small" aria-hidden="true">1/4</div><div><span class="preview-k">Larkspur &amp; Fern · sample report</span><strong>Only one of four test visitors got what they came for.</strong></div></div>
             <ul class="preview-people">
-              <li><img src="/assets/maya.png" alt="" width="72" height="72"><span><strong>Maya</strong> · new to the neighbourhood</span><b class="pgrade a" aria-label="Grade A">A</b></li>
-              <li><img src="/assets/derek.png" alt="" width="72" height="72"><span><strong>Derek</strong> · needs flowers today</span><b class="pgrade" aria-label="Grade D">D</b></li>
-              <li><img src="/assets/elena.png" alt="" width="72" height="72"><span><strong>Elena</strong> · most valuable customer</span><b class="pgrade" aria-label="Grade D">D</b></li>
-              <li class="preview-agent"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span><strong>AI agent</strong> · shopping on someone’s behalf <em class="newpill">New</em></span><b class="pgrade f" aria-label="Grade F">F</b></li>
+              <li class="pv-key"><img src="/assets/elena.png" alt="" width="72" height="72"><span class="pv-text"><span class="pv-who"><strong>Elena</strong> <em class="pv-tag">Most valuable customer</em></span><span class="pv-goal">Wanted a rough price for wedding flowers</span><span class="pv-what">Found no prices anywhere, only a general contact form</span></span><b class="pgrade" aria-label="Grade D">D</b></li>
+              <li class="pv-key"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="pv-text"><span class="pv-who"><strong>AI agent</strong> <em class="pv-tag">Shopping for someone</em></span><span class="pv-goal">Tried to order the Peony Garden for today</span><span class="pv-what">Cart held a different bouquet, so it stalled</span></span><b class="pgrade f" aria-label="Grade F">F</b></li>
+              <li><img src="/assets/derek.png" alt="" width="72" height="72"><span class="pv-text"><span class="pv-who"><strong>Derek</strong></span><span class="pv-goal">Needed flowers today</span><span class="pv-what">Couldn’t confirm same-day delivery: the 1pm cutoff was hidden in a collapsed FAQ</span></span><b class="pgrade" aria-label="Grade D">D</b></li>
+              <li><img src="/assets/maya.png" alt="" width="72" height="72"><span class="pv-text"><span class="pv-who"><strong>Maya</strong></span><span class="pv-goal">New nearby, wanted the shop’s story and address</span><span class="pv-what">Found both in 3 steps; hours were only on Contact</span></span><b class="pgrade a" aria-label="Grade A">A</b></li>
             </ul>
-            <div class="preview-foot"><span>1 · Evaluation</span><span>2 · Graded report</span><span>3 · Wireframe</span></div>
+            <a class="btn btn-line pv-open" href="/sample-report.html">Open the full sample report</a>
           </div>
         </div>
-        <figcaption class="caption">From a real Codestroll of a fictional florist. <a href="/sample-report.html">Open the full report</a></figcaption>
+        <figcaption class="caption">From a real test of a fictional florist’s site.</figcaption>
       </figure>
     </div>
   </section>
