@@ -421,6 +421,18 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 #pricing .btn-line:hover::before { background: #fff; }
 #pricing + .band { border-top: 0; }
 
+/* The recommended plan is the one dark card on the panel, so it carries the eye:
+   forest with white type, a lemongrass price label and a lemongrass button. */
+.plan.rec { background: var(--forest) !important; color: #fff; }
+.plan.rec h3, .plan.rec .price b { color: #fff; }
+.plan.rec .for, .plan.rec li { color: #dfe9d4; }
+.plan.rec .price span, .plan.rec .plan-note { color: #b9c9a8; }
+.plan.rec .rec-label { color: var(--lemon); }
+.plan.rec ul { border-top-color: rgba(255,255,255,.18); }
+.plan.rec .plan-note a { color: var(--lemon); }
+.plan.rec .btn-ink { color: var(--ink); } .plan.rec .btn-ink::before { background: var(--lemon); }
+.plan.rec .btn-ink:hover { color: var(--ink); } .plan.rec .btn-ink:hover::before { background: #c4f290; }
+
 /* Report tabs: one nav system with the site header. Tabs read as a sub-nav
    (mono labels, no box until hovered); the current one is filled forest, like
    the primary button. Pinned, the bar carries the logo mark and the button. */
