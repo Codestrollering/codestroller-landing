@@ -508,3 +508,28 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
    On one row the input takes nearly all the spare width. */
 .check-row input { flex: 999 1 240px; }
 .check-row .btn { flex: 1 0 auto; justify-content: center; white-space: normal; text-align: center; padding-block: 10px; }
+
+/* worth borrowing: competitor screenshots with the idea marked */
+.borrow { margin-top: 32px; }
+.borrow-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.borrow-h h3 { margin: 0; font-size: 1.5rem; font-weight: 560; }
+.borrow-h span { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.borrow-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.borrow-card { margin: 0; display: flex; flex-direction: column; background: var(--page); box-shadow: var(--lift); border-radius: 8px; overflow: hidden; }
+.borrow-shot { position: relative; aspect-ratio: 8 / 3; overflow: hidden; border-bottom: 1px solid var(--edge); background: var(--paper); }
+.borrow-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.borrow-shot .bmk { position: absolute; background: transparent !important; border: 2.5px solid #2F6B1F; border-radius: 6px; box-shadow: 0 0 0 2px rgba(178,235,118,.9); pointer-events: none; }
+.borrow-card figcaption { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; font-family: var(--display); }
+.borrow-card .who { display: flex; align-items: center; gap: 8px; font-size: .9375rem; color: var(--muted); }
+.borrow-card .who img { width: 22px; height: 22px; }
+.borrow-card b { font-size: 1.125rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.borrow-card p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--text-2); }
+.borrow-card .you { font-size: .9375rem; color: var(--muted); }
+.borrow-card .you strong { color: var(--ink); font-weight: 600; }
+.borrow-note { margin: 14px 0 0; font-family: var(--display); font-size: .9375rem; color: var(--muted); }
+@media (max-width: 900px) { .borrow-grid { grid-template-columns: 1fr; } }
+/* home page: how you measure up to your competitors */
+.rivals .sec-head p { margin: 12px 0 0; max-width: 44ch; font-family: var(--display); font-size: 1.1875rem; line-height: 1.45; color: var(--text-2); }
+.rivals .borrow { margin-top: 36px; }
+.rivals .borrow-card .who { font-size: .875rem; }
+
