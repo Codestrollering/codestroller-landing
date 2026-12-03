@@ -42,7 +42,7 @@ h3 { font-weight: 560; letter-spacing: -0.015em; }
 .btn-line { color: var(--ink); box-shadow: none; } .btn-line::before { box-shadow: inset 0 0 0 1.5px var(--forest); background: transparent; } .btn-line:hover::before { background: var(--paper); }
 .btn-paper { color: var(--ink) !important; } .btn-paper::before { background: var(--lemon); } .btn-paper:hover::before { background: #c4f290; }
 .btn-line-inverse { box-shadow: none; } .btn-line-inverse::before { box-shadow: inset 0 0 0 1.5px var(--on-inverse); } .btn-line-inverse:hover::before { background: rgba(255,255,255,.08); }
-.check-row { box-shadow: 0 0 0 1.5px var(--forest); border-radius: 6px; overflow: hidden; }
+.check-row { box-shadow: 0 0 0 1.5px var(--forest); border-radius: 8px; overflow: hidden; }
 .check-row .btn { border-radius: 0; }
 .text-link::before { content: "▸ "; }
 
@@ -447,10 +447,7 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .parts-cta { flex: none; }
 @media (max-width: 900px) { .parts-cta { display: none !important; } .parts-home { padding-right: 12px; } .parts-bar .wrap { gap: 12px; } }
 
-/* Review fixes (2026-12-03): one button size family; the hero's joined
-   input + button uses the main CTA height and type, not a bigger one. */
-.check-row input { min-height: 52px; font-size: 1.0625rem; }
-.check-row .btn { min-height: 52px; padding: 0 24px; font-size: 0.9375rem; }
+/* Review fixes (2026-12-03) */
 /* "Still have a question?" sits at the end of the FAQ, not in its own band. */
 .faq-contact { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--hair); }
 .faq-contact h3 { margin: 0; font-family: var(--display); font-size: 1.75rem; font-weight: 560; letter-spacing: -0.02em; line-height: 1.15; }
