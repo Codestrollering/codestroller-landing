@@ -1,0 +1,6 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 640px; overflow: hidden; }
+body { font-family: "Work Sans", Arial, sans-serif; color: #222; background: #fff; }
+.hl { position: relative; outline: 3px solid #18280E; outline-offset: 6px; border-radius: 4px; box-shadow: 0 0 0 9px rgba(178,235,118,.55); }
+.hl-tag { position: absolute; z-index: 5; font: 600 15px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .04em; background: #B2EB76; color: #18280E; padding: 7px 10px; border-radius: 4px; white-space: nowrap; box-shadow: 0 0 0 2px #18280E; }
+.flowers { display: block; width: 100%; height: 100%; }

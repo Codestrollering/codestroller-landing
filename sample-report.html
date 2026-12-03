@@ -181,6 +181,27 @@
   }
   @media (max-width: 520px) { .r-people { grid-template-columns: 1fr; } }
   @media print { .r-people { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } .verdict { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) !important; } }
+  /* How you stack up: competitor screenshots with what to borrow */
+  .su-note { margin: 18px 0 0; max-width: 64ch; font-family: var(--display); font-size: 1rem; line-height: 1.5; color: var(--text-2); background: var(--paper); padding: 12px 16px; border-left: 3px solid var(--olive); }
+  .su-list { display: flex; flex-direction: column; gap: 28px; margin-top: 32px; }
+  .su { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: start; padding: 24px; background: var(--page); box-shadow: var(--lift); border-radius: 8px; }
+  .su-shot { margin: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--hair); }
+  .su-shot img { display: block; width: 100%; height: auto; }
+  .su-text { display: flex; flex-direction: column; gap: 12px; font-family: var(--display); }
+  .su-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 1.0625rem; }
+  .su-who > img { width: 32px; height: 32px; }
+  .su-pulled { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: .9375rem; color: #A2462B; font-weight: 500; }
+  .su-pulled.su-stayed { color: var(--olive); }
+  .su-pulled img { width: 28px; height: 28px; }
+  .su h3 { margin: 0; font-size: 1.375rem; line-height: 1.25; }
+  .su dl { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .su dl > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; }
+  .su dt { font-family: var(--mono); font-size: .875rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .su dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--text-2); }
+  .su-borrow { background: rgba(178,235,118,.22); margin: 2px -10px 0; padding: 10px; border-radius: 6px; }
+  .su-borrow dt { color: var(--forest); }
+  .su-borrow dd { color: var(--ink); font-weight: 500; }
+  @media (max-width: 860px) { .su { grid-template-columns: 1fr; padding: 16px; gap: 18px; } .su-pulled { margin-left: 0; flex-basis: 100%; } .su dl > div { grid-template-columns: 1fr; gap: 2px; } }
   /* Part 3: where they'd go instead. Only Larkspur & Fern is graded; alternatives get relative notes */
   .alt-verdict { margin-top: 32px; background: var(--inverse); color: var(--on-inverse); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); font-family: var(--display); }
   .alt-verdict .main { padding: 28px 32px; display: flex; flex-direction: column; gap: 12px; }
@@ -510,6 +531,53 @@
     </div>
 
     <div class="watching"><b>[ Watching ]</b><p>We re-check these three alternatives every month. If Petal &amp; Post changes its delivery promise or The Stem Room adds something new, it shows up here first.</p></div>
+  </div>
+</section>
+
+<section class="band" id="stack-up" aria-labelledby="stack-title">
+  <div class="wrap">
+    <span class="r-kicker">Part 3 · Competitors</span>
+    <h2 id="stack-title"><span>How you stack up</span><span>against your competitors</span></h2>
+    <p class="part-intro">Each competitor did one thing better at the moment a customer was deciding. Here is what that looked like on their site, and what to borrow. Larkspur &amp; Fern is still ahead on its story and real shop photos.</p>
+    <p class="su-note"><b>Illustrative screenshots.</b> Bloom Street Flowers, Petal &amp; Post and The Stem Room are fictional, so these pages are mock-ups drawn from the notes on each visit. In your report, they are screenshots of your real competitors’ sites.</p>
+    <div class="su-list">
+      <article class="su">
+        <figure class="su-shot"><a href="/assets/compete-stem.jpg" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/assets/compete-stem.jpg" alt="Mock-up of The Stem Room’s weddings page: “Weddings from $2,400”, three packages with starting prices, and a panel to book a 20-minute call by picking a day and time." width="1800" height="960" loading="lazy"></a></figure>
+        <div class="su-text">
+          <div class="su-who"><img src="/assets/logo-stem-room.svg" alt="" width="32" height="32"><b>The Stem Room</b><span class="su-pulled"><img src="/assets/elena.png" alt="" width="28" height="28">Pulled Elena, your most valuable customer</span></div>
+          <h3>A starting price for weddings, and a call you can book</h3>
+          <dl>
+            <div><dt>They do</dt><dd>“Weddings from $2,400” at the top, a “from” price on each package, and a calendar to book a 20-minute call.</dd></div>
+            <div><dt>You do</dt><dd>No prices or ranges anywhere, and only a general contact form with no reply time.</dd></div>
+            <div class="su-borrow"><dt>Borrow</dt><dd>Add “Weddings typically start from $[your price]” to Weddings &amp; Events, and a way to book a call or a form that says when you reply.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="su">
+        <figure class="su-shot"><a href="/assets/compete-petal.jpg" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/assets/compete-petal.jpg" alt="Mock-up of Petal &amp; Post’s home page: a blue bar reading “Order by 2pm for delivery today”, and bouquets each showing a price, Add to cart and “Arrives today”." width="1800" height="960" loading="lazy"></a></figure>
+        <div class="su-text">
+          <div class="su-who"><img src="/assets/logo-petal-post.svg" alt="" width="32" height="32"><b>Petal &amp; Post</b><span class="su-pulled"><img src="/assets/derek.png" alt="" width="28" height="28">Pulled Derek</span></div>
+          <h3>The same-day cutoff before you scroll</h3>
+          <dl>
+            <div><dt>They do</dt><dd>“Order by 2pm for today” in the first screen, and a price and Add to cart on every bouquet. The cart kept his pick.</dd></div>
+            <div><dt>You do</dt><dd>The 1pm cutoff sits in a collapsed FAQ on the delivery page, and the cart showed the wrong bouquet.</dd></div>
+            <div class="su-borrow"><dt>Borrow</dt><dd>Show “Order by 1pm for same-day delivery” on the home page and every bouquet, with the price beside Add to cart.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="su">
+        <figure class="su-shot"><a href="/assets/compete-bloom.jpg" target="_blank" rel="noopener" aria-label="Open the full-size screenshot"><img src="/assets/compete-bloom.jpg" alt="Mock-up of Bloom Street Flowers’ home page: a bar across the top with “Open today 9am to 6pm”, the street address, a map link and the phone number." width="1800" height="960" loading="lazy"></a></figure>
+        <div class="su-text">
+          <div class="su-who"><img src="/assets/logo-bloom-street.svg" alt="" width="32" height="32"><b>Bloom Street Flowers</b><span class="su-pulled su-stayed"><img src="/assets/maya.png" alt="" width="28" height="28">Maya stayed with you</span></div>
+          <h3>Today’s hours and a map, with no clicks</h3>
+          <dl>
+            <div><dt>They do</dt><dd>“Open today”, the address and a map link in a bar across the top of every page.</dd></div>
+            <div><dt>You do</dt><dd>Hours only on the Contact page. Your story and real shop photos won Maya over anyway.</dd></div>
+            <div class="su-borrow"><dt>Borrow</dt><dd>Put today’s hours, 41 Hollis Street and “Get directions” in a bar on the home page.</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 

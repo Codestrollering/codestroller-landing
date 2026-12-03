@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><style>
+body { background: #F5F7FC; }
+.bar { margin: 0; background: #1F4FA3; color: #fff; text-align: center; font-weight: 600; font-size: 19px; padding: 14px; }
+.bar b { color: #FFD9D3; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; background: #fff; border-bottom: 1px solid #E2E7F2; }
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 24px; color: #1F4FA3; }
+.logo img { width: 40px; height: 40px; }
+nav { display: flex; gap: 28px; font-size: 16px; color: #333; } nav b { color: #1F4FA3; }
+h1 { font-size: 38px; font-weight: 700; color: #13213F; letter-spacing: -0.02em; margin: 34px 48px 6px; }
+.sub { margin: 0 48px 26px; font-size: 18px; color: #4a5670; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 0 48px; }
+.card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 0 #E2E7F2, 0 10px 24px -18px rgba(19,33,63,.4); }
+.pic { height: 190px; }
+.card div.t { padding: 14px 16px 16px; }
+.card h3 { font-size: 17px; font-weight: 600; color: #13213F; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.price { font-size: 19px; font-weight: 700; color: #13213F; }
+.add { background: #E0402B; color: #fff; font-weight: 600; font-size: 14px; padding: 9px 14px; border-radius: 6px; }
+.today { margin-top: 8px; font-size: 13px; color: #1F4FA3; font-weight: 600; }
+</style></head><body>
+<p class="bar hl" id="b1">Order by <b>2pm</b> for delivery <b>today</b> · Citywide · $12 delivery</p>
+<header><span class="logo"><img src="../../assets/logo-petal-post.svg" alt="">Petal &amp; Post</span><nav><span>Bouquets</span><span>Same-day</span><span>Subscriptions</span><b>Cart (1)</b></nav></header>
+<h1>Fresh flowers, at the door today</h1>
+<p class="sub">Hand-tied in the morning, delivered by our own couriers.</p>
+<div class="grid">
+  <div class="card hl" id="c1"><div class="pic" data-c="#F4A3B4,#E35D7A,#FFD3DC,#7FAF6B"></div><div class="t"><h3>Peony Blush</h3><div class="row"><span class="price">$68</span><span class="add">Add to cart</span></div><p class="today">✓ Arrives today</p></div></div>
+  <div class="card"><div class="pic" data-c="#FFE08A,#F6A93B,#FFF4C9,#6E9F57"></div><div class="t"><h3>Sunny Market</h3><div class="row"><span class="price">$52</span><span class="add">Add to cart</span></div><p class="today">✓ Arrives today</p></div></div>
+  <div class="card"><div class="pic" data-c="#CFC2F2,#8E79D6,#F1ECFF,#7BA36A"></div><div class="t"><h3>Lavender Post</h3><div class="row"><span class="price">$60</span><span class="add">Add to cart</span></div><p class="today">✓ Arrives today</p></div></div>
+  <div class="card"><div class="pic" data-c="#FFFFFF,#E9E4D8,#F7F3EA,#7FA36F"></div><div class="t"><h3>White Garden</h3><div class="row"><span class="price">$74</span><span class="add">Add to cart</span></div><p class="today">✓ Arrives today</p></div></div>
+</div>
+<span class="hl-tag" style="top:176px;left:800px">Cutoff before you scroll</span>
+<span class="hl-tag" style="top:590px;left:66px">Price + Add to cart on every bouquet</span>
+<script src="flowers.js"></script></body></html>
