@@ -55,6 +55,7 @@ h3 { font-weight: 560; letter-spacing: -0.015em; }
 .hero { box-shadow: none; background: var(--paper); margin: 0 32px; clip-path: var(--cut); }
 .site-head, .parts-bar { background: #fff; }
 .brand { font-family: var(--wordmark); }
+.brand img { display: block; height: auto; max-width: 100%; }
 
 /* portraits: round, no tile */
 img[src$=".png"][src*="/assets/"] { border-radius: 50%; background: none !important; object-fit: cover; aspect-ratio: 1 / 1; }

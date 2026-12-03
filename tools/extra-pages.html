@@ -12,7 +12,7 @@
   .pg { position: relative; width: 816px; height: 1056px; overflow: hidden; break-after: page; }
   .pg:last-child { break-after: auto; }
   .hd { position: absolute; left: 56px; right: 56px; top: 0; height: 68px; border-bottom: 1px solid #D3E0C4; }
-  .hd .mark { position: absolute; left: 0; top: 35px; width: 20px; height: 20px; }
+  .hd .mark { position: absolute; left: 0; top: 35px; width: 113px; height: 20px; }
   .hd .brand { position: absolute; left: 28px; top: 39.6px; font-weight: 600; font-size: 13.73px; letter-spacing: -0.01em; line-height: 1; }
   .mono { font-family: "DejaVu Sans Mono", monospace; text-transform: uppercase; color: #4C5743; font-size: 10.5px; letter-spacing: 1.05px; line-height: 1; white-space: nowrap; }
   .hd .r { position: absolute; right: 0; top: 41px; }
@@ -55,10 +55,10 @@
   .then ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; color: #2B3523; }
 </style></head>
 <body>
-<template id="hd"><div class="hd"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"></svg><span class="brand">codestroller</span><span class="mono r">Sample report · Larkspur &amp; Fern</span></div></template>
+<template id="hd"><div class="hd"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"></svg><span class="mono r">Sample report · Larkspur &amp; Fern</span></div></template>
 <div id="pages"></div>
 <script>
-// Filled in by the build script: PROMPT (the .md text), MARK (svg markup), FIRST (first page number).
+// Filled in by the build script: PROMPT (the .md text), MARK (logo lockup svg markup), FIRST (first page number).
 (async function build() {
   if (window.MODE === 'top3') return buildTop3();
   const pages = document.getElementById('pages');

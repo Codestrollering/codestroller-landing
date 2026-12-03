@@ -4,8 +4,9 @@
 //   page 2       "Fix these three first"  (tools/extra-pages.html, MODE=top3)
 //   page 11      "Part 5 · Dev handoff"   (tools/extra-pages.html, MODE=part5,
 //                                          one page; the prompt itself is the .md download)
-// The old pages get small overlays that renumber their footers ("PAGE n OF 13")
-// and the cover cards' "Page 3"/"Page 4" references.
+// The old pages get small overlays that renumber their footers ("PAGE n OF 13"),
+// the cover cards' "Page 3"/"Page 4" references, and swap the old header logo
+// for assets/logo.svg.
 //
 //   node tools/build-sample-pdf.js        (needs playwright; CHROMIUM_PATH optional)
 //   python3 tools/merge-sample-pdf.py     (needs pypdf)
@@ -31,7 +32,7 @@ async function render(page, mode, vars, out) {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const prompt = fs.readFileSync(path.join(ROOT, 'assets/larkspur-and-fern-dev-handoff.md'), 'utf8');
-  const mark = fs.readFileSync(path.join(ROOT, 'assets/mark.svg'), 'utf8');
+  const mark = fs.readFileSync(path.join(ROOT, 'assets/logo.svg'), 'utf8');
   const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const ctx = await browser.newContext({ viewport: { width: 816, height: 1056 } });
 
@@ -72,6 +73,10 @@ async function render(page, mode, vars, out) {
     .wp { position: absolute; background: #fff; }
     .vd { position: absolute; font-family: "Inter", sans-serif; font-weight: 300; font-size: 49.33px; line-height: 1; color: #B1EB75; }
     .vl { position: absolute; font-family: "Inter", sans-serif; font-size: 10.53px; line-height: 14px; color: #E7EEDF; letter-spacing: .01em; white-space: nowrap; }
+    /* Header logo: white patch over the old mark + wordmark, new lockup on top. */
+    .lp { position: absolute; left: 54px; top: 32px; width: 120px; height: 26px; background: #fff; }
+    .lg { position: absolute; left: 56px; top: 35px; width: 113px; height: 20px; }
+    .lg svg { display: block; width: 113px; height: 20px; }
     .h1fix { position: absolute; font-family: "Inter", sans-serif; font-weight: 500; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; color: #090F05; white-space: nowrap; }
   </style></head><body>${Array.from({ length: BASE_PAGES }, (_, i) => {
     const n = i + 1;
@@ -85,7 +90,7 @@ async function render(page, mode, vars, out) {
     }
     if (n === 6) fix = `<div class="bgp" style="left:${pt(378)};top:${pt(251)};width:${pt(188)};height:${pt(28)}"></div>`;
     if (n === 8) fix = `<div class="wp" style="left:${pt(40)};top:${pt(84)};width:${pt(520)};height:${pt(28)}"></div><span class="h1fix" style="left:${pt(42)};top:${pt(86)}">Wireframes of a better site</span>`;
-    return `<div class="pg">${cards}${fix}<div class="patch"></div><span class="t${[1, 6, 7].includes(n) ? ' alt' : ''}">Page ${newNum(n)} of ${total}</span></div>`;
+    return `<div class="pg"><div class="lp"></div><div class="lg">${mark}</div>${cards}${fix}<div class="patch"></div><span class="t${[1, 6, 7].includes(n) ? ' alt' : ''}">Page ${newNum(n)} of ${total}</span></div>`;
   }).join('')}<script>
     // Size the card references so "Page" is as wide as in the original (16.77pt).
     document.fonts.ready.then(() => {
