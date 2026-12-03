@@ -2,8 +2,8 @@
 // (tools/base/sample-report-pages-1-9.pdf, made elsewhere, no source here)
 // plus the pages added since:
 //   page 2       "Fix these three first"  (tools/extra-pages.html, MODE=top3)
-//   pages 11–13  "Part 5 · Dev handoff"   (tools/extra-pages.html, MODE=part5,
-//                                          from assets/larkspur-and-fern-dev-handoff.md)
+//   page 11      "Part 5 · Dev handoff"   (tools/extra-pages.html, MODE=part5,
+//                                          one page; the prompt itself is the .md download)
 // The old pages get small overlays that renumber their footers ("PAGE n OF 13")
 // and the cover cards' "Page 3"/"Page 4" references.
 //
@@ -65,10 +65,27 @@ async function render(page, mode, vars, out) {
     .t.alt { top: 1009px; right: 55.7px; letter-spacing: 1.25px; }
     .card { position: absolute; background: #F4FAED; height: 17px; width: 34px; }
     .ref { position: absolute; font-family: "Inter", sans-serif; color: #4C5743; white-space: nowrap; line-height: 1; }
+    /* Review fixes, 2026-12-03 (pt positions read from the base PDF):
+       cover verdict leads with customers; Part 3 drops the "3 fixes" stat;
+       Part 4 uses the web report's title. */
+    .bgp { position: absolute; background: #17280D; }
+    .wp { position: absolute; background: #fff; }
+    .vd { position: absolute; font-family: "Inter", sans-serif; font-weight: 300; font-size: 49.33px; line-height: 1; color: #B1EB75; }
+    .vl { position: absolute; font-family: "Inter", sans-serif; font-size: 10.53px; line-height: 14px; color: #E7EEDF; letter-spacing: .01em; white-space: nowrap; }
+    .h1fix { position: absolute; font-family: "Inter", sans-serif; font-weight: 500; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; color: #090F05; white-space: nowrap; }
   </style></head><body>${Array.from({ length: BASE_PAGES }, (_, i) => {
     const n = i + 1;
     const cards = n === 1 ? cardRefs.map(([x, y, p]) => `<div class="card" style="left:${pt(x - 1)};top:${pt(y)}"></div><span class="ref" style="left:${pt(x)};top:${pt(y + 3)}">Page ${newNum(p)}</span>`).join('') : '';
-    return `<div class="pg">${cards}<div class="patch"></div><span class="t${[1, 6, 7].includes(n) ? ' alt' : ''}">Page ${newNum(n)} of ${total}</span></div>`;
+    let fix = '';
+    if (n === 1) {
+      const counts = [['1', 'of 3 customers got', 'what they came for'], ['1', 'of 3 tasks an AI agent', 'could finish'], ['2', 'serious accessibility', 'problems']];
+      const at = [[59, 91.8], [236.4, 261.8], [401.1, 426.4]];
+      fix = [[55, 221], [227, 386], [392, 565]].map(([l, r]) => `<div class="bgp" style="left:${pt(l)};top:${pt(478)};width:${pt(r - l)};height:${pt(50)}"></div>`).join('')
+        + counts.map(([d, a, b], k) => `<span class="vd" style="left:${pt(at[k][0])};top:${pt(482.5)}">${d}</span><span class="vl" style="left:${pt(at[k][1])};top:${pt(489.75)}">${a}<br>${b}</span>`).join('');
+    }
+    if (n === 6) fix = `<div class="bgp" style="left:${pt(378)};top:${pt(251)};width:${pt(188)};height:${pt(28)}"></div>`;
+    if (n === 8) fix = `<div class="wp" style="left:${pt(40)};top:${pt(84)};width:${pt(520)};height:${pt(28)}"></div><span class="h1fix" style="left:${pt(42)};top:${pt(86)}">Wireframes of a better site</span>`;
+    return `<div class="pg">${cards}${fix}<div class="patch"></div><span class="t${[1, 6, 7].includes(n) ? ' alt' : ''}">Page ${newNum(n)} of ${total}</span></div>`;
   }).join('')}<script>
     // Size the card references so "Page" is as wide as in the original (16.77pt).
     document.fonts.ready.then(() => {
