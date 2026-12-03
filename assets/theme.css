@@ -549,6 +549,11 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .home-prompt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: linear-gradient(rgba(255,255,255,0), var(--page)); pointer-events: none; }
 @media (max-width: 600px) { .home-prompt pre { padding: 16px 16px 48px; font-size: .75rem; max-height: 320px; } }
 
+/* Pricing: four plans (Try, Full report, Shop, Studio) on one row on desktop. */
+#pricing .plans { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+#pricing .plan { padding: 26px; }
+#pricing .plan .price { flex-direction: column; align-items: flex-start; gap: 4px; }
+
 /* "The fix": its own header on a dark band so it stands out */
 .fix { background: #18280E !important; color: #EEF6E4; border-radius: 8px; padding: 18px 22px !important; font-size: 1.125rem !important; line-height: 1.5; }
 .fix b { display: block; margin-bottom: 6px; font-family: var(--display); font-size: 1.375rem; font-weight: 600; line-height: 1.2; color: #B2EB76; }
