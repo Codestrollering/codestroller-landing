@@ -503,3 +503,8 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
   .pv-open { align-self: stretch; justify-content: center; }
 }
 .hero .lede strong { font-weight: 600; color: var(--ink); }
+/* hero form: when the button wraps under the input (narrow screens, larger
+   text sizes), it fills the row instead of leaving a gap inside the border.
+   On one row the input takes nearly all the spare width. */
+.check-row input { flex: 999 1 240px; }
+.check-row .btn { flex: 1 0 auto; justify-content: center; white-space: normal; text-align: center; padding-block: 10px; }
