@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Sample report, Part 5 pages</title>
-<!-- Builds the "Part 5 · Dev handoff" pages of assets/codestroller-sample-report.pdf.
-     Rendered by tools/build-sample-pdf.js, which appends them to pages 1–9. -->
+<title>Sample report, added pages</title>
+<!-- Builds the pages added to assets/codestroller-sample-report.pdf: "Fix these
+     three first" (MODE=top3, page 2) and "Part 5 · Dev handoff" (MODE=part5).
+     Rendered by tools/build-sample-pdf.js. -->
 <style>
   @page { size: letter; margin: 0; }
   * { box-sizing: border-box; }
@@ -34,6 +35,19 @@
   .prompt .bar { display: flex; justify-content: space-between; padding: 9px 16px; background: #F4FAED; border-bottom: 1px solid #E1EBD5; }
   .prompt pre { margin: 0; padding: 14px 16px; font-family: "DejaVu Sans Mono", monospace; font-size: 9.6px; line-height: 1.5; color: #090F05; white-space: pre-wrap; word-break: break-word; }
   .note { margin-top: 14px; font-size: 12px; line-height: 1.45; color: #4C5743; }
+  .tf { display: flex; flex-direction: column; gap: 14px; margin-top: 22px; }
+  .tf-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; border: 1px solid #D3E0C4; border-radius: 10px; padding: 18px 20px; }
+  .tf-n { width: 40px; height: 40px; border-radius: 6px; background: #18280E; color: #B2EB76; display: grid; place-items: center; font-family: "DejaVu Sans Mono", monospace; font-size: 16px; }
+  .tf-row b { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
+  .tf-who { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: #2B3523; }
+  .tf-who img { width: 26px; height: 26px; border-radius: 50%; flex: none; }
+  .tf-tags { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+  .tag { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 4px; border: 1px solid #D3E0C4; color: #2B3523; }
+  .tag.stop { background: #fbede6; color: #b4532f; border-color: #fbede6; }
+  .tf-see { font-family: "DejaVu Sans Mono", monospace; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: #4C5743; }
+  .then { margin-top: 18px; background: #F4FAED; border-radius: 10px; padding: 16px 20px; }
+  .then .mono { display: block; margin-bottom: 8px; }
+  .then ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; color: #2B3523; }
 </style></head>
 <body>
 <template id="hd"><div class="hd"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"></svg><span class="brand">codestroller</span><span class="mono r">Sample report · Larkspur &amp; Fern</span></div></template>
@@ -41,6 +55,7 @@
 <script>
 // Filled in by the build script: PROMPT (the .md text), MARK (svg markup), FIRST (first page number).
 (async function build() {
+  if (window.MODE === 'top3') return buildTop3();
   const pages = document.getElementById('pages');
   const lines = window.PROMPT.replace(/\n+$/, '').split('\n');
   const made = [];
@@ -84,5 +99,39 @@
   window.TOTAL = total;
   window.DONE = true;
 })();
+
+// Page 2: "Fix these three first", straight after the cover.
+async function buildTop3() {
+  const P = window.PAGES; // { derek, elena, agent, graded, handoff, total }
+  const pg = document.createElement('section');
+  pg.className = 'pg';
+  const img = (n) => `<img src="${window.ASSETS[n]}" alt="">`;
+  pg.innerHTML = document.getElementById('hd').innerHTML.replace('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"></svg>', window.MARK.replace('<svg', '<svg class="mark"'))
+    + `<div class="body">
+      <div class="kick">[ Start here ]</div>
+      <h1>Fix these three first</h1>
+      <p class="intro">The verdict is “Not ready yet”. These three changes stop customers today, so they come before anything else in this report. They’re ranked by what stops customers first, then by how many of them each one helps.</p>
+      <div class="tf">
+        <div class="tf-row"><span class="tf-n">1</span><div><b>Make the cart hold the bouquet that was chosen, and count it</b>
+          <div class="tf-who">${img('derek')}${img('agent')}<span>Got in the way of Derek and the AI agent: checkout showed the Seasonal Market Bouquet instead of the Peony Garden, and the cart said (0).</span></div>
+          <div class="tf-tags"><span class="tag stop">Stops customers</span><span class="tag">Days</span><span class="tf-see">Derek’s visit · page ${P.derek}</span></div></div></div>
+        <div class="tf-row"><span class="tf-n">2</span><div><b>Give a starting price for wedding flowers, and a wedding form that says when you’ll reply</b>
+          <div class="tf-who">${img('elena')}<span>Got in the way of Elena, the most valuable customer: no prices, ranges or examples anywhere, and only “email us”.</span></div>
+          <div class="tf-tags"><span class="tag stop">Stops customers</span><span class="tag">Days</span><span class="tf-see">Elena’s visit · page ${P.elena}</span></div></div></div>
+        <div class="tf-row"><span class="tf-n">3</span><div><b>Show the 1pm same-day cutoff where people choose a bouquet</b>
+          <div class="tf-who">${img('derek')}${img('agent')}<span>Got in the way of Derek and the AI agent: it was only in a collapsed FAQ on the delivery page, which the agent couldn’t open.</span></div>
+          <div class="tf-tags"><span class="tag">Days</span><span class="tf-see">The agent’s visit · page ${P.agent}</span></div></div></div>
+      </div>
+      <div class="then"><span class="mono">After these</span><ul>
+        <li>Put prices up front, and today’s hours and directions on the home page (the wireframes, page ${P.wireframes}).</li>
+        <li>The quick wins from the measurements: faint text, unlabelled icons, small tap targets (page ${P.measured}).</li>
+        <li>Every fix, in order, with checks to test it, is in the dev handoff prompt (page ${P.handoff}).</li></ul></div>
+    </div>
+    <div class="ft"><span class="mono l">Start here · Top three fixes</span><span class="mono r">Page 2 of ${P.total}</span></div>`;
+  document.getElementById('pages').appendChild(pg);
+  await document.fonts.ready;
+  await Promise.all([...pg.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  window.DONE = true;
+}
 </script>
 </body></html>

@@ -252,6 +252,26 @@
   .r-photo figcaption { position: absolute; left: 0; top: 0; background: var(--inverse); color: var(--on-inverse); font: 400 1.125rem/1 "IM Fell Great Primer", Georgia, serif; letter-spacing: .05em; text-transform: uppercase; padding: 9px 14px 8px; }
   @media (max-width: 520px) { .r-photo { aspect-ratio: 2 / 1; } .r-photo figcaption { font-size: 0.8125rem; padding: 7px 10px 6px; white-space: nowrap; } }
   @media print { .r-photo { aspect-ratio: 4.6 / 1; break-inside: avoid; } }
+  /* Fix these three first: straight under the verdict */
+  .top-fixes { background: var(--paper); box-shadow: inset 0 0 0 1px var(--hair); padding: 26px 28px; font-family: var(--display); }
+  .tf-head { display: flex; flex-direction: column; gap: 6px; }
+  .tf-k { font-family: var(--mono); font-size: .75rem; letter-spacing: .11em; text-transform: uppercase; color: var(--olive); }
+  .top-fixes h2 { margin: 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+  .tf-head p { margin: 0; font-family: var(--read); font-size: 1.0625rem; line-height: 1.5; color: var(--text-2); max-width: 760px; }
+  .top-fixes ol { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .top-fixes li { display: flex; gap: 14px; align-items: flex-start; background: var(--page); box-shadow: var(--lift); padding: 18px; }
+  .top-fixes li > div { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tf-n { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 6px; background: var(--forest); color: var(--lemon); font-family: var(--mono); font-size: 1rem; font-weight: 500; }
+  .top-fixes b { font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+  .tf-who { font-family: var(--read); font-size: 1rem; line-height: 1.45; color: var(--text-2); }
+  .tf-who img { width: 28px; height: 28px; vertical-align: middle; margin-right: 6px; background: var(--paper); border-radius: 50%; }
+  .tf-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; }
+  .tf-tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--hair); color: var(--text-2); }
+  .tf-tag.stop { background: #fbede6; color: #b4532f; box-shadow: none; }
+  .tf-tags a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; color: var(--forest); font-weight: 500; }
+  @media (max-width: 1000px) { .top-fixes ol { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .top-fixes { padding: 20px; } .top-fixes h2 { font-size: 1.5rem; } }
+  @media print { .top-fixes ol { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } .top-fixes { break-inside: avoid; } }
   /* Part 5: the dev handoff prompt that goes with the wireframes */
   .handoff { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 32px; margin-top: 32px; align-items: start; }
   .handoff-in h3 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 600; }
@@ -311,6 +331,14 @@
         <p>The site tells a warm local story, but the practical answers customers come for (prices, same-day delivery, what a wedding costs) are hidden or missing, and a gift order went into the cart as the wrong bouquet.</p>
         <div class="counts"><span><b>2</b>serious accessibility problems</span><span><b>1</b>of 3 customers got what they came for</span><span><b>1</b>of 3 tasks an AI agent could finish</span></div>
       </div>
+      <section class="top-fixes" id="top-fixes" aria-labelledby="top-fixes-title">
+        <div class="tf-head"><span class="tf-k">[ Start here ]</span><h2 id="top-fixes-title">Fix these three first</h2><p>Ranked by what stops customers first, then by how many of them it helps. Each one is in the dev handoff prompt, with the checks to test it.</p></div>
+        <ol>
+          <li><span class="tf-n">1</span><div><b>Make the cart hold the bouquet that was chosen, and count it</b><span class="tf-who"><img src="/assets/derek.png" alt="" width="28" height="28"><img src="/assets/agent-ai.svg" alt="" width="28" height="28">Got in the way of Derek and the AI agent: checkout showed the wrong bouquet and the cart said (0).</span><span class="tf-tags"><span class="tf-tag stop">Stops customers</span><span class="tf-tag">Days</span><a href="#derek">See Derek’s visit</a></span></div></li>
+          <li><span class="tf-n">2</span><div><b>Give a starting price for wedding flowers, and a wedding form that says when you’ll reply</b><span class="tf-who"><img src="/assets/elena.png" alt="" width="28" height="28">Got in the way of Elena, the most valuable customer: no prices anywhere, only “email us”.</span><span class="tf-tags"><span class="tf-tag stop">Stops customers</span><span class="tf-tag">Days</span><a href="#elena">See Elena’s visit</a></span></div></li>
+          <li><span class="tf-n">3</span><div><b>Show the 1pm same-day cutoff where people choose a bouquet</b><span class="tf-who"><img src="/assets/derek.png" alt="" width="28" height="28"><img src="/assets/agent-ai.svg" alt="" width="28" height="28">Got in the way of Derek and the AI agent: it was only in a collapsed FAQ on another page.</span><span class="tf-tags"><span class="tf-tag">Days</span><a href="#agent">See the agent’s visit</a></span></div></li>
+        </ol>
+      </section>
       <div class="r-people">
         <a class="r-person" href="#maya"><div class="person-top"><img src="/assets/maya.png" alt="" width="72" height="72"><span class="pgrade a" aria-label="Grade A">A</span></div><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="goal">Learn the shop’s story and where it is before visiting.</span></a>
         <a class="r-person" href="#derek"><div class="person-top"><img src="/assets/derek.png" alt="" width="72" height="72"><span class="pgrade" aria-label="Grade D">D</span></div><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="goal">Get a bouquet delivered today.</span></a>
@@ -668,7 +696,7 @@ List what you changed for each fix and anything you left as a TODO for the owner
     <button class="lead-close" type="button" aria-label="Close" data-close>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <span class="lead-k">Sample report · PDF · 12 pages</span>
+    <span class="lead-k">Sample report · PDF · 13 pages</span>
     <h2 id="leadTitle">Where should we send it?</h2>
     <p class="lead-intro">Your download starts as soon as you send this, and we’ll email you the link to keep.</p>
     <label for="lead-email">Work email</label>
