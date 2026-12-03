@@ -416,6 +416,12 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .lead-done a:not(.btn) { color: var(--forest); font-weight: 500; }
 .lead-form[hidden], .lead-done[hidden] { display: none !important; }
 
+/* pricing: a sage panel with cut corners, like the hero, so it stands apart */
+#pricing { background: var(--paper); margin: 0 32px; clip-path: var(--cut); border-top: 0; }
+#pricing .plan { background: #fff; }
+#pricing .btn-line:hover::before { background: #fff; }
+#pricing + .band { border-top: 0; }
+
 /* Report tabs: one nav system with the site header. Tabs read as a sub-nav
    (mono labels, no box until hovered); the current one is filled forest, like
    the primary button. Pinned, the bar carries the logo mark and the button. */
