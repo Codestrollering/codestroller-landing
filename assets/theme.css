@@ -538,3 +538,10 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .feature.wide .borrow-grid { margin-top: 0; }
 .feature.wide .borrow-card .who { font-size: .875rem; }
 .borrow-more { align-self: flex-start; margin-top: 4px; font-family: var(--display); font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* home page: dev handoff prompt excerpt */
+.home-prompt { position: relative; background: var(--page); box-shadow: var(--lift-high); border-radius: 8px; overflow: hidden; }
+.home-prompt-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--edge); background: var(--paper); font-family: var(--mono); font-size: .8125rem; letter-spacing: .04em; color: var(--muted); }
+.home-prompt pre { margin: 0; padding: 20px 22px 56px; max-height: 440px; overflow: hidden; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: .8125rem; line-height: 1.6; color: var(--ink); }
+.home-prompt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: linear-gradient(rgba(255,255,255,0), var(--page)); pointer-events: none; }
+@media (max-width: 600px) { .home-prompt pre { padding: 16px 16px 48px; font-size: .75rem; max-height: 320px; } }
