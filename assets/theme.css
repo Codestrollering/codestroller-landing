@@ -415,3 +415,19 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .lead-done .btn { width: 100%; justify-content: center; }
 .lead-done a:not(.btn) { color: var(--forest); font-weight: 500; }
 .lead-form[hidden], .lead-done[hidden] { display: none !important; }
+
+/* Report tabs: one nav system with the site header. Tabs read as a sub-nav
+   (mono labels, no box until hovered); the current one is filled forest, like
+   the primary button. Pinned, the bar carries the logo mark and the button. */
+.parts-nav { gap: 4px; }
+.parts-nav a { box-shadow: none !important; color: var(--text-2); padding: 10px 14px; }
+.parts-nav a:hover { background: var(--paper); color: var(--ink); }
+.parts-nav a[aria-current="true"], .parts-nav a[aria-current="true"]:hover { background: var(--forest); color: var(--lemon); }
+.r-hero .parts-nav { padding-top: 14px; border-top: 1px solid var(--hair); }
+.parts-bar { box-shadow: none; border-bottom: 1px solid var(--hair); }
+.parts-bar .wrap { display: flex; align-items: center; gap: 20px; }
+.parts-bar .parts-nav { flex: 1 1 auto; min-width: 0; }
+.parts-home { display: inline-flex; flex: none; padding-right: 20px; border-right: 1px solid var(--hair); min-height: 44px; align-items: center; }
+.parts-home img { display: block; width: 32px; height: 32px; }
+.parts-cta { flex: none; }
+@media (max-width: 900px) { .parts-cta { display: none !important; } .parts-home { padding-right: 12px; } .parts-bar .wrap { gap: 12px; } }
