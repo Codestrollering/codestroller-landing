@@ -252,6 +252,26 @@
   .r-photo figcaption { position: absolute; left: 0; top: 0; background: var(--inverse); color: var(--on-inverse); font: 400 1.125rem/1 "IM Fell Great Primer", Georgia, serif; letter-spacing: .05em; text-transform: uppercase; padding: 9px 14px 8px; }
   @media (max-width: 520px) { .r-photo { aspect-ratio: 2 / 1; } .r-photo figcaption { font-size: 0.8125rem; padding: 7px 10px 6px; white-space: nowrap; } }
   @media print { .r-photo { aspect-ratio: 4.6 / 1; break-inside: avoid; } }
+  /* Part 5: the dev handoff prompt that goes with the wireframes */
+  .handoff { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 32px; margin-top: 32px; align-items: start; }
+  .handoff-in h3 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 600; }
+  .handoff-in ol { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 10px; font-family: var(--read); font-size: 1.0625rem; line-height: 1.45; color: var(--text-2); }
+  .handoff-in p { margin: 20px 0 0; font-family: var(--read); font-size: 1rem; line-height: 1.5; color: var(--text-2); }
+  .prompt-box { box-shadow: var(--lift); background: var(--page); min-width: 0; }
+  .prompt-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-bottom: 1px solid var(--edge); background: var(--paper); }
+  .prompt-bar .fname { font-family: var(--mono); font-size: .8125rem; letter-spacing: .04em; color: var(--muted); }
+  .prompt-bar .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .prompt-text { margin: 0; padding: 20px 22px; max-height: 480px; overflow: auto; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: .875rem; line-height: 1.6; color: var(--ink); }
+  .prompt-box.open .prompt-text { max-height: none; }
+  .prompt-more { display: block; width: 100%; min-height: 44px; border: 0; border-top: 1px solid var(--edge); background: var(--page); font-family: var(--mono); font-size: .875rem; color: var(--forest); cursor: pointer; }
+  .prompt-more:hover { background: var(--paper); }
+  .prompt-status { font-family: var(--display); font-size: .9375rem; color: var(--olive); min-height: 1.2em; }
+  @media (max-width: 860px) { .handoff { grid-template-columns: 1fr; } .prompt-text { font-size: .8125rem; padding: 16px; } }
+  @media print {
+    .handoff { grid-template-columns: 1fr !important; }
+    .prompt-bar .acts, .prompt-more { display: none !important; }
+    .prompt-text { max-height: none !important; overflow: visible !important; font-size: .8125rem; }
+  }
 </style>
 <link rel="stylesheet" href="/assets/theme.css">
 <script src="/assets/theme.js" defer></script>
@@ -298,7 +318,7 @@
         <a class="r-person" href="#agent"><span class="preview-tag">New · Agent check</span><div class="person-top"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="pgrade f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Order a bouquet for today and send a wedding enquiry, with no person clicking.</span></a>
       </div>
     </div>
-    <nav class="parts-nav" aria-label="In this report"><span class="parts-k">In this report</span><a href="#evaluation">1 · Evaluation</a><a href="#graded">2 · Graded report</a><a href="#alternatives">3 · Where they’d go</a><a href="#wireframe">4 · Wireframes</a></nav>
+    <nav class="parts-nav" aria-label="In this report"><span class="parts-k">In this report</span><a href="#evaluation">1 · Evaluation</a><a href="#graded">2 · Graded report</a><a href="#alternatives">3 · Where they’d go</a><a href="#wireframe">4 · Wireframes</a><a href="#handoff">5 · Dev handoff</a></nav>
   </div>
 </section>
 
@@ -510,6 +530,129 @@
   </div>
 </section>
 
+<section class="band" id="handoff" aria-labelledby="handoff-title">
+  <div class="wrap">
+    <span class="r-kicker">Part 5</span>
+    <h2 id="handoff-title"><span>A handoff prompt</span><span>for your developer</span></h2>
+    <p class="part-intro">Everything a developer, or an AI coding tool such as Claude Code, needs to build the wireframes: who the customers are, each fix tied to where they got stuck, what goes on each page, and checks to test the work against. Copy it into an email with the wireframes, or paste it straight into your coding tool.</p>
+
+    <div class="handoff">
+      <div class="handoff-in">
+        <h3>What’s in it</h3>
+        <ol>
+          <li>Ground rules: keep the site’s own look, and never invent a price or a reply time.</li>
+          <li>The three customers and the AI agent: what each came to do and where they got stuck.</li>
+          <li>Six fixes in order, the cart first, each tied to a customer and a wireframe.</li>
+          <li>Both wireframes, section by section, with the words to use and the blanks for the owner.</li>
+          <li>Acceptance checks, like “Derek can order the Peony Garden for today in 5 steps or fewer.”</li>
+        </ol>
+        <p>Every Codestroll ends with one of these, written from that stroll’s own results.</p>
+      </div>
+      <div class="prompt-box" id="promptBox">
+        <div class="prompt-bar"><span class="fname">larkspur-and-fern-dev-handoff.md</span>
+          <span class="acts"><button type="button" class="btn btn-ink btn-sm" id="promptCopy">Copy dev handoff prompt</button><a class="btn btn-line btn-sm" href="/assets/larkspur-and-fern-dev-handoff.md" download="Larkspur and Fern - dev handoff prompt.md">Download .md</a></span></div>
+        <pre class="prompt-text" id="promptText" tabindex="0" aria-label="Dev handoff prompt"># Dev handoff: Larkspur &amp; Fern
+
+You are the developer (or AI coding assistant) making changes to the Larkspur &amp; Fern website. Codestroller sent three realistic customers and an AI shopping agent through the live site in real browsers. This prompt says who the site is for, what got in their way, what to change and how to check it worked. It comes with 2 wireframes of better pages: Home, and Weddings &amp; Events.
+
+## Ground rules
+
+- Keep the site's own design: its colours, fonts, components and tone. Take the wireframes' layout, order of sections and words, not their exact styling.
+- Never invent business facts (prices, hours, addresses, names, quotes, reviews). Anything in [SQUARE BRACKETS] is a fact the site doesn't give yet: leave a clearly marked TODO for the owner.
+- Work in the priority order below, one fix per change (or pull request), and explain each change in plain words.
+- Keep it accessible: real &lt;button&gt; and &lt;a href&gt; elements, a visible label on every form field, tap targets at least 44px, body text at least 16px, visible focus outlines.
+- Check every change at desktop width (1280px) and on a phone (390px wide), with no sideways scrolling.
+- Start by reading the codebase and mapping each wireframe to the template that renders it. Say which files you will change before changing them.
+
+## Who the site is for
+
+1. Elena, couple planning a wedding (most valuable customer: serve her first)
+   - Came to: find out roughly what wedding flowers cost, and how to start working with the shop.
+   - Why she matters most: a wedding is the biggest order a florist takes, and a happy couple brings referrals for years.
+   - How it went: grade D in 10 steps. No prices, ranges or examples anywhere; the only next step was a general contact form with no reply time.
+2. Derek, last-minute anniversary buyer
+   - Came to: find a bouquet he can have delivered today, and check same-day delivery is possible.
+   - How it went: grade D in 10 steps. The 1pm cutoff was only in a collapsed FAQ on the delivery page; checkout showed the Seasonal Market Bouquet, not the Peony Garden he added, and the cart still read (0).
+3. Maya, new neighbourhood resident
+   - Came to: learn the shop's story and where it is before visiting.
+   - How it went: grade A in 3 steps. Hours were only on the Contact page.
+4. An AI agent shopping for someone (1 of 3 tasks finished)
+   - Stuck: finding the Peony Garden's price and the same-day cutoff ("Shop now" led to a missing page; the cutoff sits in collapsed text). Stalled at step 10.
+   - Stuck: ordering the Peony Garden for today (the cart held the $55 Seasonal Market Bouquet instead). Stalled at step 5.
+
+## Fixes, in priority order
+
+### Fix 1: Make the cart hold the bouquet that was chosen, and count it
+- Priority: fix first, it stops customers from ordering.
+- Derek and the AI agent both added the Peony Garden; the cart and checkout showed the Seasonal Market Bouquet, and the cart counter stayed at (0).
+- Wireframe: Home ("Cart (1)" in the menu).
+- Fixed when: adding any bouquet puts that bouquet, size and date in the cart, the counter goes up by one, and checkout shows the same item.
+
+### Fix 2: Point "Shop now" and the 3 "#" links somewhere real
+- The home page's "Shop now" on the Peony Garden led to a page that doesn't exist; 3 links point to "#" (S6).
+- Fixed when: every link on the home and shop pages opens a real page.
+
+### Fix 3: Give a starting price for wedding flowers, and a wedding enquiry form with a reply time
+- Elena found no prices, ranges or examples, and only "email us" or a general contact form.
+- Wireframe: Weddings &amp; Events.
+- Fixed when: the Weddings &amp; Events page shows "Weddings typically start from $[SHOP'S PRICE]" near the top, and its form asks for date, venue, colours, guest count, budget, email and inspiration, shows a confirmation, and says when a designer replies.
+
+### Fix 4: Show the 1pm same-day cutoff where people choose
+- Derek found it only in a collapsed FAQ on the delivery page; the agent couldn't open it at all.
+- Wireframe: Home ("Order by 1pm for same-day delivery, Mon–Sat" in the hero, and the delivery strip).
+- Fixed when: the cutoff, the $15 delivery fee and the delivery area are visible, not collapsed, on the home page and every bouquet page.
+
+### Fix 5: Put prices up front, and today's hours and directions on the home page
+- Derek met "Sold out" and "Call to order" on 2 of 4 bouquets; Maya found hours only on Contact.
+- Wireframe: Home ("Order for today" cards with prices, the info bar, "Come say hello").
+
+### Fix 6: Quick wins from the measurements
+- Darken the 5 faint text elements (S1). Label the 3 icon links and the icon buttons with no name (S2, agent check). Enlarge the small tap targets (S3, S4). Load the 2 head scripts without blocking the page (S5).
+- Publish the shop's details and bouquet prices as structured data (schema.org Florist and Product), so assistants can read them.
+
+## Wireframes
+
+### Home
+Purpose: a fast, trustworthy snapshot of the shop's story, location and hours, with prices and the same-day cutoff where people choose.
+Sections, top to bottom:
+1. Info bar: today's hours, 41 Hollis Street, (718) 555-0147
+2. Menu: Shop, Weddings &amp; Events, About, Contact, Cart (1)
+3. Hero: "Ashby Heights' neighbourhood florist since 2014", the same-day cutoff, buttons "Shop bouquets" and "Plan a wedding"
+4. "Order for today": Seasonal Market Bouquet from $55, Peony Garden from $85, Sympathy Lilies (call to order), each with "Add to cart"
+5. Delivery strip: same-day before 1pm Mon–Sat; $15 delivery to Ashby Heights, Millbrook, Riverside Park, Old Town; or pick up in the shop
+6. Story and "Come say hello" with hours and "Get directions"
+7. Footer: visit, call or email, hours
+Serves: Maya (hours and directions) and Derek (prices, cutoff, a cart that counts).
+
+### Weddings &amp; Events
+Purpose: help a couple gauge rough cost and next steps without waiting on an email reply.
+Sections, top to bottom:
+1. Hero: "Wedding flowers that tell your story", "Weddings typically start from $[SHOP'S PRICE]", buttons "Tell us about your wedding" and "Call (718) 555-0147"
+2. What we design: bouquets, boutonnieres, ceremony arches, centrepieces; corporate events too
+3. "Tell us about your wedding" form: wedding date, venue, colours, guest count, budget, email, inspiration; "Send enquiry"; "A designer replies within [NUMBER] days."
+Serves: Elena.
+To fill in by the owner: [SHOP'S PRICE], [NUMBER] of days to reply.
+
+## Acceptance checks
+
+- [ ] Elena can see a starting wedding price and send a wedding enquiry in 3 steps or fewer from the home page, on desktop and on a phone (today she doesn't get a price).
+- [ ] Derek can order the Peony Garden for delivery today in 5 steps or fewer, and the cart and checkout show the Peony Garden (today it takes 10 steps and the wrong bouquet).
+- [ ] Maya can still learn the story, address and hours in 3 steps or fewer; the hours are on the home page.
+- [ ] The 1pm cutoff is visible without opening anything, at 1280×800 and 390×844.
+- [ ] An AI assistant reading only the page's accessibility tree can find the Peony Garden's price and the cutoff, and add it to the cart.
+- [ ] Every button and link has a name; no link points to "#"; text passes the colour contrast minimum.
+- [ ] Every [BRACKETED] placeholder is filled with a real fact from the owner or left as a visible TODO, never made up.
+
+## When you're done
+
+List what you changed for each fix and anything you left as a TODO for the owner. The owner can then run a new Codestroll to confirm the customers get through.</pre>
+        <button type="button" class="prompt-more" id="promptMore" aria-expanded="false" aria-controls="promptText">Show the whole prompt</button>
+      </div>
+    </div>
+    <p class="prompt-status" id="promptStatus" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
 <footer class="sheet-end"><span>Codestroller report · Larkspur &amp; Fern</span><span>Walked 13 November 2026</span></footer>
 </article>
 
@@ -525,7 +668,7 @@
     <button class="lead-close" type="button" aria-label="Close" data-close>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <span class="lead-k">Sample report · PDF · 9 pages</span>
+    <span class="lead-k">Sample report · PDF · 12 pages</span>
     <h2 id="leadTitle">Where should we send it?</h2>
     <p class="lead-intro">Your download starts as soon as you send this, and we’ll email you the link to keep.</p>
     <label for="lead-email">Work email</label>
@@ -564,7 +707,7 @@
   copy.setAttribute('aria-label', 'Report parts (pinned)');
   bar.firstChild.appendChild(copy);
   document.body.appendChild(bar);
-  var ids = ['evaluation', 'graded', 'alternatives', 'wireframe'];
+  var ids = ['evaluation', 'graded', 'alternatives', 'wireframe', 'handoff'];
   var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
   function mark(id) {
     document.querySelectorAll('.parts-nav a').forEach(function (a) {
@@ -582,6 +725,35 @@
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+</script>
+<script>
+// Part 5: copy the dev handoff prompt, or show all of it.
+(function () {
+  var box = document.getElementById('promptBox');
+  if (!box) return;
+  var text = document.getElementById('promptText');
+  var more = document.getElementById('promptMore');
+  var status = document.getElementById('promptStatus');
+  more.addEventListener('click', function () {
+    var open = box.classList.toggle('open');
+    more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    more.textContent = open ? 'Show less' : 'Show the whole prompt';
+  });
+  document.getElementById('promptCopy').addEventListener('click', function () {
+    var value = text.textContent;
+    function done(ok) { status.textContent = ok ? 'Copied. Paste it with the wireframes.' : 'Your browser wouldn’t let us copy. Use “Download .md” instead.'; }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = value; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(function () { done(true); }, fallback);
+    else fallback();
+  });
 })();
 </script>
 </body>
