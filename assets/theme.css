@@ -35,6 +35,9 @@ h3 { font-weight: 560; letter-spacing: -0.015em; }
 .kicker::before, .feature-text .kicker::before, .r-kicker::before, .verdict .k::before { content: "[ "; }
 .kicker::after, .feature-text .kicker::after, .r-kicker::after, .verdict .k::after { content: " ]"; }
 .verdict .k { color: var(--lemon) !important; }
+/* section labels: bigger and easier to spot than the other mono labels */
+.kicker, .feature-text .kicker, .r-kicker, .verdict .k { font-size: 1rem !important; font-weight: 600 !important; letter-spacing: .1em; }
+.kicker, .feature-text .kicker, .r-kicker { color: #2F4A1E; }
 .r-meta b { color: var(--ink); font-weight: 600; }
 
 /* buttons: mono, 6px radius, press feedback */
@@ -72,7 +75,7 @@ img[src$=".png"][src*="/assets/"] { border-radius: 50%; background: none !import
 .wire { border-radius: 8px; }
 .person.top, .r-person.top, .visit.top, .plan.rec { box-shadow: 0 0 0 2px var(--forest), 0 30px 54px -30px rgba(9,15,5,.45) !important; }
 .plan.rec::before { background: var(--lemon); }
-.visit-side, .fix, .gap-note, .r-fiction, .compare thead th, .compare-borrow { background: var(--paper) !important; }
+.visit-side, .gap-note, .r-fiction, .compare thead th, .compare-borrow { background: var(--paper) !important; }
 .quote { border-left-color: var(--lemon) !important; border-left-width: 4px !important; }
 .mark.yes svg { background: var(--forest); border-radius: 3px; }
 .mlist .sev.bug { background: var(--forest) !important; color: var(--lemon) !important; }
@@ -545,3 +548,34 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .home-prompt pre { margin: 0; padding: 20px 22px 56px; max-height: 440px; overflow: hidden; white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: .8125rem; line-height: 1.6; color: var(--ink); }
 .home-prompt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: linear-gradient(rgba(255,255,255,0), var(--page)); pointer-events: none; }
 @media (max-width: 600px) { .home-prompt pre { padding: 16px 16px 48px; font-size: .75rem; max-height: 320px; } }
+
+/* "The fix": its own header on a dark band so it stands out */
+.fix { background: #18280E !important; color: #EEF6E4; border-radius: 8px; padding: 18px 22px !important; font-size: 1.125rem !important; line-height: 1.5; }
+.fix b { display: block; margin-bottom: 6px; font-family: var(--display); font-size: 1.375rem; font-weight: 600; line-height: 1.2; color: #B2EB76; }
+
+/* Worth keeping vs Worth borrowing: two clearly different cards */
+.keep { gap: 24px; }
+.keep > div { position: relative; padding: 24px 26px 26px !important; }
+.keep .keep-k { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: .8125rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.keep h3 { font-size: 1.5rem !important; margin-bottom: 14px !important; }
+.keep .keep-card { background: #F1F9E6; box-shadow: inset 0 0 0 1.5px #B2EB76 !important; border-top: 6px solid #B2EB76; }
+.keep .keep-card .keep-k { color: #2F4A1E; }
+.keep .borrow-card-k { background: #fff; box-shadow: inset 0 0 0 1.5px #E5007D !important; border-top: 6px solid #E5007D; }
+.keep .borrow-card-k .keep-k { color: #B0005F; }
+
+/* competitor verdict: the customers' own faces instead of numbers */
+.alt-verdict .counts > span { display: flex; flex-direction: column; gap: 8px; }
+.alt-verdict .faces { display: flex; }
+.alt-verdict .faces img { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 3px #18280E, 0 0 0 5px #B2EB76; background: #fff; }
+.alt-verdict .faces img + img { margin-left: -6px; }
+
+/* the fictional-shop explainer sits above the report sheet */
+.r-fiction-top { width: min(1248px, calc(100% - 48px)); max-width: none !important; margin: 24px auto 16px; box-sizing: border-box; border-radius: 8px; padding: 14px 20px !important; }
+@media (max-width: 760px) { .r-fiction-top { width: calc(100% - 20px); } }
+
+/* comparison tables with two competitors */
+.compare table:has(thead th:nth-child(4)) thead th:first-child { width: 38%; }
+@media (max-width: 480px) { .compare tbody tr:has(td:nth-of-type(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* footer credit */
+.sift-logo { display: inline-block; height: .95em; width: auto; vertical-align: -0.12em; margin-left: .2em; }
