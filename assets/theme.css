@@ -502,3 +502,4 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
   .hero .preview-people img { width: 40px; height: 40px; }
   .pv-open { align-self: stretch; justify-content: center; }
 }
+.hero .lede strong { font-weight: 600; color: var(--ink); }
