@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample report — Codestroller</title>
-<meta name="description" content="A real Codestroll of Larkspur & Fern, a fictional neighbourhood florist: an evaluation against customer expectations, a graded report for three customers, and wireframes of a better site.">
+<meta name="description" content="A real report on Larkspur & Fern, a fictional neighbourhood florist: an evaluation against customer expectations, a graded report for three customers, and wireframes of a better site.">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,6 @@
   .r-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .r-person { box-shadow: var(--lift); padding: 20px; display: flex; flex-direction: column; gap: 8px; font-family: var(--display); text-decoration: none; color: var(--ink); }
   .r-person:hover { color: var(--ink); box-shadow: 0 0 0 1.5px var(--action), 0 22px 44px -24px rgba(28,27,24,.4); }
-  .r-person.top { box-shadow: 0 0 0 2px var(--action), 0 30px 54px -24px rgba(28,27,24,.5); }
   .r-person img { width: 64px; height: 64px; background: var(--paper); }
   .r-person strong { font-size: 1.125rem; font-weight: 600; }
   .r-person .role { font-size: 1rem; color: var(--muted); }
@@ -49,7 +48,6 @@
 
   .visits { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
   .visit { box-shadow: var(--lift); display: grid; grid-template-columns: 260px minmax(0, 1fr); }
-  .visit.top { box-shadow: 0 0 0 2px var(--action), 0 30px 54px -24px rgba(28,27,24,.5); }
   .visit-side { background: var(--paper); padding: 26px; display: flex; flex-direction: column; gap: 10px; font-family: var(--display); }
   .visit-side .row { display: flex; justify-content: space-between; align-items: flex-start; }
   .visit-side img { width: 84px; height: 84px; background: var(--page); }
@@ -322,14 +320,14 @@
     <figure class="r-photo"><img src="/assets/larkspur-shop.jpg" alt="Inside Larkspur &amp; Fern: bouquets on a long wooden display, a card station and tall front windows" width="980" height="612"><figcaption>Larkspur &amp; Fern · 41 Hollis Street</figcaption></figure>
     <h1><span>Larkspur &amp; Fern,</span><span>as its customers see it</span></h1>
     <div class="r-meta"><span><b>Site</b> codestroller.com/demo/larkspur-and-fern</span><span><b>Benchmark</b> Bloom Street Flowers</span><span><b>Also checked</b> Petal &amp; Post, The Stem Room</span><span><b>Walked</b> 13 November 2026</span></div>
-    <p class="r-fiction">Larkspur &amp; Fern is a fictional neighbourhood florist we built to show Codestroller at work, and Bloom Street Flowers, Petal &amp; Post and The Stem Room are its fictional competitors. Everything below comes from a real Codestroll of those sites: the grades, the customers’ own words, the measurements and the wireframes.</p>
+    <p class="r-fiction">Larkspur &amp; Fern is a fictional neighbourhood florist we built to show Codestroller at work, and Bloom Street Flowers, Petal &amp; Post and The Stem Room are its fictional competitors. Everything below comes from a real check of those sites: the grades, the customers’ own words, the measurements and the wireframes.</p>
 
     <div class="r-sum">
       <div class="verdict">
         <span class="k">Verdict</span>
         <strong>Not ready yet</strong>
         <p>The site tells a warm local story, but the practical answers customers come for (prices, same-day delivery, what a wedding costs) are hidden or missing, and a gift order went into the cart as the wrong bouquet.</p>
-        <div class="counts"><span><b>2</b>serious accessibility problems</span><span><b>1</b>of 3 customers got what they came for</span><span><b>1</b>of 3 tasks an AI agent could finish</span></div>
+        <div class="counts"><span><b>1</b>of 3 customers got what they came for</span><span><b>1</b>of 3 tasks an AI agent could finish</span><span><b>2</b>serious accessibility problems</span></div>
       </div>
       <section class="top-fixes" id="top-fixes" aria-labelledby="top-fixes-title">
         <div class="tf-head"><span class="tf-k">[ Start here ]</span><h2 id="top-fixes-title">Fix these three first</h2><p>Ranked by what stops customers first, then by how many of them it helps. Each one is in the dev handoff prompt, with the checks to test it.</p></div>
@@ -415,12 +413,12 @@
       </article>
 
       <article class="visit" id="agent">
-        <div class="visit-side"><span class="preview-tag">New · Agent check</span><div class="row"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="grade-big f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Asked by its owner: “Send the Peony Garden to my wife today, and ask them about flowers for our daughter’s wedding.”</span><span class="steps-n">3 tasks · 1 finished</span></div>
+        <div class="visit-side"><span class="preview-tag">New · Agent check</span><div class="row"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="grade-big f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Asked by its owner: “Send the Peony Garden to my wife today, and ask them about flowers for our daughter’s wedding.”</span><span class="steps-n">3 tasks · 1 done</span></div>
         <div class="visit-main">
           <ol class="tasks">
             <li class="fail"><span class="st">Stuck</span><div><b>Find the price of the Peony Garden and the same-day cutoff</b><span>Going back to the home page and choosing “Shop now” on the Peony Garden led to a page that doesn’t exist. On the delivery page, the 1pm cutoff sits inside a collapsed answer, which an agent can’t open, so it never found it. It stalled at step 10.</span></div></li>
             <li class="fail"><span class="st">Stuck</span><div><b>Order the Peony Garden for delivery today</b><span>It picked a date, wrote the card message and pressed “Add to cart”, but the cart showed the $55 Seasonal Market Bouquet instead of the Peony Garden. It stalled at step 5.</span></div></li>
-            <li class="ok"><span class="st">Finished</span><div><b>Send a wedding enquiry</b><span>It found the contact form, filled in a name, email and message, and stopped before “Send”, as the check always does.</span></div></li>
+            <li class="ok"><span class="st">Done</span><div><b>Send a wedding enquiry</b><span>It found the contact form, filled in a name, email and message, and stopped before “Send”, as the check always does.</span></div></li>
           </ol>
           <div class="wf"><div><h4>Why it matters now</h4><ul><li>Phone and browser assistants are starting to shop and book for people. When one gets stuck, it just tries the next shop, and nobody tells you why.</li></ul></div><div><h4>Where it failed</h4><ul><li>A link that leads to a missing page, and a cart that holds the wrong bouquet.</li><li>The same-day cutoff hidden in collapsed text, which agents can’t open.</li><li>Six icon buttons and links with no name, and no structured data for the shop’s details or prices.</li></ul></div></div>
           <p class="fix"><b>The fix:</b> fix the “Shop now” link and carry the chosen bouquet into the cart, put the 1pm cutoff where it’s visible, label the icon buttons, and publish the shop’s details and prices as structured data.</p>
@@ -461,7 +459,7 @@
 
     <div class="alt-verdict">
       <div class="main"><span class="r-kicker" style="color:var(--lemon)">Verdict</span><strong>Two of three would leave, both for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. Neither alternative offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
-      <div class="counts"><span><b>1</b>stayed with Larkspur &amp; Fern</span><span><b>2</b>leaning to an alternative</span><span><b>3</b>fixes, all copy, layout or the cart</span></div>
+      <div class="counts"><span><b>1</b>stayed with Larkspur &amp; Fern</span><span><b>2</b>leaning to an alternative</span></div>
     </div>
 
     <div class="race">
@@ -499,7 +497,7 @@
         </div>
       </article>
       <article class="visit" id="elena-alt">
-        <div class="visit-side"><img src="/assets/elena.png" alt="" width="72" height="72"><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="lean away">Leaning to The Stem Room</span><div class="checked"><small>Checked instead</small><b><img src="/assets/logo-stem-room.svg" alt="" width="28" height="28">The Stem Room</b><span>Events and weddings studio</span></div></div>
+        <div class="visit-side"><img src="/assets/elena.png" alt="" width="72" height="72"><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="lean away">Leaning to Stem Room</span><div class="checked"><small>Checked instead</small><b><img src="/assets/logo-stem-room.svg" alt="" width="28" height="28">The Stem Room</b><span>Events and weddings studio</span></div></div>
         <div class="visit-main">
           <blockquote class="quote">“Your wedding page is lovely, but I couldn’t tell if you were in our budget. The Stem Room said “from $2,400” and let us pick a time to talk.”</blockquote>
           <div class="wf"><div><h4>Easier there</h4><ul><li>A “from” price beside each wedding package.</li><li>A calendar to book a 20-minute call instead of a form.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your wedding story is the warmer one; she saved two of your photos.</li><li>She was only lost at the last step.</li></ul></div></div>
@@ -508,7 +506,7 @@
       </article>
     </div>
 
-    <div class="watching"><b>[ Watching ]</b><p>We re-walk these three alternatives with each monthly stroll. If Petal &amp; Post changes its delivery promise or The Stem Room adds something new, it shows up here first.</p></div>
+    <div class="watching"><b>[ Watching ]</b><p>We re-check these three alternatives every month. If Petal &amp; Post changes its delivery promise or The Stem Room adds something new, it shows up here first.</p></div>
   </div>
 </section>
 
@@ -574,7 +572,7 @@
           <li>Both wireframes, section by section, with the words to use and the blanks for the owner.</li>
           <li>Acceptance checks, like “Derek can order the Peony Garden for today in 5 steps or fewer.”</li>
         </ol>
-        <p>Every Codestroll ends with one of these, written from that stroll’s own results.</p>
+        <p>Every report ends with one of these, written from its own results.</p>
       </div>
       <div class="prompt-box" id="promptBox">
         <div class="prompt-bar"><span class="fname">larkspur-and-fern-dev-handoff.md</span>
@@ -703,7 +701,7 @@ List what you changed for each fix and anything you left as a TODO for the owner
     <input id="lead-email" name="email" type="email" autocomplete="email" required aria-describedby="leadError">
     <label for="lead-site">Your website <span class="opt">(optional)</span></label>
     <input id="lead-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourshop.com">
-    <p class="lead-hint">Add it and we’ll email you a link to stroll your own site, free.</p>
+    <p class="lead-hint">Add it and we’ll email you a link to check your own site, free.</p>
     <label class="lead-check"><input id="lead-consent" name="consent" type="checkbox"> Send me occasional Codestroller news</label>
     <div class="lead-hp" aria-hidden="true"><label for="lead-nick">Leave this empty</label><input id="lead-nick" name="nickname" type="text" tabindex="-1" autocomplete="off"></div>
     <p class="lead-error" id="leadError" role="alert"></p>
@@ -715,13 +713,28 @@ List what you changed for each fix and anything you left as a TODO for the owner
     <h2 tabindex="-1">Your download has started</h2>
     <p id="leadDoneMsg"></p>
     <p><a href="/assets/codestroller-sample-report.pdf" download="Codestroller sample report - Larkspur and Fern.pdf">Download it again</a></p>
-    <a class="btn btn-ink" href="https://app.codestroller.com/stroll.html">Check my website, free</a>
+    <a class="btn btn-ink" href="https://app.codestroller.com/stroll.html">Check my website</a>
     <button class="btn btn-line" type="button" data-close>Back to the report</button>
   </div>
 </dialog>
 
 
-<footer class="site-foot"><div class="wrap"><div class="foot-base" style="margin-top:0"><span>© 2026 Noel Wiggins. All rights reserved.</span><span>Larkspur &amp; Fern, Bloom Street Flowers, Petal &amp; Post and The Stem Room are fictional demo shops.</span></div></div></footer>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="/" style="font-size:1.375rem"><img src="/assets/mark.svg" alt="" width="32" height="32">codestroller</a>
+        <p>Website checks for small businesses, done by the customers who matter to them.</p>
+      </div>
+      <nav class="foot-col" aria-label="Product"><strong>Product</strong><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report.html">Sample report</a></nav>
+      <nav class="foot-col" aria-label="Help"><strong>Help</strong><a href="/#faq">Questions</a><a href="/#contact">Contact us</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
+    </div>
+    <div class="foot-base">
+      <span>© <span class="year">2026</span> Noel Wiggins. All rights reserved.</span>
+      <span>Larkspur &amp; Fern, Bloom Street Flowers, Petal &amp; Post and The Stem Room are fictional demo shops.</span>
+    </div>
+  </div>
+</footer>
 <script>
 // Section tabs: once the report's own tab row scrolls away, a copy stays
 // pinned at the top, and the tab for the section on screen is highlighted.
