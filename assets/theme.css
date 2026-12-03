@@ -5,9 +5,14 @@
   --hair: #D3E0C4; --edge: #E1EBD5; --action: #18280E; --on-action: #ffffff;
   --inverse: #18280E; --on-inverse: #ffffff; --walk: #4A5B38; --walk-on-dark: #B2EB76;
   --lemon: #B2EB76; --olive: #4A5B38; --forest: #18280E;
-  --display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-  --read: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  /* Type pairing (2026-12): Tobias headlines, Diatype body/UI, Diatype Mono labels.
+     Newsreader / Geist / Geist Mono are free stand-ins until the licensed webfonts
+     are added; then put the real family first in each stack. */
+  --serif: "Newsreader", "Times New Roman", Georgia, serif;
+  --display: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --read: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --wordmark: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --band-shadow: none;
   --lift: 0 0 0 1px var(--hair), 0 18px 40px -30px rgba(9,15,5,.35);
   --lift-high: 0 0 0 1px var(--hair), 0 30px 60px -34px rgba(9,15,5,.4);
@@ -16,8 +21,8 @@
 }
 body { font-size: 1.125rem; line-height: 1.45; }
 ::selection { background: var(--lemon); color: var(--ink); }
-h1 { font-weight: 560; letter-spacing: -0.035em; line-height: 1.04; }
-h2 { font-weight: 560; letter-spacing: -0.03em; }
+h1 { font-family: var(--serif); font-optical-sizing: auto; font-weight: 400; letter-spacing: -0.03em; line-height: 1.04; }
+h2 { font-family: var(--serif); font-optical-sizing: auto; font-weight: 400; letter-spacing: -0.02em; }
 h3 { font-weight: 560; letter-spacing: -0.015em; }
 .lede, .part-intro { color: var(--text-2); }
 .band { box-shadow: none; border-top: 1px solid var(--hair); }
@@ -49,7 +54,7 @@ h3 { font-weight: 560; letter-spacing: -0.015em; }
 /* hero: sage panel with cut corners */
 .hero { box-shadow: none; background: var(--paper); margin: 0 32px; clip-path: var(--cut); }
 .site-head, .parts-bar { background: #fff; }
-.brand { font-family: var(--display); }
+.brand { font-family: var(--wordmark); }
 
 /* portraits: round, no tile */
 img[src$=".png"][src*="/assets/"] { border-radius: 50%; background: none !important; object-fit: cover; aspect-ratio: 1 / 1; }
@@ -391,7 +396,7 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .lead-dialog::backdrop { background: rgba(9,15,5,.45); }
 .lead-form, .lead-done { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 32px; font-family: var(--read); }
 .lead-k { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--olive); }
-.lead-dialog h2 { margin: 2px 0 4px; font-family: var(--display); font-size: 1.75rem; font-weight: 560; letter-spacing: -0.02em; line-height: 1.15; outline: none; }
+.lead-dialog h2 { margin: 2px 0 4px; font-family: var(--serif); font-size: 1.875rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; outline: none; }
 .lead-intro, .lead-done p { margin: 0 0 10px; font-size: 1rem; line-height: 1.45; color: var(--text-2); }
 .lead-form label { font-family: var(--display); font-size: .9375rem; font-weight: 500; margin-top: 8px; }
 .lead-form .opt { font-weight: 400; color: var(--muted); }
