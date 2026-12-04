@@ -111,3 +111,14 @@ window.__stack = function (st, frontIdx) {
       .catch(function () { finish(false); }); // never block the download on our side
   });
 })();
+
+// Hero stroll: loop the animation, and cycle example addresses in the empty field.
+document.addEventListener('DOMContentLoaded', function () {
+  var st = document.querySelector('.stage'); if (!st) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { st.classList.add('done'); return; }
+  function run() { st.classList.remove('play'); void st.offsetWidth; st.classList.add('play'); }
+  run(); setInterval(run, 11000);
+  var i = document.getElementById('site-url'), ex = ['yourflorist.com','yourbakery.com','yourdentist.com','yourbikeshop.com','yourstudio.com'], k = 0;
+  setInterval(function () { if (document.activeElement !== i && !i.value) i.placeholder = ex[++k % ex.length]; }, 2200);
+});

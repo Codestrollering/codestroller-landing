@@ -49,21 +49,84 @@
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero hero2" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="h2-kicker">For small business websites</p>
+      <h1 id="hero-title">Send three customers and an <span class="h1-agents">AI shopper</span> to your website.</h1>
+      <p class="h2-sub">See who gets what they came for, graded against the promise your business makes, with fixes in plain English.</p>
+      <form class="check h2-form" action="https://app.codestroller.com/stroll.html" method="get">
+        <label class="sr" for="site-url">Your website address</label>
+        <div class="check-row">
+          <input id="site-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourflorist.com" required aria-describedby="check-facts">
+          <button class="btn btn-ink" type="submit" data-track="hero_check_submitted">Check my website free</button>
+        </div>
+        <p class="facts" id="check-facts">First check free · Full report $39 · Ready in about 15 minutes</p>
+        <a class="alt" href="/sample-report.html">Or see a sample report first</a>
+      </form>
+
+      <figure class="stage" aria-label="Animated example: three customers and an AI shopper try a florist's website">
+        <div class="promise"><b>[ The owner’s promise ]</b> <q>Fresh local flowers, delivered the same day, priced up front.</q></div>
+        <div class="stage-grid">
+          <svg class="smap" viewBox="-70 0 730 410" aria-hidden="true">
+            <defs>
+              <clipPath id="av"><circle r="17"/></clipPath>
+              <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E5007D"/></marker>
+            </defs>
+            <rect x="0" y="0" width="640" height="404" rx="10" fill="#fff" stroke="#D3E0C4" stroke-width="1.5"/>
+            <path d="M0 34h640" stroke="#D3E0C4"/>
+            <circle cx="18" cy="17" r="4" fill="#D3E0C4"/><circle cx="32" cy="17" r="4" fill="#D3E0C4"/><circle cx="46" cy="17" r="4" fill="#D3E0C4"/>
+            <rect x="70" y="8" width="230" height="18" rx="4" fill="#F4FAED"/><text x="80" y="21" class="addr">larkspurandfern.com</text>
+            <rect x="24" y="50" width="96" height="14" rx="3" fill="#18280E"/>
+            <rect x="392" y="53" width="40" height="8" rx="2" fill="#C9D6BA"/><rect x="446" y="53" width="40" height="8" rx="2" fill="#C9D6BA"/><rect x="500" y="53" width="48" height="8" rx="2" fill="#C9D6BA"/>
+            <g class="cart"><path d="M592 49h5l4 14h16l3-10h-21" fill="none" stroke="#18280E" stroke-width="2"/><circle cx="603" cy="67" r="2" fill="#18280E"/><circle cx="615" cy="67" r="2" fill="#18280E"/></g>
+            <rect x="24" y="82" width="300" height="140" rx="6" fill="#E6F0DA"/>
+            <path d="M120 190c20-40 40-60 60-30s30-50 60-10" fill="none" stroke="#B9CDA3" stroke-width="3"/>
+            <rect x="350" y="98" width="250" height="16" rx="3" fill="#18280E"/><rect x="350" y="124" width="210" height="8" rx="2" fill="#C9D6BA"/><rect x="350" y="140" width="180" height="8" rx="2" fill="#C9D6BA"/>
+            <rect x="350" y="166" width="120" height="30" rx="4" fill="#18280E"/>
+            <g fill="#F4FAED" stroke="#D3E0C4"><rect x="24" y="240" width="184" height="70" rx="6"/><rect x="228" y="240" width="184" height="70" rx="6"/><rect x="432" y="240" width="184" height="70" rx="6"/></g>
+            <g fill="#C9D6BA"><rect x="36" y="290" width="80" height="8" rx="2"/><rect x="240" y="290" width="70" height="8" rx="2"/><rect x="444" y="290" width="90" height="8" rx="2"/></g>
+            <g fill="#fff" stroke="#D3E0C4"><rect x="24" y="326" width="388" height="24" rx="4"/><rect x="24" y="356" width="388" height="24" rx="4"/></g>
+            <g stroke="#4A5B38" stroke-width="2"><path d="M394 338h10M399 333v10M394 368h10M399 363v10"/></g>
+            <g fill="#C9D6BA"><rect x="36" y="334" width="150" height="8" rx="2"/><rect x="36" y="364" width="120" height="8" rx="2"/></g>
+            <rect x="432" y="326" width="184" height="54" rx="6" fill="#F4FAED" stroke="#D3E0C4"/><rect x="444" y="338" width="100" height="8" rx="2" fill="#C9D6BA"/><rect x="444" y="354" width="70" height="8" rx="2" fill="#C9D6BA"/>
+
+            <!-- trails -->
+            <path id="p-maya"  class="trail t1" d="M-40 200 C 120 170, 330 40, 412 57 C 480 120, 540 250, 524 353"/>
+            <path id="p-derek" class="trail t2" d="M-40 210 C 40 250, 90 265, 116 272 C 150 300, 200 330, 300 338"/>
+            <path id="p-elena" class="trail t3" d="M-40 220 C 120 210, 300 200, 410 181 C 470 200, 520 230, 524 275"/>
+            <path id="p-agent" class="trail t4" d="M-40 230 C 150 330, 300 300, 320 275 C 420 210, 560 110, 606 60"/>
+
+            <!-- walkers -->
+            <g class="walker w1"><circle r="19" fill="#fff"/><image href="/assets/maya.png" x="-17" y="-17" width="34" height="34" clip-path="url(#av)"/><circle r="18" fill="none" stroke="#18280E" stroke-width="1.5"/></g>
+            <g class="walker w2"><circle r="19" fill="#fff"/><image href="/assets/derek.png" x="-17" y="-17" width="34" height="34" clip-path="url(#av)"/><circle r="18" fill="none" stroke="#18280E" stroke-width="1.5"/></g>
+            <g class="walker w3"><circle r="19" fill="#fff"/><image href="/assets/elena.png" x="-17" y="-17" width="34" height="34" clip-path="url(#av)"/><circle r="18" fill="none" stroke="#18280E" stroke-width="1.5"/></g>
+            <g class="walker w4"><circle r="19" fill="#fff"/><image href="/assets/agent-ai.svg" x="-17" y="-17" width="34" height="34" clip-path="url(#av)"/><circle r="18" fill="none" stroke="#18280E" stroke-width="1.5"/></g>
+          <!-- outcomes -->
+            <g class="spin ok o1" transform="translate(541 336)"><circle r="11" fill="#B2EB76" stroke="#18280E" stroke-width="1.5"/><path d="M-5 0l3.5 4 6.5-8" fill="none" stroke="#18280E" stroke-width="2.4"/></g>
+            <g class="spin bad o2" transform="translate(317 321)"><circle r="11" fill="#E5007D"/><text y="5" text-anchor="middle" class="pt">!</text></g>
+            <g class="spin bad o3" transform="translate(541 258)"><circle r="11" fill="#E5007D"/><text y="5" text-anchor="middle" class="pt">!</text></g>
+            <g class="spin bad o4" transform="translate(623 43)"><circle r="11" fill="#E5007D"/><text y="5" text-anchor="middle" class="pt">!</text></g>
+
+            </svg>
+
+          <ol class="swho">
+            <li class="r1"><img src="/assets/maya.png" alt="" width="40" height="40"><span><b>Maya</b> wants the shop’s address<span class="st walk">Looking…</span><span class="st good">Found it in 3 steps</span></span></li>
+            <li class="r2"><img src="/assets/derek.png" alt="" width="40" height="40"><span><b>Derek</b> needs flowers today<span class="st walk">Looking…</span><span class="st bad">Stuck: the 1pm cutoff is hidden in the FAQ</span></span></li>
+            <li class="r3"><img src="/assets/elena.png" alt="" width="40" height="40"><span><b>Elena</b> wants a wedding price<span class="st walk">Looking…</span><span class="st bad">Stuck: no prices, only a contact form</span></span></li>
+            <li class="r4"><img src="/assets/agent-ai.svg" alt="" width="40" height="40"><span><b>AI shopper</b> orders for someone<span class="st walk">Looking…</span><span class="st bad">Stuck: the cart held the wrong bouquet</span></span></li>
+          </ol>
+        </div>
+        <div class="verdict2"><span class="g">1/4</span><span><b>Promise kept for 1 of 4 visitors.</b> Fix first: put a starting price on the wedding page, so Elena can say yes.</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band sample-band" aria-labelledby="sample-title">
     <div class="wrap">
       <div class="hero-text">
-        <h1 id="hero-title">See where customers and <span class="h1-agents">AI shoppers</span> get stuck on your site.</h1>
+        <p class="kicker">What you get back</p><h2 id="sample-title">Where each visitor got stuck, and what to fix first.</h2>
         <p class="lede">Codestroller tests your site with three simulated customers and an <strong>AI agent shopping on someone’s behalf</strong>. Codestroller will show you where each gets stuck, what your competitors are doing to better engage your customers, what to fix first and wireframes showing how.</p>
-        <form class="check" action="https://app.codestroller.com/stroll.html" method="get">
-          <label for="site-url">Your website address</label>
-          <div class="check-row">
-            <input id="site-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourshop.com" required aria-describedby="check-facts">
-            <button class="btn btn-ink" type="submit" data-track="hero_check_submitted">Check my website free</button>
-          </div>
-          <p class="facts" id="check-facts">First test free · About 15 minutes · Nothing to install</p>
-          <p class="note">Nothing on your site is changed. Works on any public website, including Shopify, Squarespace, Wix and WordPress.</p>
-          <a class="alt" href="/sample-report.html">Or see a sample report first</a>
-        </form>
+        <p><a class="btn btn-line" href="/sample-report.html">Open the sample report</a></p>
       </div>
       <figure class="shot">
         <div class="browser">
@@ -108,10 +171,10 @@
               <table>
                 <thead><tr><th scope="col"><span class="sr">What customers look for</span></th><th scope="col">Larkspur &amp; Fern<span>you</span></th><th scope="col">Bloom Street<span>competitor</span></th><th scope="col">Petal &amp; Post<span>competitor</span></th></tr></thead>
                 <tbody>
-<tr><th scope="row"><div class="label"><img src="/assets/elena.png" alt="" width="34" height="34"><span><span class="who">Elena expects</span>A rough idea of wedding cost</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark no">Missing</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span></td></tr>
-<tr><th scope="row"><div class="label"><img src="/assets/derek.png" alt="" width="34" height="34"><span><span class="who">Derek expects</span>The same-day delivery cutoff</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td></tr>
-<tr><th scope="row"><div class="label"><img src="/assets/maya.png" alt="" width="34" height="34"><span><span class="who">Maya expects</span>Opening hours, easy to find</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark part">Partly</span></td></tr>
-<tr><th scope="row"><div class="label"><img src="/assets/maya.png" alt="" width="34" height="34"><span><span class="who">Maya expects</span>The shop’s story and address</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Bloom Street"><span class="mark part">Partly</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span></td></tr>
+<tr><th scope="row"><div class="label"><img src="/assets/elena.png" alt="" width="34" height="34"><span><span class="swho">Elena expects</span>A rough idea of wedding cost</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark no">Missing</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span></td></tr>
+<tr><th scope="row"><div class="label"><img src="/assets/derek.png" alt="" width="34" height="34"><span><span class="swho">Derek expects</span>The same-day delivery cutoff</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td></tr>
+<tr><th scope="row"><div class="label"><img src="/assets/maya.png" alt="" width="34" height="34"><span><span class="swho">Maya expects</span>Opening hours, easy to find</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark part">Partly</span></td></tr>
+<tr><th scope="row"><div class="label"><img src="/assets/maya.png" alt="" width="34" height="34"><span><span class="swho">Maya expects</span>The shop’s story and address</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Bloom Street"><span class="mark part">Partly</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span></td></tr>
 </tbody>
               </table>
               <p class="compare-borrow"><strong>Worth borrowing:</strong> a starting wedding price and the same-day cutoff, up front. <strong>Worth keeping:</strong> the story and the address.</p>
@@ -152,15 +215,15 @@
           <div class="borrow-grid">
             <figure class="borrow-card">
               <div class="borrow-shot"><img src="/assets/compare-bloom-street.jpg" alt="Bloom Street Flowers’ home page, with “Open today 9am–7pm” in a bar across the top and the street address in the header" width="1600" height="600" loading="lazy"><span class="bmk" style="left:0.4%;top:0.7%;width:99.2%;height:16.4%"></span><span class="barr" aria-hidden="true" style="left:50%;top:17.1%;--a:-135deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="bmk" style="left:68.3%;top:22.4%;width:27.2%;height:16.7%"></span><span class="barr" aria-hidden="true" style="left:68.3%;top:39.1%;--a:-45deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span></div>
-              <figcaption><span class="who"><img src="/assets/logo-bloom-street.svg" alt="">Bloom Street Flowers · home page</span><b>Today’s hours and the address, before you scroll</b><span class="you"><strong>For you:</strong> add an “Open today” line and the address to the top of the home page.</span></figcaption>
+              <figcaption><span class="swho"><img src="/assets/logo-bloom-street.svg" alt="">Bloom Street Flowers · home page</span><b>Today’s hours and the address, before you scroll</b><span class="you"><strong>For you:</strong> add an “Open today” line and the address to the top of the home page.</span></figcaption>
             </figure>
             <figure class="borrow-card">
               <div class="borrow-shot"><img src="/assets/compare-petal-post.jpg" alt="Petal &amp; Post’s home page, with “Order by 2pm for delivery today” in a box above the bouquets, each with a price and an Add to cart button" width="1600" height="600" loading="lazy"><span class="bmk" style="left:4.5%;top:36%;width:91%;height:24.7%"></span><span class="barr" aria-hidden="true" style="left:70%;top:60.7%;--a:-120deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span></div>
-              <figcaption><span class="who"><img src="/assets/logo-petal-post.svg" alt="">Petal &amp; Post · home page</span><b>The same-day cutoff and fee, up front</b><span class="you"><strong>For you:</strong> show the 1pm cutoff on the home page and every bouquet page, not only in the FAQ.</span></figcaption>
+              <figcaption><span class="swho"><img src="/assets/logo-petal-post.svg" alt="">Petal &amp; Post · home page</span><b>The same-day cutoff and fee, up front</b><span class="you"><strong>For you:</strong> show the 1pm cutoff on the home page and every bouquet page, not only in the FAQ.</span></figcaption>
             </figure>
             <figure class="borrow-card">
               <div class="borrow-shot"><img src="/assets/compare-stem-room.jpg" alt="The Stem Room’s wedding page, with a “from” price on each package and a panel to book a 20-minute call" width="1600" height="600" loading="lazy"><span class="bmk" style="left:3.1%;top:53.3%;width:26.3%;height:8.8%"></span><span class="barr" aria-hidden="true" style="left:29.4%;top:62.1%;--a:-135deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="bmk" style="left:63.9%;top:38.5%;width:34.8%;height:51.5%"></span><span class="barr" aria-hidden="true" style="left:63.9%;top:72%;--a:-20deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span></div>
-              <figcaption><span class="who"><img src="/assets/logo-stem-room-sm.svg" alt="">The Stem Room · wedding page</span><b>A starting price and a call you can book</b><span class="you"><strong>For you:</strong> add a starting price to Weddings &amp; Events and a booking link with a reply time.</span></figcaption>
+              <figcaption><span class="swho"><img src="/assets/logo-stem-room-sm.svg" alt="">The Stem Room · wedding page</span><b>A starting price and a call you can book</b><span class="you"><strong>For you:</strong> add a starting price to Weddings &amp; Events and a booking link with a reply time.</span></figcaption>
             </figure>
           </div>
             <a class="borrow-more" href="/sample-report.html#alternatives">See the competitor part of the sample report →</a>
@@ -186,9 +249,9 @@
 <div class="mk-form mk-new"><span class="mk-field">Wedding date<span></span></span><span class="mk-field">Venue<span></span></span><span class="mk-field">Colours<span></span></span><span class="mk-field">Guest count<span></span></span><span class="mk-field">Budget<span></span></span><span class="mk-field">Email<span></span></span><span class="mk-field wide">Inspiration you love<span></span></span>
 <div class="mk-formfoot"><span class="mk-btn">Send enquiry</span><span class="mk-small">You’ll see a confirmation straight away. A designer replies within <span class="mk-fill" title="The shop adds its own figure here">a set number of</span> days.</span></div></div></div>
 <div class="mk-foot"><div><b>Visit</b>41 Hollis Street<br>Ashby Heights</div><div><b>Call or email</b>(718) 555-0147<br>hello@larkspurandfern.example</div><div><b>Hours</b>Mon–Fri 9am–6pm · Sat 9am–5pm<br>Sunday closed</div></div></div></div>
-              <span class="pin mkp1" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · what will it cost?</span>
-              <span class="pin mkp2" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · how do we start?</span>
-              <span class="pin mkp3" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · will they reply?</span>
+              <span class="spin mkp1" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · what will it cost?</span>
+              <span class="spin mkp2" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · how do we start?</span>
+              <span class="spin mkp3" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · will they reply?</span>
             </div>
             <figcaption class="caption" style="margin-top:10px">Larkspur &amp; Fern’s Weddings &amp; Events page, laid out again. Blanks are for the owner’s own figures.</figcaption>
           </figure>
