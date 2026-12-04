@@ -528,6 +528,8 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .borrow-card figcaption { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; font-family: var(--display); }
 .borrow-card .who { display: flex; align-items: center; gap: 8px; font-size: .9375rem; color: var(--muted); }
 .borrow-card .who img { width: 22px; height: 22px; }
+.borrow-card .swho { display: flex; align-items: center; gap: 8px; font-size: .875rem; color: var(--muted); }
+.borrow-card .swho img { width: 22px; height: 22px; flex: none; }
 .borrow-card b { font-size: 1.125rem; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .borrow-card p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--text-2); }
 .borrow-card .you { font-size: .9375rem; color: var(--muted); }
