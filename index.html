@@ -22,8 +22,9 @@
  {"@type":"SoftwareApplication","name":"Codestroller","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://app.codestroller.com/","provider":{"@id":"https://codestroller.com/#org"},
   "offers":[
    {"@type":"Offer","name":"Try","price":"0","priceCurrency":"USD","description":"Free check: the verdict, each customer's grade and what happened, the worst moment and the first fix."},
-   {"@type":"Offer","name":"Full report","price":"39","priceCurrency":"USD","description":"One time, per report: the full fix list, competitors, wireframes of a better site, a prompt for your developer and the PDF."},
-   {"@type":"Offer","name":"Shop","price":"49","priceCurrency":"USD","description":"Monthly checks, competitors as a benchmark, AI agent check re-run monthly. Not on sale yet.","availability":"https://schema.org/PreOrder","priceSpecification":{"@type":"UnitPriceSpecification","price":"49","priceCurrency":"USD","unitText":"MONTH"}}
+   {"@type":"Offer","name":"Full report","price":"49","priceCurrency":"USD","description":"One time, per report: the full fix list, competitors, wireframes of a better site, a prompt for your developer and the PDF."},
+   {"@type":"Offer","name":"Monthly","price":"49","priceCurrency":"USD","description":"One site walked again every month: the full report each time, fixes tracked and confirmed, competitors compared.","priceSpecification":{"@type":"UnitPriceSpecification","price":"49","priceCurrency":"USD","unitText":"MONTH"}},
+   {"@type":"Offer","name":"Agency","price":"199","priceCurrency":"USD","description":"Up to 10 sites walked every month, with sites added in bulk, your name on reports and a monthly email to each client.","priceSpecification":{"@type":"UnitPriceSpecification","price":"199","priceCurrency":"USD","unitText":"MONTH"}}
   ]}
 ]}
 </script>
@@ -343,21 +344,21 @@ You are the developer (or AI coding assistant) making changes to the Larkspur &a
         </div>
         <div class="plan">
           <div><h3>Full report</h3><p class="for">Everything you need to fix it, once.</p></div>
-          <div class="price"><b>$39</b><span>one time, per report</span></div>
+          <div class="price"><b>$49</b><span>one time, per report</span></div>
           <ul><li>Everything in Try</li><li>The full fix list, ranked</li><li>How you compare with your competitors</li><li>Wireframes of a better site</li><li>A prompt for your developer</li><li>The whole report as a PDF</li></ul>
           <a class="btn btn-line" href="https://app.codestroller.com/stroll.html">Start with a free check</a>
         </div>
         <div class="plan rec">
-          <div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>Shop</h3><span class="rec-label">Opens soon</span></div><p class="for">Keep walking your site as it changes.</p></div>
-          <div class="price"><b>$49</b><span>a month, once it opens</span></div>
-          <ul><li>Everything in the full report, every month</li><li>A fresh check each month</li><li>Progress over time</li><li>AI agent check, re-run monthly</li><li>Up to 4 competitors as your benchmark</li></ul>
-          <a class="btn btn-ink" href="#contact">Ask about Shop</a>
+          <div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>Monthly</h3><span class="rec-label">Recommended</span></div><p class="for">Keep walking your site as it changes.</p></div>
+          <div class="price"><b>$49</b><span>a month, cancel any time</span></div>
+          <ul><li>The full report, every month</li><li>Your fixes tracked and confirmed</li><li>Your competitors compared each time</li><li>AI agent check, re-run monthly</li><li>Progress over time</li></ul>
+          <a class="btn btn-ink" data-track="plan_clicked" data-plan="monthly" href="https://app.codestroller.com/go/subscribe?plan=monthly">Start Monthly</a>
         </div>
         <div class="plan">
-          <div><h3>Studio</h3><p class="for">For agencies and people who look after many sites.</p></div>
-          <div class="price"><b>Custom</b><span>priced per portfolio</span></div>
-          <ul><li>Everything in Shop, for many sites</li><li>API and MCP access for your own tools</li><li>Developer view with tests to reproduce each issue</li></ul>
-          <a class="btn btn-line" href="#contact">Talk to us</a>
+          <div><h3>Agency</h3><p class="for">For agencies and anyone with many sites.</p></div>
+          <div class="price"><b>$199</b><span>a month, up to 10 sites</span></div>
+          <ul><li>Everything in Monthly, for up to 10 sites</li><li>Add client sites in bulk</li><li>Your name on reports</li><li>A monthly email to each client</li></ul>
+          <a class="btn btn-line" data-track="plan_clicked" data-plan="agency" href="https://app.codestroller.com/go/subscribe?plan=agency">Start Agency</a>
         </div>
       </div>
     </div>
@@ -376,7 +377,8 @@ You are the developer (or AI coding assistant) making changes to the Larkspur &a
         <details><summary>Do I need a developer?</summary><p>Not to run a check or read the report. To make the changes, hand the fix list and sketched pages to whoever looks after your site — they’re written for that.</p></details>
         <details><summary>Is the wireframe a finished website?</summary><p>No — it’s a plan: which pages to change, what goes where, and which customer each part is for. It’s built only from facts on your site, and anything missing, like a price or an event time, is marked for you to fill in.</p></details>
         <details><summary>What is the AI agent check?</summary><p>An AI agent walks your site the way a shopping or booking assistant would, with tasks like finding a price, sending an enquiry or checking out. You get its grade, the step where it got stuck, and fixes that help agents and people alike. It runs in every check, stops before paying or sending anything, and the sample report shows what it looks like.</p></details>
-        <details><summary>What’s free, and what does the $39 report add?</summary><p>The check is free: you see the verdict, each customer’s grade and what happened, the worst moment marked on your page, and the first fix. For $39, one time, you unlock that report in full: every fix ranked, how you compare with your competitors, wireframes of a better site, a prompt for your developer and the PDF. No subscription.</p></details>
+        <details><summary>What’s free, and what does the $49 report add?</summary><p>The check is free: you see the verdict, each customer’s grade and what happened, the worst moment marked on your page, and the first fix. For $49, one time, you unlock that report in full: every fix ranked, how you compare with your competitors, wireframes of a better site, a prompt for your developer and the PDF. No subscription.</p></details>
+        <details><summary>What do the Monthly and Agency plans add?</summary><p>Monthly ($49 a month) walks your site again every month with the same customers and AI agent, so you get the full report each time. The fixes you tick off are checked and confirmed, and your competitors are compared on every check. Agency ($199 a month) does the same for up to 10 sites, and adds bulk adding, your name on reports and a monthly email to each client. Cancel either one any time.</p></details>
         <details><summary>How long does it take?</summary><p>About 15 minutes. You can close the page while it runs; your report waits under Your reports.</p></details>
       </div>
       <div class="contact-wrap faq-contact" id="contact">
