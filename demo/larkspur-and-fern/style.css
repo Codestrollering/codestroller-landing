@@ -5,7 +5,8 @@ a { color: #7a5c6e; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 header { background: #fff; border-bottom: 1px solid #eee4e8; }
 header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; gap: 20px; flex-wrap: wrap; }
-.logo { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: #4b3a44; text-decoration: none; letter-spacing: .02em; }
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: #0D3527; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; letter-spacing: .02em; }
+.logo::before { content: ""; width: 40px; height: 40px; flex: none; background: url(/assets/logo-larkspur-fern-mark.svg) center / contain no-repeat; }
 nav a { margin-left: 22px; text-decoration: none; color: #4b3a44; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
 nav a.cart { margin-left: 30px; }
 .hero { background: linear-gradient(120deg, #f3e6ea, #e9efe3); padding: 90px 0; text-align: center; }
