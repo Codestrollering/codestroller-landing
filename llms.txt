@@ -19,4 +19,7 @@ Codestroller is for owners of small business websites (shops, clinics, studios, 
 
 - [Home](https://codestroller.com/): what Codestroller is, how it works, pricing and FAQ
 - [Sample report](https://codestroller.com/sample-report): a full example report for Larkspur & Fern, a fictional neighbourhood florist, walked by three customers and an AI agent
+- [How to test your website with AI customer personas](https://codestroller.com/guides/test-website-with-ai-customer-personas)
+- [Can AI assistants shop on my website? How to check](https://codestroller.com/guides/can-ai-assistants-shop-on-my-website)
+- [A website usability check for small businesses](https://codestroller.com/guides/website-usability-check-for-small-business)
 - [Start a free check](https://app.codestroller.com/stroll.html): paste a web address to start
