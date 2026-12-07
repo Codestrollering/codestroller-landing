@@ -1,0 +1,25 @@
+# Codestroller
+
+> Codestroller tests a small business's website the way its customers do. Three likely customers and an AI shopping agent walk the site in real browsers, with real tasks, and the owner gets a plain-language report: where each visitor got stuck, how the site compares with competitors, what to fix first, and wireframes of a better site. The first check is free and takes about 15 minutes. Nothing is installed on the site.
+
+Codestroller is for owners of small business websites (shops, clinics, studios, local services) and for the agencies and freelancers who look after them. It answers "where do my customers get stuck on my website?" and "can AI assistants like ChatGPT use my site to find a price, book or buy?".
+
+## Key facts
+
+- What it does: simulated customer personas plus an AI agent visit your site in real browsers and complete tasks such as finding a price, booking, enquiring or checking out. Each visit is graded, and the worst moment is marked on the page.
+- Customers: proposed from what your own site says about your business; one is marked as the customer worth most to you. You can rename them or change what they're after before the check starts.
+- AI agent check: an AI agent tries the same tasks a shopping or booking assistant would, and stops before paying or sending anything. You get its grade, the step where it stalled, and fixes that help agents and people alike.
+- Competitors: similar businesses are suggested and confirmed as real; you can add or remove them.
+- Output: a verdict, a grade per customer, a ranked fix list, competitor comparison, wireframes of a better site, a brief for your developer, and a PDF.
+- Safe: Codestroller does not change your website, log in to it or install anything.
+- Time: about 15 minutes per check.
+- Pricing: see https://codestroller.com/#pricing (first check free; a one-time full report; monthly plans for shops and agencies).
+
+## Pages
+
+- [Home](https://codestroller.com/): what Codestroller is, how it works, pricing and FAQ
+- [Sample report](https://codestroller.com/sample-report): a full example report for Larkspur & Fern, a fictional neighbourhood florist, walked by three customers and an AI agent
+- [How to test your website with AI customer personas](https://codestroller.com/guides/test-website-with-ai-customer-personas)
+- [Can AI assistants shop on my website? How to check](https://codestroller.com/guides/can-ai-assistants-shop-on-my-website)
+- [A website usability check for small businesses](https://codestroller.com/guides/website-usability-check-for-small-business)
+- [Start a free check](https://app.codestroller.com/stroll.html): paste a web address to start
