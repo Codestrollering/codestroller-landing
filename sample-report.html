@@ -296,6 +296,50 @@
     .prompt-text { max-height: none !important; overflow: visible !important; font-size: .8125rem; }
   }
 </style>
+<style>
+  /* Headline number: how many finished here, and at the sites they tried next */
+  .scoreline { position: relative; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); background: var(--page); box-shadow: var(--lift); font-family: var(--display); }
+  .sl-today { padding: 30px 32px 26px; display: flex; flex-direction: column; gap: 10px; }
+  .sl-goal { padding: 30px 28px 26px; background: var(--paper); border-left: 1px solid var(--hair); display: flex; flex-direction: column; gap: 12px; }
+  .sl-k { font-family: var(--mono); font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--olive); }
+  .sl-big { margin: 0; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; font-family: var(--display); font-weight: 400; font-size: 1.25rem; line-height: 1.3; color: var(--text-2); }
+  .sl-big b { font-family: var(--mono); font-weight: 500; font-size: 4.5rem; line-height: .9; letter-spacing: -0.04em; color: var(--ink); }
+  .sl-goal .sl-big b { color: var(--olive); }
+  .sl-big span { flex: 1 1 12ch; }
+  .sl-rival { margin: 2px 0 0; font-size: 1.1875rem; color: var(--ink); }
+  .sl-rival b { white-space: nowrap; font-family: var(--mono); font-weight: 500; background: var(--lemon); padding: 0 6px; }
+  .sl-lead { margin: 0; font-family: var(--mono); font-size: .875rem; line-height: 1.55; color: var(--muted); }
+  .sl-grid { margin-top: 10px; display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
+  .sl-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--edge); font-size: .9375rem; }
+  .sl-headrow { font-family: var(--mono); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 0; }
+  .sl-who { display: grid; grid-template-columns: 32px auto; column-gap: 10px; align-items: center; }
+  .sl-who img { grid-row: span 2; width: 32px; height: 32px; background: var(--paper); }
+  .sl-who b { font-weight: 600; color: var(--ink); line-height: 1.1; }
+  .sl-who em { font-style: normal; font-size: .8125rem; color: var(--muted); }
+  .sl-us, .sl-them { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .8125rem; color: var(--ink); }
+  .sl-us i { width: 12px; height: 12px; flex: none; }
+  .sl-us.ok i { background: var(--forest); }
+  .sl-us.bad i { background: #b4532f; }
+  .sl-us.bad { color: #8a3a1e; }
+  .sl-them img { width: 20px; height: 20px; flex: none; }
+  .sl-them.ok { color: var(--olive); font-weight: 500; }
+  .sl-them.part { color: var(--muted); }
+  .sl-path { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .sl-path li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 1rem; color: var(--ink); }
+  .sl-path .tf-n { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: var(--forest); color: #fff; font-family: var(--mono); font-size: .875rem; }
+  .sl-path em { display: block; font-style: normal; font-size: .875rem; color: var(--muted); }
+  .sl-note { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--hair); font-size: .875rem; line-height: 1.45; color: var(--muted); }
+  @media (max-width: 860px) {
+    .scoreline { grid-template-columns: 1fr; }
+    .sl-goal { border-left: 0; border-top: 1px solid var(--hair); }
+    .sl-today, .sl-goal { padding: 26px 20px 22px; }
+    .sl-big b { font-size: 3.5rem; }
+    .sl-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 6px; }
+    .sl-row .sl-who { grid-column: 1 / -1; }
+    .sl-headrow span:first-child { display: none; }
+  }
+
+</style>
 <link rel="stylesheet" href="/assets/theme.css">
 <script src="/assets/theme.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>
@@ -329,6 +373,31 @@
     <div class="r-meta"><span><b>Site</b> codestroller.com/demo/larkspur-and-fern</span><span><b>Benchmark</b> Bloom Street Flowers</span><span><b>Also checked</b> Petal &amp; Post, The Stem Room</span><span><b>Walked</b> 13 November 2026</span></div>
 
     <div class="r-sum">
+      <section class="scoreline" aria-labelledby="score-title">
+        <div class="sl-today">
+          <span class="sl-k">[ Today ]</span>
+          <h2 id="score-title" class="sl-big"><b>1</b><span>of 4 visitors finished what they came to do</span></h2>
+          <p class="sl-rival">The sites they tried next got <b>3 of 4</b> there.</p>
+          <p class="sl-lead">Petal &amp; Post got Derek his bouquet · The Stem Room got Elena a price · Bloom Street let the agent finish</p>
+          <div class="sl-grid" role="table" aria-label="Who finished, here and at the site they tried next">
+            <div class="sl-row sl-headrow" role="row"><span role="columnheader">Visitor</span><span role="columnheader">Larkspur &amp; Fern</span><span role="columnheader">Where they tried next</span></div>
+            <div class="sl-row" role="row"><span class="sl-who" role="cell"><img src="/assets/maya.png" alt="" width="32" height="32"><b>Maya</b><em>Story and address</em></span><span class="sl-us ok" role="cell"><i></i>Finished · 3 steps</span><span class="sl-them part" role="cell"><img src="/assets/logo-bloom-street.svg" alt="" width="20" height="20">Bloom Street · hours only</span></div>
+            <div class="sl-row" role="row"><span class="sl-who" role="cell"><img src="/assets/derek.png" alt="" width="32" height="32"><b>Derek</b><em>Same-day delivery</em></span><span class="sl-us bad" role="cell"><i></i>Stuck at checkout</span><span class="sl-them ok" role="cell"><img src="/assets/logo-petal-post.svg" alt="" width="20" height="20">Petal &amp; Post · 4 steps</span></div>
+            <div class="sl-row" role="row"><span class="sl-who" role="cell"><img src="/assets/elena.png" alt="" width="32" height="32"><b>Elena</b><em>Wedding pricing</em></span><span class="sl-us bad" role="cell"><i></i>Stopped at a form</span><span class="sl-them ok" role="cell"><img src="/assets/logo-stem-room-sm.svg" alt="" width="20" height="20">The Stem Room · 3 steps</span></div>
+            <div class="sl-row" role="row"><span class="sl-who" role="cell"><img src="/assets/agent-ai.svg" alt="" width="32" height="32"><b>AI agent</b><em>Ordering for someone</em></span><span class="sl-us bad" role="cell"><i></i>1 of 3 tasks</span><span class="sl-them ok" role="cell"><img src="/assets/logo-bloom-street.svg" alt="" width="20" height="20">Bloom Street · 3 of 3 tasks</span></div>
+          </div>
+        </div>
+        <div class="sl-goal">
+          <span class="sl-k">[ The goal ]</span>
+          <p class="sl-big"><b>4</b><span>of 4, ahead of every alternative</span></p>
+          <ol class="sl-path">
+            <li><span class="tf-n">1</span><span>Fix the cart <em>gets Derek and the agent through</em></span></li>
+            <li><span class="tf-n">2</span><span>Wedding starting price <em>gets Elena a number</em></span></li>
+            <li><span class="tf-n">3</span><span>1pm cutoff in view <em>lets the agent finish task 1</em></span></li>
+          </ol>
+          <p class="sl-note">We re-walk the site and the same alternatives every month and show what moved.</p>
+        </div>
+      </section>
       <div class="verdict">
         <span class="k">Verdict</span>
         <strong>Not ready yet</strong>
@@ -461,11 +530,11 @@
   <div class="wrap">
     <span class="r-kicker">Part 3</span>
     <h2 id="alt-title"><span>How you stack up against</span><span>your competitors</span></h2>
-    <p class="part-intro">Real customers rarely buy from the first site they open. So after each visit, Maya, Derek and Elena did what they would do next: they checked one alternative with the same goal. Only Larkspur &amp; Fern is graded; the alternatives get notes on what was easier there.</p>
+    <p class="part-intro">Real customers rarely buy from the first site they open. So after each visit, Maya, Derek, Elena and the AI agent did what they would do next: they tried one alternative with the same goal, read-only. Only Larkspur &amp; Fern is graded; the alternatives get notes on what was easier there.</p>
 
     <div class="alt-verdict">
-      <div class="main"><span class="r-kicker" style="color:var(--lemon)">Verdict</span><strong>Two of three would leave, both for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. Neither alternative offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
-      <div class="counts"><span><span class="faces"><img src="/assets/maya.png" alt="" width="48" height="48"></span>Maya stayed with Larkspur &amp; Fern</span><span><span class="faces"><img src="/assets/derek.png" alt="" width="48" height="48"><img src="/assets/elena.png" alt="" width="48" height="48"></span>Derek and Elena are leaning to an alternative</span></div>
+      <div class="main"><span class="r-kicker" style="color:var(--lemon)">Verdict</span><strong>Three of four would leave, all for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. None of the alternatives offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
+      <div class="counts"><span><span class="faces"><img src="/assets/maya.png" alt="" width="48" height="48"></span>Maya stayed with Larkspur &amp; Fern</span><span><span class="faces"><img src="/assets/derek.png" alt="" width="48" height="48"><img src="/assets/elena.png" alt="" width="48" height="48"><img src="/assets/agent-ai.svg" alt="" width="48" height="48"></span>Derek, Elena and the AI agent are leaning to an alternative</span></div>
     </div>
 
 
@@ -496,6 +565,8 @@
           <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Wrong bouquet at checkout</span></div><div class="ar-trk ar-them"><span class="ar-site"><img class="ar-logo" src="/assets/logo-petal-post.svg" alt="" width="20" height="20">Petal &amp; Post</span><span class="ar-steps" aria-label="4 steps"><i></i><i></i><i></i><i></i></span><span class="ar-end ar-ok">4 steps · Ordered in 4 steps</span></div></div></div>
         <div class="ar-lane"><div class="ar-who"><img src="/assets/elena.png" alt="" width="44" height="44"><div><b>Elena</b><span>Wedding pricing</span></div></div>
           <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Stopped at a contact form</span></div><div class="ar-trk ar-them"><span class="ar-site"><img class="ar-logo" src="/assets/logo-stem-room-sm.svg" alt="" width="20" height="20">The Stem Room</span><span class="ar-steps" aria-label="3 steps"><i></i><i></i><i></i></span><span class="ar-end ar-ok">3 steps · Booked a call</span></div></div></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/agent-ai.svg" alt="" width="44" height="44"><div><b>AI agent</b><span>Order for someone</span></div></div>
+          <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Missing page, wrong bouquet</span></div><div class="ar-trk ar-them"><span class="ar-site"><img class="ar-logo" src="/assets/logo-bloom-street.svg" alt="" width="20" height="20">Bloom Street</span><span class="ar-steps" aria-label="6 steps"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ar-end ar-ok">6 steps · Ready to order</span></div></div></div>
       <div class="race-key"><span><i style="background:var(--forest)"></i>A step on Larkspur &amp; Fern</span><span><i style="background:var(--page);box-shadow:inset 0 0 0 1.5px var(--olive)"></i>A step on the alternative</span><span><i style="background:#b4532f"></i>Where they stopped</span></div>
     </div>
 
@@ -528,6 +599,19 @@
           <blockquote class="quote">“Your wedding page is lovely, but I couldn’t tell if you were in our budget. The Stem Room said “from $2,400” and let us pick a time to talk.”</blockquote>
           <div class="wf"><div><h4>Easier there</h4><ul><li>A “from” price beside each wedding package.</li><li>A calendar to book a 20-minute call instead of a form.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your wedding story is the warmer one; she saved two of your photos.</li><li>She was only lost at the last step.</li></ul></div></div>
           <p class="fix"><b>The fix</b>Give a starting price on Weddings &amp; Events and swap “email us” for a booking link with a reply time.</p>
+        </div>
+      </article>
+      <article class="visit" id="agent-alt">
+        <div class="visit-side"><span class="preview-tag">New · Agent vs competitor</span><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="lean away">Would order at Bloom Street</span><div class="checked"><small>Same request, tried instead</small><b><img src="/assets/logo-bloom-street.svg" alt="" width="28" height="28">Bloom Street Flowers</b><span>Your benchmark</span></div></div>
+        <div class="visit-main">
+          <ol class="tasks">
+            <li class="ok"><span class="st">Done</span><div><b>Find a price and the same-day cutoff</b><span>Both were plain text on the product page: “$68 · Order by 2pm for today”. Step 2.</span></div></li>
+            <li class="ok"><span class="st">Done</span><div><b>Get ready to order a bouquet for today</b><span>Every button had a name and today was open in the date picker. It reached “Add to cart” and stopped, because runs on a competitor’s site never press anything that changes their data. Step 6.</span></div></li>
+            <li class="ok"><span class="st">Done</span><div><b>Find how to ask about wedding flowers</b><span>A labelled “Events enquiry” form, found from the main menu. Step 3.</span></div></li>
+          </ol>
+          <div class="wf"><div><h4>Easier there</h4><ul><li>Prices, cutoff and shop details published as structured data an agent can read without clicking.</li><li>No collapsed answers hiding the facts it needs.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your wedding enquiry was the one task the agent finished on both sites.</li><li>Fix the cart and the cutoff, and you match them on all three.</li></ul></div></div>
+          <p class="fix"><b>The fix</b>Same as the top three: carry the chosen bouquet into the cart, show the 1pm cutoff as plain text, and label the icon buttons.</p>
+          <p class="preview-note">On a competitor’s site the agent is read-only: it reads and clicks through pages but never adds to a cart, submits a form or sends anything.</p>
         </div>
       </article>
     </div>
