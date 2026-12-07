@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample report — Codestroller</title>
+<title>Sample website report: a florist’s site walked by three customers and an AI agent — Codestroller</title>
 <meta name="description" content="A real report on Larkspur & Fern, a fictional neighbourhood florist: an evaluation against customer expectations, a graded report for three customers, and wireframes of a better site.">
+<link rel="canonical" href="https://codestroller.com/sample-report">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Codestroller">
+<meta property="og:url" content="https://codestroller.com/sample-report">
+<meta property="og:title" content="Sample website report: a florist’s site walked by three customers and an AI agent — Codestroller">
+<meta property="og:description" content="A real report on Larkspur & Fern, a fictional neighbourhood florist: an evaluation against customer expectations, a graded report for three customers, and wireframes of a better site.">
+<meta property="og:image" content="https://codestroller.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -312,7 +320,7 @@
       <a href="/#agents">AI agents</a>
       <a href="/#how">How it works</a>
       <a href="/#pricing">Pricing</a>
-      <a href="/sample-report.html" aria-current="page">Sample report</a>
+      <a href="/sample-report" aria-current="page">Sample report</a>
       <span class="nav-end"><a class="btn btn-ink btn-sm" href="https://app.codestroller.com/stroll.html">Check my website</a></span>
     </nav>
   </div>
@@ -752,7 +760,7 @@ List what you changed for each fix and anything you left as a TODO for the owner
         <a class="brand" href="/"><img src="/assets/logo.svg" alt="Codestroller" width="181" height="32"></a>
         <p>Website checks for small businesses, done by the customers who matter to them.</p>
       </div>
-      <nav class="foot-col" aria-label="Product"><strong>Product</strong><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report.html">Sample report</a></nav>
+      <nav class="foot-col" aria-label="Product"><strong>Product</strong><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav>
       <nav class="foot-col" aria-label="Help"><strong>Help</strong><a href="/#faq">Questions</a><a href="/#contact">Contact us</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
     </div>
     <div class="foot-base">
@@ -832,7 +840,7 @@ List what you changed for each fix and anything you left as a TODO for the owner
 (function () {
   var btn = document.getElementById('shareReport'), status = document.getElementById('shareStatus');
   if (!btn) return;
-  var url = 'https://codestroller.com/sample-report.html';
+  var url = 'https://codestroller.com/sample-report';
   var data = { title: 'Codestroller sample report: Larkspur & Fern', text: 'See where customers and AI shoppers got stuck on a florist’s website.', url: url };
   function say(t) { status.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { status.textContent = ''; }, 3000); }
   function copy() {
