@@ -23,7 +23,7 @@ revealEvidence();
 document.getElementById('copy-prompt').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(promptText.textContent.trim());
-    promptStatus.textContent = 'Prompt copied.';
+    promptStatus.textContent = 'Brief copied.';
   } catch {
     promptDetail.open = true;
     const selection = window.getSelection();
@@ -31,7 +31,7 @@ document.getElementById('copy-prompt').addEventListener('click', async () => {
     range.selectNodeContents(promptText);
     selection.removeAllRanges();
     selection.addRange(range);
-    promptStatus.textContent = 'Prompt selected. Use your keyboard to copy it.';
+    promptStatus.textContent = 'Brief selected. Use your keyboard to copy it.';
   }
 });
 
