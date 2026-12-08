@@ -246,7 +246,7 @@
 
   <section class="report-section" id="wireframe">
     <h2>Wireframes for the two key pages</h2>
-    <p class="intro">These storefront mockups show where the fixes go. The shop owner supplies the wedding price and reply time.</p>
+    <p class="intro">These storefront mockups show where the fixes go. The prices and times shown are examples for the shop owner to confirm.</p>
 
     <div class="grid-2">
       <figure id="home-wireframe">
@@ -255,7 +255,7 @@
           <div class="utility">Order by 1pm for same-day delivery, Mon–Sat</div>
           <div class="wire-nav"><span>Shop<br>Weddings &amp; Events</span><span class="shop-logo brand-larkspur" role="img" aria-label="Larkspur &amp; Fern"></span><span>About · Contact<br>Cart (1)</span></div>
           <div class="wire-hero">
-            <div><h3>Your neighbourhood florist since 2014</h3><p>41 Hollis Street · (718) 555-0147<br>Today’s hours: [SHOP HOURS]</p><span class="shop-action">Shop bouquets</span></div>
+            <div><h3>Your neighbourhood florist since 2014</h3><p>41 Hollis Street · (718) 555-0147<br>Today’s hours: 9am–6pm</p><span class="shop-action">Shop bouquets</span></div>
             <img src="/assets/design/larkspur-shop.jpg" width="200" height="170" alt="Flower displays inside the demo florist">
           </div>
           <div class="wire-content">
@@ -275,15 +275,15 @@
         <span class="wireframe-note">Proposed storefront · Weddings &amp; Events</span>
         <div class="shop-wire">
           <div class="wire-nav"><span>Shop<br>Weddings &amp; Events</span><span class="shop-logo brand-larkspur" role="img" aria-label="Larkspur &amp; Fern"></span><span>About · Contact<br>Cart</span></div>
-          <div class="wire-weddings"><h3>Wedding flowers that tell your story</h3><p><strong>Weddings typically start from $[SHOP’S PRICE].</strong></p><span class="shop-action">Tell us about your wedding</span><p>Call (718) 555-0147</p></div>
+          <div class="wire-weddings"><h3>Wedding flowers that tell your story</h3><p><strong>Weddings typically start from $1,800.</strong></p><span class="shop-action">Tell us about your wedding</span><p>Call (718) 555-0147</p></div>
           <div class="wire-content"><h4>What we design</h4><p>Bouquets, boutonnieres, ceremony arches and centrepieces.</p></div>
           <div class="wire-content">
             <h4>Tell us about your wedding</h4>
             <div class="field-layout"><span>Date</span><span>Venue</span><span>Colours</span><span>Guest count</span><span>Budget</span><span>Email</span><span>Inspiration</span></div>
-            <span class="shop-action">Send enquiry</span><p>A designer replies within [NUMBER] days. Confirm receipt after sending.</p>
+            <span class="shop-action">Send enquiry</span><p>We’ll confirm we got it right away. A designer replies within 2 days.</p>
           </div>
         </div>
-        <figcaption><strong>Weddings &amp; Events.</strong> Put the price near the headline and the reply time beside the form. The shop owner supplies both values.</figcaption>
+        <figcaption><strong>Weddings &amp; Events.</strong> Put the price near the headline and the reply time beside the form. The shop owner confirms both values.</figcaption>
       </figure>
     </div>
   </section>
@@ -292,12 +292,12 @@
     <h2>Developer handoff</h2>
     <p class="intro">Use this brief with the wireframes. Its first three tasks follow the same order as the top of the report.</p>
     <div class="prompt-actions">
-      <button class="button accent" type="button" id="copy-prompt">Copy developer prompt</button>
+      <button class="button accent" type="button" id="copy-prompt">Copy the brief</button>
       <button class="button" type="button" id="download-prompt">Download Markdown</button>
       <span class="prompt-status" id="prompt-status" role="status"></span>
     </div>
     <details id="prompt-detail">
-      <summary>Read the developer prompt</summary>
+      <summary>Read the brief</summary>
       <div class="detail-body"><pre id="prompt-text"># Larkspur &amp; Fern website fixes
 
 Implement the following changes using the existing shop’s typography, colours, components and tone. Keep the local story and photography. Use the Home and Weddings &amp; Events wireframes as layout guidance. Leave clearly marked owner TODOs for business facts that the site does not supply.
@@ -312,7 +312,7 @@ Derek and the AI shopper added Peony Garden. Both saw Seasonal Market Bouquet in
 Elena found no price and only a general contact form.
 - Add “Weddings typically start from $[SHOP’S PRICE]” near the top of Weddings &amp; Events.
 - Add a labelled form for date, venue, colours, guest count, budget, email and inspiration. Confirm receipt and say “A designer replies within [NUMBER] days.”
-- Acceptance: Elena can find the starting price and reach the enquiry form in three steps or fewer from Home. The owner supplies the actual price and reply time.
+- Acceptance: Elena can find the starting price and reach the enquiry form in three steps or fewer from Home. The owner confirms the actual price and reply time.
 
 ## 3. Put the 1pm same-day cutoff where shoppers choose
 The cutoff appeared only in a collapsed delivery FAQ. The AI shopper missed it.

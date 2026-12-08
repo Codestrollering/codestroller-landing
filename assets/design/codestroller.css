@@ -625,3 +625,46 @@ body { background:#fcf8f4; }
   #home .mast-cta { padding:6px 9px; font-size:.78rem; }
   #home .mast nav a { font-size:.78rem; }
 }
+
+/* Self-check fixes (2026-12-08): tap targets, visitor cards, cookie notice. */
+
+/* Tap targets: every link and button on a phone is at least 44px tall. */
+#home .report-cover a { min-height:44px; display:inline-flex; align-items:center; }
+@media(max-width:560px) {
+  #home .mast-cta { min-height:44px; }
+  #home .mast .wordmark, #home .footer .wordmark { min-height:44px; }
+  #home .footer-more a { min-height:44px; }
+  #sample-report .brand { min-height:44px; }
+  #sample-report .evidence-links a, #sample-report .visitor .detail-body p:last-child > a:first-child { display:inline-flex; align-items:center; min-height:44px; }
+}
+
+/* Visitor cards: say plainly whether a card is open, and show it. */
+#sample-report .visitor { transition:border-color .15s ease, box-shadow .15s ease; }
+#sample-report .visitor summary { grid-template-columns:52px minmax(0,1fr) auto; }
+#sample-report .visitor summary::after {
+  content:"Show what happened"; grid-column:2 / -1; justify-self:start;
+  display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0 12px;
+  border:1px solid var(--accent); border-radius:999px; color:var(--accent);
+  font-size:.86rem; font-weight:700; line-height:1;
+}
+#sample-report .visitor[open] summary::after { content:"Hide details"; background:var(--accent); color:var(--white); }
+#sample-report .visitor summary:hover::after { background:var(--soft); }
+#sample-report .visitor[open] summary:hover::after { background:var(--accent); opacity:.9; }
+#sample-report .visitor[open] { border-color:var(--accent); box-shadow:inset 4px 0 0 var(--accent); }
+#sample-report .visitor[open] > summary { background:var(--soft); }
+@media(max-width:560px) {
+  #sample-report .visitor summary { grid-template-columns:34px minmax(0,1fr) auto; }
+}
+@media print { #sample-report .visitor summary::after { display:none; } }
+
+/* Cookie notice (injected by app.codestroller.com/analytics.js): match the page,
+   keep it compact, and keep it off the hero form. */
+#csConsent { background:#271323 !important; font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif !important; font-size:14px !important; padding:12px 14px !important; gap:10px 14px !important; left:auto !important; right:16px !important; max-width:400px !important; }
+#csConsent p { font-size:14px !important; line-height:1.4 !important; }
+#csConsent button { font-family:inherit !important; color:#271323; }
+#csConsent button[data-c="no"] { color:#fff; }
+@media(max-width:560px) {
+  #csConsent { left:8px !important; right:8px !important; bottom:8px !important; max-width:none !important; }
+  #csConsent p { flex-basis:100% !important; font-size:13.5px !important; }
+}
+#home input { scroll-margin-bottom:160px; }
