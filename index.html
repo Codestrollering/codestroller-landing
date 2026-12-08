@@ -14,17 +14,11 @@
 <meta property="og:image" content="https://codestroller.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Codestroller: send three customers and an AI shopper to your website to find what’s broken and how to fix it.">
+<meta property="og:image:alt" content="Codestroller: see where your customers get stuck.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@600&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/theme.css">
-<script src="/assets/theme.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","@id":"https://codestroller.com/#website","name":"Codestroller","url":"https://codestroller.com/","publisher":{"@id":"https://codestroller.com/#org"}},
@@ -32,438 +26,266 @@
  {"@type":"SoftwareApplication","name":"Codestroller","description":"Three likely customers and an AI shopping agent walk your website in real browsers and report where they get stuck, how you compare with competitors and what to fix first.","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://app.codestroller.com/","provider":{"@id":"https://codestroller.com/#org"},
   "offers":[
    {"@type":"Offer","name":"Try","price":"0","priceCurrency":"USD","description":"Free check: the verdict, each customer's grade and what happened, the worst moment and the first fix."},
-   {"@type":"Offer","name":"Full report","price":"39","priceCurrency":"USD","description":"One time, per report: the full fix list, competitors, wireframes of a better site, a prompt for your developer and the PDF."},
-   {"@type":"Offer","name":"Shop","price":"49","priceCurrency":"USD","description":"Monthly checks, competitors as a benchmark, AI agent check re-run monthly. Not on sale yet.","availability":"https://schema.org/PreOrder","priceSpecification":{"@type":"UnitPriceSpecification","price":"49","priceCurrency":"USD","unitText":"MONTH"}}
+   {"@type":"Offer","name":"Full report","price":"49","priceCurrency":"USD","description":"One time, per report: the full fix list, competitors, wireframes of a better site, a prompt for your developer and the PDF."},
+   {"@type":"Offer","name":"Monthly","price":"49","priceCurrency":"USD","description":"One site walked again every month: the full report each time, fixes tracked and confirmed, competitors compared.","priceSpecification":{"@type":"UnitPriceSpecification","price":"49","priceCurrency":"USD","unitText":"MONTH"}},
+   {"@type":"Offer","name":"Agency","price":"199","priceCurrency":"USD","description":"Up to 10 sites walked every month, with sites added in bulk, your name on reports and a monthly email to each client.","priceSpecification":{"@type":"UnitPriceSpecification","price":"199","priceCurrency":"USD","unitText":"MONTH"}}
   ]},
- {"@type": "FAQPage", "@id": "https://codestroller.com/#faq", "mainEntity": [{"@type": "Question", "name": "Does Codestroller change my website?", "acceptedAnswer": {"@type": "Answer", "text": "No. It visits your site the way a customer would, in an ordinary browser. Nothing is installed, logged into or edited."}}, {"@type": "Question", "name": "Who are the three customers, and can I change them?", "acceptedAnswer": {"@type": "Answer", "text": "They’re proposed from what your own site says about your business, and one is marked as the customer worth most to you. Before the check starts you can rename them, rewrite what they’re after, or pick a different most valuable customer."}}, {"@type": "Question", "name": "How are competitors chosen?", "acceptedAnswer": {"@type": "Answer", "text": "Codestroller suggests similar businesses and opens each site to confirm it’s real. Suggestions can miss small local shops, so you can remove any and add the ones you actually compete with."}}, {"@type": "Question", "name": "Do I need a developer?", "acceptedAnswer": {"@type": "Answer", "text": "Not to run a check or read the report. To make the changes, hand the fix list and sketched pages to whoever looks after your site — they’re written for that."}}, {"@type": "Question", "name": "Is the wireframe a finished website?", "acceptedAnswer": {"@type": "Answer", "text": "No — it’s a plan: which pages to change, what goes where, and which customer each part is for. It’s built only from facts on your site, and anything missing, like a price or an event time, is marked for you to fill in."}}, {"@type": "Question", "name": "What is the AI agent check?", "acceptedAnswer": {"@type": "Answer", "text": "An AI agent walks your site the way a shopping or booking assistant would, with tasks like finding a price, sending an enquiry or checking out. You get its grade, the step where it got stuck, and fixes that help agents and people alike. It runs in every check, stops before paying or sending anything, and the sample report shows what it looks like."}}, {"@type": "Question", "name": "What’s free, and what does the $39 report add?", "acceptedAnswer": {"@type": "Answer", "text": "The check is free: you see the verdict, each customer’s grade and what happened, the worst moment marked on your page, and the first fix. For $39, one time, you unlock that report in full: every fix ranked, how you compare with your competitors, wireframes of a better site, a prompt for your developer and the PDF. No subscription."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "About 15 minutes. You can close the page while it runs; your report waits under Your reports."}}]}
+ {"@type": "FAQPage", "@id": "https://codestroller.com/#faq", "mainEntity": [{"@type": "Question", "name": "Does Codestroller change my website?", "acceptedAnswer": {"@type": "Answer", "text": "Your website stays as it is. Codestroller visits the public pages and gives you a report with suggested fixes."}}, {"@type": "Question", "name": "Who are the three customers, and can I change them?", "acceptedAnswer": {"@type": "Answer", "text": "They’re simulated customers, each visiting with a different goal. You can review and edit them before you start the check."}}, {"@type": "Question", "name": "How are competitors chosen?", "acceptedAnswer": {"@type": "Answer", "text": "Codestroller suggests sites your customers might consider alongside yours. You can review and edit the list before the check starts."}}, {"@type": "Question", "name": "Do I need a developer?", "acceptedAnswer": {"@type": "Answer", "text": "You can run a check and read the report yourself. If a fix calls for code, the full report includes a prompt you can hand to a developer."}}, {"@type": "Question", "name": "Is the wireframe a finished website?", "acceptedAnswer": {"@type": "Answer", "text": "The wireframe sketches suggested changes to key pages. Use it as a guide when updating your website."}}, {"@type": "Question", "name": "What is the AI agent check?", "acceptedAnswer": {"@type": "Answer", "text": "An AI shopping agent tries tasks like finding prices, starting an enquiry, and getting through checkout. The report shows where it got stuck and what you can fix."}}, {"@type": "Question", "name": "What’s free, and what does the $49 report add?", "acceptedAnswer": {"@type": "Answer", "text": "The free check gives you the verdict, each visitor’s grade, where they got stuck, and what to fix first. The $49 report adds the full ranked fix list, a competitor comparison, wireframes, and a developer prompt, all available as a PDF."}}, {"@type": "Question", "name": "What do the Monthly and Agency plans add?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly reruns the full report and AI agent check, compares competitors, and tracks your fixes. Agency covers up to 10 sites and adds bulk client setup, reports with your name, and a monthly email to each client."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "About 15 minutes. The suggested customers and competitors are ready to review after about 30 seconds."}}]}
 ]}
 </script>
+<link rel="stylesheet" href="/assets/design/codestroller.css">
+<script src="/assets/design/home.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>
 </head>
 <body>
-
-<header class="site-head" id="top">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Codestroller home"><img src="/assets/logo.svg" alt="Codestroller" width="203" height="36"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu
-    </button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="#features">What you get</a>
-      <a href="#agents">AI agents</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="/sample-report">Sample report</a>
-      <span class="nav-end"><a class="btn btn-ink btn-sm" href="https://app.codestroller.com/stroll.html">Check my website</a></span>
-    </nav>
-  </div>
+<div class="cs-site">
+<div id="home">
+<header class="wrap mast" id="top">
+  <a class="wordmark" href="#top"><span class="compass" aria-hidden="true"></span>codestroller</a>
+  <nav aria-label="Main"><a href="#features">What you get</a><a href="#agents">AI agents</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav>
+  <a class="button mast-cta" href="https://app.codestroller.com/stroll.html">Check my website</a>
 </header>
-
-<main>
-  <section class="hero hero2" aria-labelledby="hero-title">
-    <div class="wrap">
-      <h1 id="hero-title">Send three customers and an <span class="h1-agents">AI shopper</span> to your website to find what’s broken and how to fix it.</h1>
-      <p class="h2-sub">See who gets what they came for, how you measure up against your competitors and how your website delivers the promises your business makes.</p>
-      <form class="check h2-form" action="https://app.codestroller.com/stroll.html" method="get">
-        <label class="sr" for="site-url">Your website address</label>
-        <div class="check-row">
-          <input id="site-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourflorist.com" required aria-describedby="check-facts">
-          <button class="btn btn-ink" type="submit" data-track="hero_check_submitted">Check my website free</button>
-        </div>
-        <p class="facts" id="check-facts">First check free · Full report $39 · Ready in about 15 minutes</p>
-        <a class="alt" href="/sample-report">Or see a sample report first</a>
-      </form>
-
-      <figure class="stage" aria-label="Animated example: three customers and an AI shopper try a florist's website">
-        <div class="promise"><b>[ The owner’s promise ]</b> <q>Fresh local flowers, delivered the same day, priced up front.</q></div>
-        <div class="stage-grid">
-          <svg class="smap" viewBox="-70 0 730 410" aria-hidden="true">
-            <defs>
-              <clipPath id="av"><circle r="17"/></clipPath>
-              <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E5007D"/></marker>
-            </defs>
-            <rect x="0" y="0" width="640" height="404" rx="10" fill="#fff" stroke="#D3E0C4" stroke-width="1.5"/>
-            <path d="M0 34h640" stroke="#D3E0C4"/>
-            <circle cx="18" cy="17" r="4" fill="#D3E0C4"/><circle cx="32" cy="17" r="4" fill="#D3E0C4"/><circle cx="46" cy="17" r="4" fill="#D3E0C4"/>
-            <rect x="70" y="8" width="230" height="18" rx="4" fill="#F4FAED"/><text x="80" y="21" class="addr">larkspurandfern.com</text>
-            <rect x="24" y="50" width="96" height="14" rx="3" fill="#18280E"/>
-            <rect x="392" y="53" width="40" height="8" rx="2" fill="#C9D6BA"/><rect x="446" y="53" width="40" height="8" rx="2" fill="#C9D6BA"/><rect x="500" y="53" width="48" height="8" rx="2" fill="#C9D6BA"/>
-            <g class="cart"><path d="M592 49h5l4 14h16l3-10h-21" fill="none" stroke="#18280E" stroke-width="2"/><circle cx="603" cy="67" r="2" fill="#18280E"/><circle cx="615" cy="67" r="2" fill="#18280E"/></g>
-            <rect x="24" y="82" width="300" height="140" rx="6" fill="#E6F0DA"/>
-            <path d="M120 190c20-40 40-60 60-30s30-50 60-10" fill="none" stroke="#B9CDA3" stroke-width="3"/>
-            <rect x="350" y="98" width="250" height="16" rx="3" fill="#18280E"/><rect x="350" y="124" width="210" height="8" rx="2" fill="#C9D6BA"/><rect x="350" y="140" width="180" height="8" rx="2" fill="#C9D6BA"/>
-            <rect x="350" y="166" width="120" height="30" rx="4" fill="#18280E"/>
-            <g fill="#F4FAED" stroke="#D3E0C4"><rect x="24" y="240" width="184" height="70" rx="6"/><rect x="228" y="240" width="184" height="70" rx="6"/><rect x="432" y="240" width="184" height="70" rx="6"/></g>
-            <g fill="#C9D6BA"><rect x="36" y="290" width="80" height="8" rx="2"/><rect x="240" y="290" width="70" height="8" rx="2"/><rect x="444" y="290" width="90" height="8" rx="2"/></g>
-            <g fill="#fff" stroke="#D3E0C4"><rect x="24" y="326" width="388" height="24" rx="4"/><rect x="24" y="356" width="388" height="24" rx="4"/></g>
-            <g stroke="#4A5B38" stroke-width="2"><path d="M394 338h10M399 333v10M394 368h10M399 363v10"/></g>
-            <g fill="#C9D6BA"><rect x="36" y="334" width="150" height="8" rx="2"/><rect x="36" y="364" width="120" height="8" rx="2"/></g>
-            <rect x="432" y="326" width="184" height="54" rx="6" fill="#F4FAED" stroke="#D3E0C4"/><rect x="444" y="338" width="100" height="8" rx="2" fill="#C9D6BA"/><rect x="444" y="354" width="70" height="8" rx="2" fill="#C9D6BA"/>
-
-            <!-- trails -->
-            <path id="p-maya"  class="trail t1" d="M-40 200 C 120 170, 330 40, 412 57 C 480 120, 540 250, 524 353"/>
-            <path id="p-derek" class="trail t2" d="M-40 210 C 40 250, 90 265, 116 272 C 150 300, 200 330, 300 338"/>
-            <path id="p-elena" class="trail t3" d="M-40 220 C 120 210, 300 200, 410 181 C 470 200, 520 230, 524 275"/>
-            <path id="p-agent" class="trail t4" d="M-40 230 C 150 330, 300 300, 320 275 C 420 210, 560 110, 606 60"/>
-
-            <!-- walkers -->
-            <g class="walker w1"><circle r="19" fill="#fff"/><image href="/assets/maya.png" x="-17" y="-17" width="34" height="34" clip-path="url(#av)"/><circle r="18" fill="none" stroke="#18280E" stroke-width="1.5"/></g>
-            <g class="walker w2"><circle r="19" fill="#fff"/><image href="/assets/derek.png" x="-17" y="-17" width="34" height="34" clip-path="url(#av)"/><circle r="18" fill="none" stroke="#18280E" stroke-width="1.5"/></g>
-            <g class="walker w3"><circle r="19" fill="#fff"/><image href="/assets/elena.png" x="-17" y="-17" width="34" height="34" clip-path="url(#av)"/><circle r="18" fill="none" stroke="#18280E" stroke-width="1.5"/></g>
-            <g class="walker w4"><circle r="19" fill="#fff"/><image href="/assets/agent-ai.svg" x="-17" y="-17" width="34" height="34" clip-path="url(#av)"/><circle r="18" fill="none" stroke="#18280E" stroke-width="1.5"/></g>
-          <!-- outcomes -->
-            <g class="spin ok o1" transform="translate(541 336)"><circle r="11" fill="#B2EB76" stroke="#18280E" stroke-width="1.5"/><path d="M-5 0l3.5 4 6.5-8" fill="none" stroke="#18280E" stroke-width="2.4"/></g>
-            <g class="spin bad o2" transform="translate(317 321)"><circle r="11" fill="#E5007D"/><text y="5" text-anchor="middle" class="pt">!</text></g>
-            <g class="spin bad o3" transform="translate(541 258)"><circle r="11" fill="#E5007D"/><text y="5" text-anchor="middle" class="pt">!</text></g>
-            <g class="spin bad o4" transform="translate(623 43)"><circle r="11" fill="#E5007D"/><text y="5" text-anchor="middle" class="pt">!</text></g>
-
-            </svg>
-
-          <ol class="swho">
-            <li class="r1"><img src="/assets/maya.png" alt="" width="40" height="40"><span><b>Maya</b> wants the shop’s address<span class="st walk">Looking…</span><span class="st good">Found it in 3 steps</span></span></li>
-            <li class="r2"><img src="/assets/derek.png" alt="" width="40" height="40"><span><b>Derek</b> needs flowers today<span class="st walk">Looking…</span><span class="st bad">Stuck: the 1pm cutoff is hidden in the FAQ</span></span></li>
-            <li class="r3"><img src="/assets/elena.png" alt="" width="40" height="40"><span><b>Elena</b> wants a wedding price<span class="st walk">Looking…</span><span class="st bad">Stuck: no prices, only a contact form</span></span></li>
-            <li class="r4"><img src="/assets/agent-ai.svg" alt="" width="40" height="40"><span><b>AI shopper</b> orders for someone<span class="st walk">Looking…</span><span class="st bad">Stuck: the cart held the wrong bouquet</span></span></li>
-          </ol>
-        </div>
-        <div class="verdict2"><span class="g">1/4</span><span><b>Promise kept for 1 of 4 visitors.</b> Fix first: put a starting price on the wedding page, so Elena can say yes.</span></div>
-      </figure>
+<main class="wrap">
+  <div class="hero">
+    <div><h1><span>See where</span> <span>your customers</span> <span>get stuck.</span></h1><p><button class="hero-explainer" id="show-simulated-customer" type="button" aria-haspopup="dialog" aria-controls="simulated-customer-dialog">Three simulated customers and an AI shopping agent try your site.</button></p>
+      <form action="https://app.codestroller.com/stroll.html" method="get">
+        <input aria-label="Website address" name="url" autocomplete="url" type="text" inputmode="url" required placeholder="yourwebsite.com">
+        <button class="button" type="submit" data-track="hero_check_submitted">Check my website</button>
+      </form><p class="first-check">First check free</p>
     </div>
-  </section>
-
-  <section class="band sample-band" aria-labelledby="sample-title">
-    <div class="wrap">
-      <div class="hero-text">
-        <p class="kicker">What you get back</p><h2 id="sample-title">Where each visitor got stuck, and what to fix first.</h2>
-        <p class="lede">Codestroller tests your site with three simulated customers and an <strong>AI agent shopping on someone’s behalf</strong>. Codestroller will show you where each gets stuck, what your competitors are doing to better engage your customers, what to fix first and wireframes showing how.</p>
-        <p><a class="btn btn-line" href="/sample-report">Open the sample report</a></p>
-      </div>
-      <figure class="shot">
-        <div class="browser">
-          <div class="browser-bar"><div class="dots" aria-hidden="true"><span></span><span></span><span></span></div><div class="addr">app.codestroller.com/stroll</div></div>
-          <div class="preview">
-            <div class="preview-top"><div class="preview-grade small" aria-hidden="true">1/4</div><div><span class="preview-k">Larkspur &amp; Fern · sample report</span><strong>Only one of four test visitors got what they came for.</strong></div></div>
-            <ul class="preview-people">
-              <li class="pv-key"><img src="/assets/elena.png" alt="" width="72" height="72"><span class="pv-text"><span class="pv-who"><strong>Elena</strong> <em class="pv-tag">Most valuable customer</em></span><span class="pv-goal">Wanted a rough price for wedding flowers</span><span class="pv-what">Found no prices anywhere, only a general contact form</span></span><b class="pgrade" aria-label="Grade D">D</b></li>
-              <li class="pv-key"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="pv-text"><span class="pv-who"><strong>AI agent</strong> <em class="pv-tag">Shopping for someone</em></span><span class="pv-goal">Tried to order the Peony Garden for today</span><span class="pv-what">Cart held a different bouquet, so it stalled</span></span><b class="pgrade f" aria-label="Grade F">F</b></li>
-              <li><img src="/assets/derek.png" alt="" width="72" height="72"><span class="pv-text"><span class="pv-who"><strong>Derek</strong></span><span class="pv-goal">Needed flowers today</span><span class="pv-what">Couldn’t confirm same-day delivery: the 1pm cutoff was hidden in a collapsed FAQ</span></span><b class="pgrade" aria-label="Grade D">D</b></li>
-              <li><img src="/assets/maya.png" alt="" width="72" height="72"><span class="pv-text"><span class="pv-who"><strong>Maya</strong></span><span class="pv-goal">New nearby, wanted the shop’s story and address</span><span class="pv-what">Found both in 3 steps; hours were only on Contact</span></span><b class="pgrade a" aria-label="Grade A">A</b></li>
-            </ul>
-            <a class="btn btn-line pv-open" href="/sample-report">Open the full sample report</a>
-          </div>
-        </div>
-        <figcaption class="caption">From a real test of a fictional florist’s site.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-
-  <section class="band" id="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="features-title"><span>What you get</span><span>in every report</span></h2>
-        <a class="btn btn-line btn-sm" href="/sample-report">Open the sample report</a>
-      </div>
-      <div class="features">
-        <div class="feature">
-          <div class="feature-text">
-            <span class="kicker">1 · An evaluation</span>
-            <h3>Your site, measured against what customers expect</h3>
-            <p>Every expectation your customers bring — opening hours, the next event, a smooth checkout, a site that works on a phone — checked on your live site and marked met, partly met or missing. Competitors set the benchmark, so you see what they do better and what you do better.</p>
-          </div>
-          <figure class="feature-media">
-            <div class="compare">
-              <div class="compare-head">
-                <span class="compare-title">How you compare</span>
-                <span class="compare-sub">Larkspur &amp; Fern vs two competitors</span>
-              </div>
-              <p class="compare-sum">The site tells a warm local story, but both competitors show prices and the same-day cutoff up front, and Bloom Street gives couples a starting wedding price.</p>
-              <table>
-                <thead><tr><th scope="col"><span class="sr">What customers look for</span></th><th scope="col">Larkspur &amp; Fern<span>you</span></th><th scope="col">Bloom Street<span>competitor</span></th><th scope="col">Petal &amp; Post<span>competitor</span></th></tr></thead>
-                <tbody>
-<tr><th scope="row"><div class="label"><img src="/assets/elena.png" alt="" width="34" height="34"><span><span class="swho">Elena expects</span>A rough idea of wedding cost</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark no">Missing</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span></td></tr>
-<tr><th scope="row"><div class="label"><img src="/assets/derek.png" alt="" width="34" height="34"><span><span class="swho">Derek expects</span>The same-day delivery cutoff</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td></tr>
-<tr><th scope="row"><div class="label"><img src="/assets/maya.png" alt="" width="34" height="34"><span><span class="swho">Maya expects</span>Opening hours, easy to find</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Petal &amp; Post"><span class="mark part">Partly</span></td></tr>
-<tr><th scope="row"><div class="label"><img src="/assets/maya.png" alt="" width="34" height="34"><span><span class="swho">Maya expects</span>The shop’s story and address</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span></td><td data-col="Bloom Street"><span class="mark part">Partly</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span></td></tr>
-</tbody>
-              </table>
-              <p class="compare-borrow"><strong>Worth borrowing:</strong> a starting wedding price and the same-day cutoff, up front. <strong>Worth keeping:</strong> the story and the address.</p>
-            </div>
-            <figcaption class="caption">Four of the seven expectations in the sample report.</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature flip">
-          <div class="feature-text">
-            <span class="kicker">2 · A graded report</span>
-            <h3>Where your site fails and succeeds, for three customers and an AI agent</h3>
-            <p>Three people chosen for your business, one marked as the customer worth most to you, and an AI agent each get a grade for their visit, with what worked, where it failed, their own words, and the fix.</p>
-          </div>
-          <div class="feature-media stack-wrap">
-          <div class="people stack" aria-label="Four graded visitors: three customers and an AI agent">
-            <article class="person"><div class="person-top"><img src="/assets/maya.png" alt="" width="72" height="72"><span class="pgrade a" aria-label="Grade A">A</span></div><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="want">Found the story, address and hours in three steps.</span></article>
-            <article class="person"><div class="person-top"><img src="/assets/derek.png" alt="" width="72" height="72"><span class="pgrade" aria-label="Grade D">D</span></div><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="want">Chose a bouquet for today, but checkout showed a different one.</span></article>
-            <article class="person top"><span class="badge">★ Most valuable</span><div class="person-top"><img src="/assets/elena.png" alt="" width="72" height="72"><span class="pgrade" aria-label="Grade D">D</span></div><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="want">Found no wedding prices anywhere, just “email us”.</span></article>
-            <article class="person agent-card"><span class="preview-tag">New · Agent check</span><div class="person-top"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="pgrade f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="want">Hit a missing page and a cart with the wrong bouquet; finished only the wedding enquiry.</span></article>
-          </div>
-            <ul class="stack-legend" aria-label="Grades for all four visitors">
-              <li><button type="button" data-card="0"><img src="/assets/maya.png" alt="" width="28" height="28"><span>Maya</span><b class="pgrade a">A</b></button></li>
-              <li><button type="button" data-card="1"><img src="/assets/derek.png" alt="" width="28" height="28"><span>Derek</span><b class="pgrade">D</b></button></li>
-              <li><button type="button" data-card="2"><img src="/assets/elena.png" alt="" width="28" height="28"><span>Elena</span><b class="pgrade">D</b></button></li>
-              <li><button type="button" data-card="3"><img src="/assets/agent-ai.svg" alt="" width="28" height="28"><span>AI agent</span><b class="pgrade f">F</b></button></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="feature wide" id="competitors">
-          <div class="feature-text">
-            <span class="kicker">3 · Your competitors</span>
-            <h3>How you measure up to your competitors</h3>
-            <p>See how your competitors are better engaging your customers, and what to learn from them. Each idea is marked on the competitor’s own page, with what it means for your site.</p>
-          </div>
-          <div class="feature-media borrow">
-          <div class="borrow-grid">
-            <figure class="borrow-card">
-              <div class="borrow-shot"><img src="/assets/compare-bloom-street.jpg" alt="Bloom Street Flowers’ home page, with “Open today 9am–7pm” in a bar across the top and the street address in the header" width="1600" height="600" loading="lazy"><span class="bmk" style="left:0.4%;top:0.7%;width:99.2%;height:16.4%"></span><span class="barr" aria-hidden="true" style="left:50%;top:17.1%;--a:-135deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="bmk" style="left:68.3%;top:22.4%;width:27.2%;height:16.7%"></span><span class="barr" aria-hidden="true" style="left:68.3%;top:39.1%;--a:-45deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span></div>
-              <figcaption><span class="swho"><img src="/assets/logo-bloom-street.svg" alt="">Bloom Street Flowers · home page</span><b>Today’s hours and the address, before you scroll</b><span class="you"><strong>For you:</strong> add an “Open today” line and the address to the top of the home page.</span></figcaption>
-            </figure>
-            <figure class="borrow-card">
-              <div class="borrow-shot"><img src="/assets/compare-petal-post.jpg" alt="Petal &amp; Post’s home page, with “Order by 2pm for delivery today” in a box above the bouquets, each with a price and an Add to cart button" width="1600" height="600" loading="lazy"><span class="bmk" style="left:4.5%;top:36%;width:91%;height:24.7%"></span><span class="barr" aria-hidden="true" style="left:70%;top:60.7%;--a:-120deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span></div>
-              <figcaption><span class="swho"><img src="/assets/logo-petal-post.svg" alt="">Petal &amp; Post · home page</span><b>The same-day cutoff and fee, up front</b><span class="you"><strong>For you:</strong> show the 1pm cutoff on the home page and every bouquet page, not only in the FAQ.</span></figcaption>
-            </figure>
-            <figure class="borrow-card">
-              <div class="borrow-shot"><img src="/assets/compare-stem-room.jpg" alt="The Stem Room’s wedding page, with a “from” price on each package and a panel to book a 20-minute call" width="1600" height="600" loading="lazy"><span class="bmk" style="left:3.1%;top:53.3%;width:26.3%;height:8.8%"></span><span class="barr" aria-hidden="true" style="left:29.4%;top:62.1%;--a:-135deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="bmk" style="left:63.9%;top:38.5%;width:34.8%;height:51.5%"></span><span class="barr" aria-hidden="true" style="left:63.9%;top:72%;--a:-20deg"><svg viewBox="0 0 120 48"><path d="M6 17H82V5l32 19-32 19V31H6z" fill="#E5007D" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></span></div>
-              <figcaption><span class="swho"><img src="/assets/logo-stem-room-sm.svg" alt="">The Stem Room · wedding page</span><b>A starting price and a call you can book</b><span class="you"><strong>For you:</strong> add a starting price to Weddings &amp; Events and a booking link with a reply time.</span></figcaption>
-            </figure>
-          </div>
-            <a class="borrow-more" href="/sample-report#alternatives">See the competitor part of the sample report →</a>
-          </div>
-        </div>
-
-        <div class="feature">
-          <div class="feature-text">
-            <span class="kicker">4 · A wireframe</span>
-            <h3>How a better site could deliver what they expect</h3>
-            <p>Two or three of your pages laid out again around your customers, with each one’s needs pinned to the part made for them. Built only from facts on your own site, so you can hand it to whoever looks after your site.</p>
-          </div>
-          <figure class="feature-media">
-            <div class="mk-wrap" role="img" aria-label="Larkspur and Fern's Weddings and Events page, redesigned: a starting price, what they design, and a wedding enquiry form with a reply time. Pins show what each part answers for Elena: the cost, how to start, and when she will hear back.">
-              <div class="mk-scale" aria-hidden="true"><div class="mk"><div class="mk-info"><span>Open Mon–Fri 9am–6pm · Sat 9am–5pm · Sun closed</span><span>41 Hollis Street, Ashby Heights</span><span>(718) 555-0147</span></div><div class="mk-nav"><span class="mk-logo">Larkspur &amp; Fern</span><span class="mk-links"><span>Shop</span><span class="on">Weddings &amp; Events</span><span>About</span><span>Contact</span><span>Cart (1)</span></span></div>
-<div class="mk-hero"><div><h4 class="big">Wedding flowers that tell your story</h4><p class="mk-lede">Our designers work closely with every couple on bouquets, boutonnieres, ceremony arches and centrepieces that suit your style, season and venue.</p>
-<span class="mk-price mk-new">Weddings typically start from <b>$<span class="mk-fill" title="The shop adds its own figure here">shop’s price</span></b><span class="newtag">NEW</span></span>
-<div class="mk-btns"><span class="mk-btn">Tell us about your wedding</span><span class="mk-btn ghost">Call (718) 555-0147</span></div></div>
-<div class="mk-photo">Photo: a past wedding the shop designed</div></div>
-<div class="mk-sec"><h5>What we design</h5><p class="mk-small">Every wedding is different, so there are no set packages. We also design for corporate events, launches, dinners and parties.</p>
-<div class="mk-tiles"><div class="mk-tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="9" r="2"/><path d="M12 7a2.5 2.5 0 1 1 2-3.5M14 9a2.5 2.5 0 1 1 3.5 2M12 11a2.5 2.5 0 1 1-2 3.5M10 9a2.5 2.5 0 1 1-3.5-2M12 11v10M12 17c2-2 4-2 5-2"/></svg>Bouquets</div><div class="mk-tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="14" r="6"/><path d="M9 4h6l-3 4z"/></svg>Boutonnieres</div><div class="mk-tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10"/><path d="M3 21h18"/></svg>Ceremony arches</div><div class="mk-tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10h16M7 10v10M17 10v10"/><path d="M12 10V6M10 4h4"/></svg>Centrepieces</div></div></div>
-<div class="mk-sec alt"><h5>Tell us about your wedding<span class="newtag">NEW</span></h5><p class="mk-small">The details our designers ask for, in one place.</p>
-<div class="mk-form mk-new"><span class="mk-field">Wedding date<span></span></span><span class="mk-field">Venue<span></span></span><span class="mk-field">Colours<span></span></span><span class="mk-field">Guest count<span></span></span><span class="mk-field">Budget<span></span></span><span class="mk-field">Email<span></span></span><span class="mk-field wide">Inspiration you love<span></span></span>
-<div class="mk-formfoot"><span class="mk-btn">Send enquiry</span><span class="mk-small">You’ll see a confirmation straight away. A designer replies within <span class="mk-fill" title="The shop adds its own figure here">a set number of</span> days.</span></div></div></div>
-<div class="mk-foot"><div><b>Visit</b>41 Hollis Street<br>Ashby Heights</div><div><b>Call or email</b>(718) 555-0147<br>hello@larkspurandfern.example</div><div><b>Hours</b>Mon–Fri 9am–6pm · Sat 9am–5pm<br>Sunday closed</div></div></div></div>
-              <span class="spin mkp1" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · what will it cost?</span>
-              <span class="spin mkp2" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · how do we start?</span>
-              <span class="spin mkp3" aria-hidden="true"><img src="/assets/elena.png" alt="" width="72" height="72">Elena · will they reply?</span>
-            </div>
-            <figcaption class="caption" style="margin-top:10px">Larkspur &amp; Fern’s Weddings &amp; Events page, laid out again. Blanks are for the owner’s own figures.</figcaption>
-          </figure>
-        </div>
-
-        <div class="feature flip" id="dev-prompt">
-          <div class="feature-text">
-            <span class="kicker">5 · A prompt for your developer</span>
-            <h3>A ready-to-send brief for whoever builds your site</h3>
-            <p>Every report ends with a prompt you copy and share with your developer, or paste into an AI coding tool. It covers who your customers are, each fix tied to where they got stuck, what goes on each page, and checks to test the work against.</p>
-          </div>
-          <figure class="feature-media">
-            <div class="home-prompt">
-              <div class="home-prompt-bar"><span>larkspur-and-fern-dev-handoff.md</span></div>
-              <pre tabindex="0" aria-label="Excerpt of the sample dev handoff prompt"># Dev handoff: Larkspur &amp; Fern
-
-You are the developer (or AI coding assistant) making changes to the Larkspur &amp; Fern website. It comes with 2 wireframes of better pages: Home, and Weddings &amp; Events.
-
-## Who the site is for
-
-1. Elena, couple planning a wedding (most valuable customer: serve her first)
-   - How it went: grade D in 10 steps. No prices anywhere; the only next step was a contact form with no reply time.
-
-## Fixes, in priority order
-
-### Fix 1: Make the cart hold the bouquet that was chosen
-- Derek and the AI agent both added the Peony Garden; checkout showed a different bouquet.
-- Fixed when: adding any bouquet puts that bouquet, size and date in the cart, and checkout shows the same item.</pre>
-            </div>
-            <a class="borrow-more" href="/sample-report#handoff">Read the full prompt in the sample report →</a>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="agents" id="agents" aria-labelledby="agents-title">
-    <div class="wrap">
-      <div class="agents-top">
-        <div class="agents-text">
-          <span class="kicker">New · AI agent check</span>
-          <h2 id="agents-title"><span>Get ready</span><span>for AI agents</span></h2>
-          <p class="agents-lede">Future proof your site and get it ready for customers who send an AI assistant to book or buy for them. Codestroller will test your site with real tasks, show where an AI agent gets stuck and show you how to fix it.</p>
-          <div class="agents-actions"><a class="btn btn-paper" href="https://app.codestroller.com/stroll.html">Check my website</a><a class="btn btn-line-inverse" href="/sample-report#agent">See the agent check</a></div>
-        </div>
-        <figure class="agent-log" aria-label="Example: an AI agent’s visit to Larkspur &amp; Fern">
-          <div class="agent-log-head"><img src="/assets/agent-ai.svg" alt="" width="56" height="56"><div><span class="agent-log-k">Agent visit · Larkspur &amp; Fern</span><strong>Finished 1 of 3 tasks</strong></div><span class="pgrade f" aria-label="Grade F">F</span></div>
-          <ol>
-            <li><span class="st">Stuck</span><span>Find the same-day cutoff: hidden in collapsed text</span></li>
-            <li><span class="st">Stuck</span><span>Order the Peony Garden: the cart held a different bouquet</span></li>
-            <li class="ok"><span class="st">Done</span><span>Fill in a wedding enquiry, up to “Send”</span></li>
-          </ol>
-          <figcaption>A recorded run from the sample report. The fix: links and carts that do what they say, key facts out in the open, and prices and hours an agent can read.</figcaption>
-        </figure>
-      </div>
-      <ol class="agent-steps">
-        <li><span class="agent-n">01</span><h3>Bulletproof the tasks that matter</h3><p>The agent tries what your customers’ assistants will: find a price, book or enquire, check out. Each step is logged, so you see the exact moment it stalled and why.</p></li>
-        <li><span class="agent-n">02</span><h3>Optimise for how agents read</h3><p>A fix list written for agents: buttons and links with clear labels, forms that don’t make it guess, confirmations on screen, and prices, hours and policies published as structured data.</p></li>
-        <li><span class="agent-n">03</span><h3>Keep it working as assistants change</h3><p>Assistants change fast. A monthly re-check runs the same tasks again, flags anything that breaks, and tracks your agent grade over time.</p></li>
+    <div class="hero-art">
+      <ol class="hero-map" aria-label="Example customer journey" role="list">
+        <li class="hero-stage journey-diamond" data-stage="visit"><span class="hero-stage-label">Visit</span><span class="journey-icon is-site" aria-hidden="true"></span></li>
+        <li class="hero-stage journey-diamond" data-stage="search"><span class="hero-stage-label">Search</span><span class="journey-icon is-find" aria-hidden="true"></span></li>
+        <li class="hero-stage journey-diamond" data-stage="cart"><span class="hero-stage-label">Cart</span><span class="journey-icon is-cart" aria-hidden="true"></span></li>
+        <li class="hero-stage journey-diamond" data-stage="checkout"><span class="hero-stage-label">Checkout</span><span class="journey-icon is-checkout" aria-hidden="true"></span></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="band" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="how-title"><span>From your address</span><span>to answers in 15 minutes</span></h2>
-        <a class="btn btn-ink btn-sm" href="https://app.codestroller.com/stroll.html">Check my website</a>
-      </div>
-      <ol class="steps">
-        <li><span class="num">1</span><h3>Paste your address</h3><p>No login to your site, no code, nothing to install. Codestroller visits it the way a customer would.</p></li>
-        <li><span class="num">2</span><h3>Check who walks it</h3><p>About 30 seconds later, meet your three customers and the competitors they’d weigh you against. Edit anything, then start.</p></li>
-        <li><span class="num">3</span><h3>Read your report</h3><p>Your evaluation against customer expectations, each customer’s graded visit, and a wireframe of a better site.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band" id="pricing" aria-labelledby="pricing-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="pricing-title"><span>One shop or many,</span><span>priced to match</span></h2>
-        <a class="btn btn-line btn-sm" href="#faq">Ask about pricing</a>
-      </div>
-      <div class="plans">
-        <div class="plan">
-          <div><h3>Try</h3><p class="for">See where your customers get stuck.</p></div>
-          <div class="price"><b>$0</b><span>free check</span></div>
-          <ul><li>The verdict and each customer’s grade</li><li>What happened on each visit</li><li>The worst moment, marked on the page</li><li>Your first fix</li></ul>
-          <a class="btn btn-line" href="https://app.codestroller.com/stroll.html">Check my website</a>
-        </div>
-        <div class="plan">
-          <div><h3>Full report</h3><p class="for">Everything you need to fix it, once.</p></div>
-          <div class="price"><b>$39</b><span>one time, per report</span></div>
-          <ul><li>Everything in Try</li><li>The full fix list, ranked</li><li>How you compare with your competitors</li><li>Wireframes of a better site</li><li>A prompt for your developer</li><li>The whole report as a PDF</li></ul>
-          <a class="btn btn-line" href="https://app.codestroller.com/stroll.html">Start with a free check</a>
-        </div>
-        <div class="plan rec">
-          <div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>Shop</h3><span class="rec-label">Opens soon</span></div><p class="for">Keep walking your site as it changes.</p></div>
-          <div class="price"><b>$49</b><span>a month, once it opens</span></div>
-          <ul><li>Everything in the full report, every month</li><li>A fresh check each month</li><li>Progress over time</li><li>AI agent check, re-run monthly</li><li>Up to 4 competitors as your benchmark</li></ul>
-          <a class="btn btn-ink" href="#contact">Ask about Shop</a>
-        </div>
-        <div class="plan">
-          <div><h3>Studio</h3><p class="for">For agencies and people who look after many sites.</p></div>
-          <div class="price"><b>Custom</b><span>priced per portfolio</span></div>
-          <ul><li>Everything in Shop, for many sites</li><li>API and MCP access for your own tools</li><li>Developer view with tests to reproduce each issue</li></ul>
-          <a class="btn btn-line" href="#contact">Talk to us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="faq-title"><span>Questions owners</span><span>ask first</span></h2>
-        <a class="btn btn-ink btn-sm" href="https://app.codestroller.com/stroll.html">Check my website</a>
-      </div>
-      <div class="faq"><!-- If you change a question or answer here, update the FAQPage JSON-LD in <head> to match. -->
-        <details><summary>Does Codestroller change my website?</summary><p>No. It visits your site the way a customer would, in an ordinary browser. Nothing is installed, logged into or edited.</p></details>
-        <details open><summary>Who are the three customers, and can I change them?</summary><p>They’re proposed from what your own site says about your business, and one is marked as the customer worth most to you. Before the check starts you can rename them, rewrite what they’re after, or pick a different most valuable customer.</p></details>
-        <details><summary>How are competitors chosen?</summary><p>Codestroller suggests similar businesses and opens each site to confirm it’s real. Suggestions can miss small local shops, so you can remove any and add the ones you actually compete with.</p></details>
-        <details><summary>Do I need a developer?</summary><p>Not to run a check or read the report. To make the changes, hand the fix list and sketched pages to whoever looks after your site — they’re written for that.</p></details>
-        <details><summary>Is the wireframe a finished website?</summary><p>No — it’s a plan: which pages to change, what goes where, and which customer each part is for. It’s built only from facts on your site, and anything missing, like a price or an event time, is marked for you to fill in.</p></details>
-        <details><summary>What is the AI agent check?</summary><p>An AI agent walks your site the way a shopping or booking assistant would, with tasks like finding a price, sending an enquiry or checking out. You get its grade, the step where it got stuck, and fixes that help agents and people alike. It runs in every check, stops before paying or sending anything, and the sample report shows what it looks like.</p></details>
-        <details><summary>What’s free, and what does the $39 report add?</summary><p>The check is free: you see the verdict, each customer’s grade and what happened, the worst moment marked on your page, and the first fix. For $39, one time, you unlock that report in full: every fix ranked, how you compare with your competitors, wireframes of a better site, a prompt for your developer and the PDF. No subscription.</p></details>
-        <details><summary>How long does it take?</summary><p>About 15 minutes. You can close the page while it runs; your report waits under Your reports.</p></details>
-      </div>
-      <div class="contact-wrap faq-contact" id="contact">
-        <div>
-          <h3 id="contact-title">Still have a question?</h3>
-          <p class="contact-lede">Write to us and we’ll reply by email.</p>
-        </div>
-        <form class="contact-form" id="contactForm" novalidate>
-          <label for="c-name">Your name</label>
-          <input id="c-name" name="name" type="text" autocomplete="name">
-          <label for="c-email">Your email (so we can reply)</label>
-          <input id="c-email" name="email" type="email" autocomplete="email" required>
-          <label for="c-message">Your question</label>
-          <textarea id="c-message" name="message" rows="5" required></textarea>
-          <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <button class="btn btn-ink" type="submit">Send message</button>
-          <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing" aria-labelledby="closing-title">
-    <div class="wrap">
-      <h2 id="closing-title"><span>Your customers are</span><span>already walking your site.</span></h2>
-      <div class="actions">
-        <a class="btn btn-paper" href="https://app.codestroller.com/stroll.html">Check my website</a>
-        <a class="btn btn-line-inverse" href="/sample-report">See a sample report</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a class="brand" href="/"><img src="/assets/logo.svg" alt="Codestroller" width="181" height="32"></a>
-        <p>Website checks for small businesses, done by the customers who matter to them.</p>
-      </div>
-      <nav class="foot-col" aria-label="Product"><strong>Product</strong><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav>
-      <nav class="foot-col" aria-label="Guides"><strong>Guides</strong><a href="/guides/test-website-with-ai-customer-personas">Test with AI customer personas</a><a href="/guides/can-ai-assistants-shop-on-my-website">Can AI assistants use my site?</a><a href="/guides/website-usability-check-for-small-business">Usability check for small business</a></nav>
-      <nav class="foot-col" aria-label="Help"><strong>Help</strong><a href="#faq">Questions</a><a href="#contact">Contact us</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
-    </div>
-    <div class="foot-base">
-      <span>© <span class="year">2026</span> <img class="sift-logo" src="/assets/logo-siftlab.svg" alt="Sift:lab" width="58" height="14">. All rights reserved.</span>
-      <span>We visit sites the way a customer would, and never change them.</span>
     </div>
   </div>
+  <dialog class="simulated-customer-dialog" id="simulated-customer-dialog" aria-labelledby="simulated-customer-title">
+    <h2 id="simulated-customer-title">What’s a simulated customer?</h2>
+    <p>A simulated customer is an AI visitor with a specific goal, such as finding your opening hours, getting a wedding price, or ordering a bouquet.</p>
+    <p>You can review and edit the three customers before the check starts. The report shows where each one got stuck and what to fix.</p>
+    <form method="dialog"><button class="button" autofocus>Close</button></form>
+  </dialog>
+  <section id="sample">
+    <div class="section-title">
+      <h2>Learn where they get blocked</h2>
+      <a href="/sample-report">Open sample&nbsp;report</a>
+    </div>
+    <div class="sample">
+      <div class="visitors" role="group" aria-label="Choose a test visitor">
+        <button type="button" data-visitor="maya" aria-pressed="false"><img class="persona-icon persona-maya" src="/assets/design/persona-maya.webp" alt="" width="50" height="48"><span class="persona-label">Maya</span></button>
+        <button type="button" data-visitor="elena" aria-pressed="false"><img class="persona-icon persona-elena" src="/assets/design/persona-elena.webp" alt="" width="49" height="48"><span class="persona-label">Elena</span></button>
+        <button type="button" data-visitor="derek" aria-pressed="true"><img class="persona-icon persona-derek" src="/assets/design/persona-derek.webp" alt="" width="49" height="48"><span class="persona-label">Derek</span></button>
+        <button type="button" data-visitor="agent" aria-pressed="false"><img class="persona-icon persona-agent" src="/assets/design/persona-agent.webp" alt="" width="49" height="48"><span class="persona-label">AI shopper</span></button>
+      </div>
+      <div class="journey-explanation" id="journey-explanation" aria-live="polite" aria-atomic="true">
+        <div class="evidence-header">
+          <div class="sample-brand"><span class="shop-logo brand-larkspur" aria-hidden="true"></span><p>Larkspur &amp;&nbsp;Fern</p></div>
+          <div class="grade" id="journey-grade" data-grade="D"><span class="grade-word">Grade</span><strong class="grade-letter" id="evidence-grade">D</strong></div>
+        </div>
+        <div class="journey-copy-stack">
+          <div class="journey-copy">
+            <h3 id="evidence-title">The bouquet changes at&nbsp;checkout</h3>
+            <p id="evidence-copy">Derek chose Peony Garden for same-day delivery. Checkout showed Seasonal Market Bouquet and the cart count still read zero, <strong>so he couldn’t confirm what would be&nbsp;delivered</strong>.</p>
+          </div>
+        </div>
+        <span class="walkthrough-progress" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+  <div class="report-overview">
+  <section class="agent-section" id="agents">
+    <div class="agent-intro"><img class="persona-icon persona-agent" src="/assets/design/persona-agent.webp" alt="" width="49" height="48"><div><h2>AI shopping-agent check</h2><p>See if an assistant can find prices, start an enquiry and get through checkout.</p></div></div>
+    <ul><li>See the exact step where the agent stalled.</li><li>Get fixes that make the site easier for agents to use.</li><li>Retest monthly and track the agent grade.</li></ul>
+  </section>
+  <section id="features">
+    <h2>What’s in the full report</h2>
+    <div class="features">
+      <figure class="report-cover"><img src="/assets/design/sample-report-cover.png" alt="Sample report cover for Larkspur &amp; Fern" width="342" height="212"><figcaption><a href="/sample-report">Read the sample report</a></figcaption></figure>
+      <ol class="report-parts">
+        <li><strong>Customer expectations</strong><small>See what your site meets, partly meets, or misses.</small></li>
+        <li><strong>Graded walkthroughs</strong><small>See where each customer and the AI shopper got stuck.</small></li>
+        <li><strong>Competitor comparison</strong><small>See how other sites make the same tasks easier.</small></li>
+        <li><strong>Annotated wireframes</strong><small>See where changes could go on key pages.</small></li>
+        <li><strong>Developer-ready prompt</strong><small>Hand off prioritized fixes and checks for the finished work.</small></li>
+      </ol>
+    </div>
+  </section>
+  <section aria-labelledby="shops-title">
+    <div class="section-title comparison-title">
+      <h2 id="shops-title">Compare your site to others</h2>
+      <a href="/sample-report">Open sample&nbsp;report</a>
+    </div>
+    <p class="intro">Three of the fictional shops featured in the sample check and competitor comparison.</p>
+    <div class="shops">
+      <article class="shop-tile"><span class="shop-logo brand-larkspur" aria-hidden="true"></span><h3>Larkspur &amp; Fern</h3><small>Tested shop · Same-day cutoff hidden in the delivery FAQ.</small></article>
+      <article class="shop-tile"><span class="shop-logo brand-bloom" aria-hidden="true"></span><h3>Bloom Street Flowers</h3><small>Competitor · Today’s hours and address appear up front.</small></article>
+      <article class="shop-tile"><span class="shop-logo brand-petal" aria-hidden="true"></span><h3>Petal &amp; Post</h3><small>Competitor · Delivery cutoff and bouquet prices are visible at a glance.</small></article>
+    </div>
+  </section>
+  </div>
+  <section id="how" aria-labelledby="how-title">
+    <div class="section-title offer-heading">
+      <h2 id="how-title">From your address<br class="offer-break"> to answers in 15 minutes</h2>
+      <a class="button" href="https://app.codestroller.com/stroll.html">Check my website</a>
+    </div>
+    <ol class="process-list" role="list">
+      <li>
+        <span class="process-index" aria-hidden="true">1</span>
+        <h3>Paste your address</h3>
+        <p>No login to your site, no code, nothing to install. Codestroller visits it the way a customer would.</p>
+      </li>
+      <li>
+        <span class="process-index" aria-hidden="true">2</span>
+        <h3>Check who walks it</h3>
+        <p>About 30 seconds later, meet your three customers and the competitors they’d weigh you against. Edit anything, then start.</p>
+      </li>
+      <li>
+        <span class="process-index" aria-hidden="true">3</span>
+        <h3>Read your report</h3>
+        <p>Your evaluation against customer expectations, each customer’s graded visit, and a wireframe of a better site.</p>
+      </li>
+    </ol>
+  </section>
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="section-title offer-heading">
+      <h2 id="pricing-title">One shop or many,<br class="offer-break"> priced to match</h2>
+      <a class="button button-outline" href="#contact">Ask about pricing</a>
+    </div>
+    <div class="pricing-cards">
+      <article class="pricing-card">
+        <div class="plan-intro">
+          <h3>Try</h3>
+          <p class="plan-description">See where your customers get stuck.</p>
+          <p class="plan-price">$0</p>
+          <p class="plan-term">free check</p>
+        </div>
+        <ul class="plan-features">
+          <li>The verdict and each customer’s grade</li>
+          <li>What happened on each visit</li>
+          <li>The worst moment, marked on the page</li>
+          <li>Your first fix</li>
+        </ul>
+        <a class="button button-outline plan-action" href="https://app.codestroller.com/stroll.html">Check my website</a>
+      </article>
+      <article class="pricing-card">
+        <div class="plan-intro">
+          <h3>Full report</h3>
+          <p class="plan-description">Everything you need to fix it, once.</p>
+          <p class="plan-price">$49</p>
+          <p class="plan-term">one time, per report</p>
+        </div>
+        <ul class="plan-features">
+          <li>Everything in Try</li>
+          <li>The full fix list, ranked</li>
+          <li>How you compare with your competitors</li>
+          <li>Wireframes of a better site</li>
+          <li>A prompt for your developer</li>
+          <li>The whole report as a PDF</li>
+        </ul>
+        <a class="button button-outline plan-action" href="https://app.codestroller.com/stroll.html">Start with a free check</a>
+      </article>
+      <article class="pricing-card recommended-plan">
+        <div class="plan-intro">
+          <div class="plan-heading"><h3>Monthly</h3><span class="plan-recommended">Recommended</span></div>
+          <p class="plan-description">Keep walking your site as it changes.</p>
+          <p class="plan-price">$49</p>
+          <p class="plan-term">a month, cancel any time</p>
+        </div>
+        <ul class="plan-features">
+          <li>The full report, every month</li>
+          <li>Your fixes tracked and confirmed</li>
+          <li>Your competitors compared each time</li>
+          <li>AI agent check, re-run monthly</li>
+          <li>Progress over time</li>
+        </ul>
+        <a class="button plan-action" data-track="plan_clicked" data-plan="monthly" href="https://app.codestroller.com/go/subscribe?plan=monthly">Start Monthly</a>
+      </article>
+      <article class="pricing-card">
+        <div class="plan-intro">
+          <h3>Agency</h3>
+          <p class="plan-description">For agencies and anyone with many sites.</p>
+          <p class="plan-price">$199</p>
+          <p class="plan-term">a month, up to 10 sites</p>
+        </div>
+        <ul class="plan-features">
+          <li>Everything in Monthly, for up to 10 sites</li>
+          <li>Add client sites in bulk</li>
+          <li>Your name on reports</li>
+          <li>A monthly email to each client</li>
+        </ul>
+        <a class="button button-outline plan-action" data-track="plan_clicked" data-plan="agency" href="https://app.codestroller.com/go/subscribe?plan=agency">Start Agency</a>
+      </article>
+    </div>
+  </section>
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <!-- If you change a question or answer here, update the FAQPage JSON-LD in <head> to match. -->
+    <details>
+      <summary>Does Codestroller change my website?</summary>
+      <p>Your website stays as it is. Codestroller visits the public pages and gives you a report with suggested fixes.</p>
+    </details>
+    <details>
+      <summary>Who are the three customers, and can I change them?</summary>
+      <p>They’re simulated customers, each visiting with a different goal. You can review and edit them before you start the check.</p>
+    </details>
+    <details>
+      <summary>How are competitors chosen?</summary>
+      <p>Codestroller suggests sites your customers might consider alongside yours. You can review and edit the list before the check starts.</p>
+    </details>
+    <details>
+      <summary>Do I need a developer?</summary>
+      <p>You can run a check and read the report yourself. If a fix calls for code, the full report includes a prompt you can hand to a developer.</p>
+    </details>
+    <details>
+      <summary>Is the wireframe a finished website?</summary>
+      <p>The wireframe sketches suggested changes to key pages. Use it as a guide when updating your website.</p>
+    </details>
+    <details>
+      <summary>What is the AI agent check?</summary>
+      <p>An AI shopping agent tries tasks like finding prices, starting an enquiry, and getting through checkout. The report shows where it got stuck and what you can fix.</p>
+    </details>
+    <details>
+      <summary>What’s free, and what does the $49 report add?</summary>
+      <p>The free check gives you the verdict, each visitor’s grade, where they got stuck, and what to fix first. The $49 report adds the full ranked fix list, a competitor comparison, wireframes, and a developer prompt, all available as a PDF.</p>
+    </details>
+    <details>
+      <summary>What do the Monthly and Agency plans add?</summary>
+      <p>Monthly reruns the full report and AI agent check, compares competitors, and tracks your fixes. Agency covers up to 10 sites and adds bulk client setup, reports with your name, and a monthly email to each client.</p>
+    </details>
+    <details>
+      <summary>How long does it take?</summary>
+      <p>About 15 minutes. The suggested customers and competitors are ready to review after about 30 seconds.</p>
+    </details>
+    <div class="contact" id="contact">
+      <div><h3 id="contact-title">Still have a question?</h3><p>Write to us and we’ll reply by email.</p></div>
+      <form class="contact-form" id="contactForm" novalidate aria-labelledby="contact-title">
+        <label for="c-name">Your name</label>
+        <input id="c-name" name="name" type="text" autocomplete="name">
+        <label for="c-email">Your email (so we can reply)</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required>
+        <label for="c-message">Your question</label>
+        <textarea id="c-message" name="message" rows="4" required></textarea>
+        <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="button" type="submit">Send message</button>
+        <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <section class="closing"><h2>Ready to check your site?</h2><a class="button" href="https://app.codestroller.com/stroll.html">Check my website</a></section>
+</main>
+<footer class="wrap">
+  <div class="footer"><a class="wordmark" href="#top"><span class="compass" aria-hidden="true"></span>codestroller</a><nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav></div>
+  <div class="footer-more">
+    <nav aria-label="Guides"><strong>Guides</strong><a href="/guides/test-website-with-ai-customer-personas">Test with AI customer personas</a><a href="/guides/can-ai-assistants-shop-on-my-website">Can AI assistants use my site?</a><a href="/guides/website-usability-check-for-small-business">Usability check for small business</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="#faq">Questions</a><a href="#contact">Contact us</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
+    <div><strong>About</strong><p>Website checks for small businesses, done by the customers who matter to them. We visit sites the way a customer would, and never change them.</p></div>
+  </div>
+  <div class="footer-base"><span>© <span class="year">2026</span> <img src="/assets/logo-siftlab.svg" alt="Sift:lab" width="58" height="14">. All rights reserved.</span><span>Larkspur &amp; Fern and its competitors are fictional demo shops.</span></div>
 </footer>
-
-<script>
-// "Ask us" form: sends to the Codestroller app, which emails the team.
-(function () {
-  var f = document.getElementById('contactForm');
-  if (!f) return;
-  var status = document.getElementById('contactStatus');
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = function (id) { return document.getElementById(id).value; };
-    var data = { name: v('c-name'), email: v('c-email'), message: v('c-message'), website: v('c-website'), page: location.href };
-    if (!data.email || !data.message.trim()) { status.textContent = 'Please add your email and your question.'; return; }
-    var btn = f.querySelector('button[type=submit]');
-    btn.disabled = true; status.textContent = 'Sending…';
-    fetch('https://app.codestroller.com/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) {
-        if (x.ok) { f.reset(); status.textContent = 'Thanks, your message is on its way. We’ll reply to ' + data.email + '.'; }
-        else { status.textContent = (x.j && x.j.error) || 'That didn’t send. Please try again.'; }
-      })
-      .catch(function () { status.textContent = 'That didn’t send. Please check your connection and try again.'; })
-      .finally(function () { btn.disabled = false; });
-  });
-})();
-
-  document.querySelectorAll('.year').forEach(function (e) { e.textContent = new Date().getFullYear(); });
-</script>
+</div>
+</div>
 </body>
 </html>
