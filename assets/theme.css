@@ -671,3 +671,42 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 .sample-band h2 { font-size: clamp(2rem, 3vw, 2.75rem); margin: .3em 0 .4em; }
 .sample-band .wrap { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center; }
 .sample-band .hero-text { flex: 1 1 380px; } .sample-band .shot { flex: 1 1 440px; margin: 0; }
+
+/* guides: plain answer pages (/guides/*) */
+.guide { padding: 56px 0 96px; }
+.guide-wrap { max-width: 760px; }
+.guide-kicker { margin: 0 0 12px; font-family: var(--mono, "Geist Mono", monospace); font-size: 0.875rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+.guide h1 { margin: 0 0 24px; font-family: var(--serif); font-weight: 400; font-size: 3rem; line-height: 1.08; letter-spacing: -0.02em; }
+.guide-answer { margin: 0 0 40px; font-size: 1.25rem; line-height: 1.55; }
+.guide h2 { margin: 48px 0 16px; font-size: 2rem; }
+.guide p, .guide li { font-size: 1.0625rem; line-height: 1.65; }
+.guide-steps, .guide-list { padding-left: 1.3em; display: grid; gap: 10px; }
+.guide a:not(.btn) { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.guide-cta { margin-top: 56px; padding: 28px; border: 1px solid var(--hair); border-radius: 16px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.guide-cta p { flex: 1 1 100%; margin: 0 0 6px; }
+@media (max-width: 640px) { .guide h1 { font-size: 2.25rem; } .guide h2 { font-size: 1.625rem; } .guide { padding: 32px 0 64px; } }
+
+/* Sample florist brands (all fictional): logos and brand colours.
+   Larkspur & Fern is the demo client; Bloom Street, Petal & Post and The Stem Room are its competitors.
+   Marks for 24px and below: logo-larkspur-fern-sm.svg, logo-bloom-street.svg, logo-petal-post.svg, logo-stem-room-sm.svg.
+   Full lockups: logo-larkspur-fern.svg, logo-bloom-street-full.svg, logo-petal-post-full.svg. */
+:root { --brand-lf: #0D3527; --brand-bs: #16288A; --brand-bs-2: #C13A22; --brand-pp: #661829; --brand-sr: #3A2A3F; }
+.brand-mk, .preview .preview-k .brand-mk { width: 24px; height: 24px; max-width: none; flex: none; border-radius: 0; }
+.shot .preview .preview-k { display: flex !important; align-items: center; gap: 8px; }
+.compare thead th .brand-mk { display: block; width: 28px; height: 28px; margin-bottom: 8px; }
+.compare thead th.b-lf { color: var(--brand-lf); }
+.compare thead th.b-bs { color: var(--brand-bs); }
+.compare thead th.b-pp { color: var(--brand-pp); }
+/* the client's mark wherever its name sits beside competitor logos */
+.ar-trk .ar-site.ar-us { padding-left: 0; color: var(--brand-lf); }
+.ar-trk .ar-site.ar-us::before { content: ""; width: 20px; height: 20px; flex: none; background: url(/assets/logo-larkspur-fern-sm.svg) center / contain no-repeat; }
+/* shop sign on the sample report's photo */
+.r-photo figcaption { display: inline-flex; align-items: center; gap: 10px; background: var(--brand-lf); }
+.r-photo figcaption::before { content: ""; width: 1.6em; height: 1.6em; margin: -4px 0 -3px; flex: none; background: url(/assets/logo-larkspur-fern-mark-white.svg) center / contain no-repeat; }
+/* wireframe header carries the shop's mark */
+.mk-logo { display: inline-flex; align-items: center; gap: 8px; color: var(--brand-lf); }
+.mk-logo::before { content: ""; width: 26px; height: 26px; flex: none; background: url(/assets/logo-larkspur-fern-mark.svg) center / contain no-repeat; }
+/* competitor names take their brand colour next to their logo */
+:is(.borrow-card .who, .borrow-card .swho, .checked b, .ar-them .ar-site):has(> img[src*="logo-bloom-street"]) { color: var(--brand-bs); }
+:is(.borrow-card .who, .borrow-card .swho, .checked b, .ar-them .ar-site):has(> img[src*="logo-petal-post"]) { color: var(--brand-pp); }
+:is(.borrow-card .who, .borrow-card .swho, .checked b, .ar-them .ar-site):has(> img[src*="logo-stem-room"]) { color: var(--brand-sr); }
