@@ -859,3 +859,42 @@ html:has(.borrow-dialog[open]) { overflow:hidden; }
   #sample-report .mlist .sev { grid-column:2; justify-self:start; }
 }
 @media print { #sample-report .race, #sample-report .ar-lane, #sample-report .mlist li { break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+
+/* One header on every page (Ziya, 2026-12-09): the sample report's header uses the
+   home page's sizes: 68px row, 1.44rem wordmark, 28px compass, .91rem ink links,
+   42px button, and a rule under the content width only. legacy.css does the same
+   for the 404 page and the guides. */
+#sample-report .site-head { border-bottom:0; }
+#sample-report .head-row { min-height:68px; gap:20px; border-bottom:1px solid var(--line); }
+#sample-report .site-head .brand { gap:8px; font-size:1.44rem; letter-spacing:-.065em; }
+#sample-report .site-head .compass { width:28px; height:28px; }
+#sample-report .site-head .compass::before { width:21px; height:21px; }
+#sample-report .site-head .head-actions { gap:21px; }
+#sample-report .site-head .head-actions > a:not(.button) { color:var(--ink); text-decoration:none; font-size:.91rem; }
+#sample-report .site-head .head-actions > a:not(.button):hover { color:var(--accent); }
+#sample-report .site-head .button { min-height:42px; padding:9px 14px; font-size:.88rem; }
+@media(max-width:560px) {
+  #sample-report .head-row { min-height:68px; }
+  #sample-report .site-head .button { min-height:44px; padding:7px 11px; font-size:.82rem; }
+}
+@media(max-width:350px) {
+  #sample-report .site-head .brand { font-size:1.2rem; gap:6px; }
+  #sample-report .site-head .compass { width:24px; height:24px; }
+  #sample-report .site-head .button { padding:6px 9px; font-size:.78rem; }
+}
+/* The report's header carries the home page's nav, with Sample report marked as the current page (Ziya, 2026-12-09). */
+#sample-report .site-nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 21px; margin-left:auto; }
+#sample-report .site-nav a { color:var(--ink); text-decoration:none; font-size:.91rem; }
+#sample-report .site-nav a:hover { color:var(--accent); }
+#sample-report .site-nav a[aria-current="page"] { color:var(--accent); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.4em; }
+#sample-report .head-cta { flex:none; }
+@media(max-width:560px) {
+  #sample-report .head-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 8px; padding-top:5px; min-height:0; }
+  #sample-report .site-head .brand { min-height:44px; }
+  #sample-report .site-nav { grid-column:1/-1; justify-content:space-between; gap:0 8px; margin-left:0; border-top:1px solid var(--line); }
+  #sample-report .site-nav a { display:inline-flex; align-items:center; min-height:44px; font-size:.83rem; }
+  #sample-report .site-nav a:not([aria-current]):first-child { display:none; }
+}
+@media(max-width:350px) { #sample-report .site-nav a { font-size:.78rem; } }
+@media print { #sample-report .site-nav, #sample-report .head-cta { display:none; } }
+@media(max-width:560px) { #sample-report .head-cta { grid-column:2; grid-row:1; } #sample-report .site-nav { grid-row:2; } }
