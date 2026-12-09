@@ -1,0 +1,75 @@
+/* "Two ways to see your competition": the $49 Codestroll report next to the
+   $399 competitive audit. Used on the home page (#audit). Same cards as
+   /sample-competitive-audit. */
+#home .cmp-cards { --paper:#fcf8f4; --white:#fffdfa; --ink:#271323; --muted:#665760; --line:#d9ced1; --accent:#aa0858; --soft:#f8e9ee; --green:#266448; --serif:Georgia,"Times New Roman",serif; }
+#home .cmp-cards h2, #home .cmp-cards h3, #home .cmp-cards h4, #home .cmp-cards p { margin:0; }
+#home .cmp-cards .shop-logo { display:block; flex:none; background:var(--shop-mark) center/contain no-repeat; }
+/* Two products, side by side */
+#home .cmp-cards .vs2 { margin-top:16px; }
+#home .cmp-cards .vs2-h { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+#home .cmp-cards .vs2-h h2 { font:400 clamp(1.7rem,3vw,2.3rem)/1.05 var(--serif); letter-spacing:-.04em; }
+#home .cmp-cards .vs2-h p { color:var(--muted); font-size:.92rem; }
+#home .cmp-cards .vs2-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; }
+#home .cmp-cards .pc { background:var(--white); border:1px solid var(--line); border-radius:8px; display:flex; flex-direction:column; }
+#home .cmp-cards .pc.audit { border:2px solid var(--accent); }
+#home .cmp-cards .pc-top { padding:18px 20px 14px; border-bottom:1px solid var(--line); }
+#home .cmp-cards .pc.audit .pc-top { background:var(--soft); border-radius:6px 6px 0 0; }
+#home .cmp-cards .pc-name { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+#home .cmp-cards .pc-name h3 { font-size:1.2rem; letter-spacing:-.02em; }
+#home .cmp-cards .pc-name strong { font:400 2rem/1 var(--serif); letter-spacing:-.03em; white-space:nowrap; }
+#home .cmp-cards .pc-name strong small { font:500 .8rem var(--sans); color:var(--muted); letter-spacing:0; }
+#home .cmp-cards .pc-badge { display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:2px 7px; border-radius:3px; margin-bottom:6px; background:#ece8ea; color:#55474f; }
+#home .cmp-cards .pc.audit .pc-badge { background:var(--accent); color:#fff; }
+#home .cmp-cards .pc-q { margin-top:8px; font:400 1.15rem/1.25 var(--serif); letter-spacing:-.02em; }
+#home .cmp-cards .pc-q b { font-weight:400; color:var(--accent); }
+#home .cmp-cards .pc-viz { padding:14px 20px; border-bottom:1px solid var(--line); display:grid; gap:6px; }
+#home .cmp-cards .vz-row { display:grid; grid-template-columns:104px repeat(4,minmax(0,1fr)); gap:5px; align-items:center; font-size:.76rem; color:var(--muted); }
+#home .cmp-cards .vz-row > span:first-child { display:flex; align-items:center; gap:6px; white-space:nowrap; overflow:hidden; }
+#home .cmp-cards .vz-row .shop-logo { width:18px; height:18px; }
+#home .cmp-cards .vz-row i { display:block; height:18px; border-radius:3px; background:#efe6ea; }
+#home .cmp-cards .vz-row i.on { background:var(--ink); }
+#home .cmp-cards .vz-row i.you { background:var(--accent); }
+#home .cmp-cards .vz-row i.span4 { grid-column:span 4; }
+#home .cmp-cards .vz-row i.dot { width:18px; border-radius:50%; background:#b9a9b1; }
+#home .cmp-cards .vz-cap { display:grid; grid-template-columns:104px repeat(4,minmax(0,1fr)); gap:5px; font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+#home .cmp-cards .vz-cap span:first-child { visibility:hidden; }
+#home .cmp-cards .vz-note { font-size:.78rem; color:var(--muted); margin-top:4px; }
+#home .cmp-cards .pc-rows { list-style:none; margin:0; padding:0; }
+#home .cmp-cards .pc-rows li { display:grid; grid-template-columns:118px minmax(0,1fr); gap:10px; padding:9px 20px; border-top:1px solid var(--line); font-size:.9rem; }
+#home .cmp-cards .pc-rows li:first-child { border-top:0; }
+#home .cmp-cards .pc-rows li > span { color:var(--muted); font-size:.8rem; padding-top:2px; }
+#home .cmp-cards .pc-rows .no { color:var(--muted); }
+#home .cmp-cards .pc.audit .pc-rows b { color:var(--ink); }
+#home .cmp-cards .pc-best { margin-top:auto; padding:12px 20px 16px; border-top:1px solid var(--line); font-size:.86rem; }
+#home .cmp-cards .pc-best b { display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+#home .cmp-cards .pc.report .pc-best .you-have { display:inline-block; margin-top:6px; font-size:.78rem; font-weight:700; color:var(--green); }
+@media(max-width:760px) {
+  #home .cmp-cards .vs2-grid { grid-template-columns:1fr;}
+  #home .cmp-cards .vz-row, #home .cmp-cards .vz-cap { grid-template-columns:92px repeat(4,minmax(0,1fr));}
+  #home .cmp-cards .vz-cap { font-size:.56rem; letter-spacing:0;}
+  #home .cmp-cards .pc-rows li { grid-template-columns:104px minmax(0,1fr); padding:9px 16px;}
+  #home .cmp-cards .pc-top, #home .cmp-cards .pc-viz, #home .cmp-cards .pc-best { padding-left:16px; padding-right:16px;}
+}
+#home .cmp-cards .pc-learn { padding:14px 20px 16px; border-bottom:1px solid var(--line); }
+#home .cmp-cards .pc-learn h4 { font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+#home .cmp-cards .pc.audit .pc-learn h4 { color:var(--accent); }
+#home .cmp-cards .pc-learn ul { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+#home .cmp-cards .pc-learn li { display:flex; gap:9px; align-items:flex-start; font-size:.92rem; line-height:1.4; }
+#home .cmp-cards .pc-learn li::before { content:""; flex:none; width:16px; height:16px; margin-top:2px; border-radius:50%; background:#b9a9b1; }
+#home .cmp-cards .pc.audit .pc-learn li::before { background:var(--accent); }
+#home .cmp-cards .pc-learn li.plus { color:var(--muted); font-size:.85rem; }
+#home .cmp-cards .pc.audit .pc-learn li.plus::before, #home .cmp-cards .pc-learn li.plus::before { background:transparent; border:1.5px solid var(--muted); width:13px; height:13px; }
+@media(max-width:760px) {
+  #home .cmp-cards .pc-learn { padding:12px 16px 14px;}
+}
+#home .cmp-cards .pc-best { padding:18px 20px 20px; background:#efe6ea; border-top:0; border-radius:0 0 7px 7px; font:400 1.3rem/1.25 var(--serif); letter-spacing:-.02em; color:var(--ink); }
+#home .cmp-cards .pc-best b { display:flex; align-items:center; gap:7px; font:800 .78rem/1 var(--sans); letter-spacing:.1em; color:var(--ink); margin-bottom:8px; }
+#home .cmp-cards .pc-best b::before { content:"★"; font-size:1rem; letter-spacing:0; }
+#home .cmp-cards .pc.audit .pc-best { background:var(--accent); color:#fff; border-radius:0 0 6px 6px; }
+#home .cmp-cards .pc.audit .pc-best b { color:#fff; }
+#home .cmp-cards .pc.report .pc-best .you-have { font:700 .82rem var(--sans); letter-spacing:0; color:var(--green); margin-top:10px; }
+#home .cmp-cards .brand-stem { --shop-mark:url('/assets/design/logo-stem-room.svg'); }
+#home .cmp-cards .cmp-kicker { color:var(--accent); font-size:.74rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; }
+#home .cmp-cards .cmp-actions { display:flex; align-items:center; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:14px; }
+#home .cmp-cards .cmp-actions span { color:var(--muted); font-size:.85rem; flex-basis:100%; text-align:right; }
+@media (max-width:700px) { #home .cmp-cards .cmp-actions { justify-content:flex-start; } #home .cmp-cards .cmp-actions span { text-align:left; } }
