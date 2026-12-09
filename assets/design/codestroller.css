@@ -565,17 +565,18 @@ html { scroll-padding-top:50px; }
 .journey-icon.is-checkout::before { inset:18% 0 22%; border:var(--icon-stroke) solid; border-radius:12%; background:linear-gradient(currentColor,currentColor) 15% 78% / 25% var(--icon-stroke) no-repeat; }
 .journey-icon.is-checkout::after { inset:37% 3% auto; border-top:var(--icon-stroke) solid; }
 #sample-report .report-journey-frame { container-type:inline-size; margin-bottom:19px; }
-#sample-report .report-journey { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:14px 10px 16px; margin:0; list-style:none; background:var(--white); border:1px solid var(--line); border-radius:8px; }
-#sample-report .report-journey > li { min-width:0; margin:0; text-align:center; }
-#sample-report .report-journey .journey-diamond { --journey-diamond-width:68%; --journey-icon-width:31px; --journey-icon-stroke:1.6px; --journey-wheel-gap:8px; --blockage-ring:2.5px; --blockage-accent:#ce146b; position:relative; isolation:isolate; display:grid; justify-items:center; align-content:center; inline-size:min(100%,116px); aspect-ratio:1; gap:2px; margin:0 auto; padding-block-start:11px; color:#fff; font-size:.86rem; font-weight:750; line-height:1.1; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-#sample-report .report-journey .journey-diamond[data-stage="checkout"] { font-size:.8rem; }
-#sample-report .journey-findings { display:grid; gap:6px; padding:0; margin:6px auto 0; list-style:none; color:var(--muted); font-size:.85rem; line-height:1.35; }
+#sample-report .report-journey { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 16px; padding:14px 18px; margin:0; list-style:none; background:var(--white); border:1px solid var(--line); border-radius:8px; }
+#sample-report .report-journey > li { display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:10px; align-content:start; min-width:0; margin:0; }
+#sample-report .report-journey .journey-diamond { --journey-diamond-width:70%; --journey-icon-width:18px; --journey-icon-stroke:1.4px; --journey-wheel-gap:4px; --blockage-ring:1.5px; --blockage-accent:#ce146b; position:relative; isolation:isolate; display:grid; place-items:center; inline-size:38px; aspect-ratio:1; color:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+#sample-report .journey-stage { font-weight:750; font-size:.95rem; line-height:1.1; }
+#sample-report .journey-clear { grid-column:1/-1; margin:4px 0 0; color:var(--muted); font-size:.85rem; line-height:1.3; }
+#sample-report .journey-findings { grid-column:1/-1; display:grid; gap:2px; padding:0; margin:4px 0 0; list-style:none; color:var(--muted); font-size:.85rem; line-height:1.3; }
 #sample-report .journey-findings li { margin:0; }
 #sample-report .journey-findings a { display:block; min-block-size:44px; padding-block:2px; color:inherit; text-decoration:none; }
 #sample-report .journey-findings a strong { display:block; color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }
 @media screen {
   @container (max-width:560px) {
-    #sample-report .report-journey { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px; }
+    #sample-report .report-journey { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 12px; padding:12px; }
   }
 }
 @media print {
