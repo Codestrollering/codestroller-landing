@@ -16,11 +16,9 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/design/legacy.css">
 <script src="/assets/theme.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>
 <script type="application/ld+json">
@@ -28,22 +26,11 @@
 </script>
 </head>
 <body>
-<header class="site-head" id="top">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Codestroller home"><img src="/assets/logo.svg" alt="Codestroller" width="203" height="36"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu
-    </button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="/#features">What you get</a>
-      <a href="/#agents">AI agents</a>
-      <a href="/#how">How it works</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/sample-report">Sample report</a>
-      <span class="nav-end"><a class="btn btn-ink btn-sm" href="https://app.codestroller.com/stroll.html">Check my website</a></span>
-    </nav>
-  </div>
-</header>
+<header class="cs-head" id="top"><div class="head-row">
+  <a class="cs-brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a>
+  <nav class="cs-nav" aria-label="Main"><a href="/#features">What you get</a><a href="/#agents">AI agents</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav>
+  <a class="button accent" href="https://app.codestroller.com/stroll.html">Check my website</a>
+</div></header>
 <main class="guide">
   <article class="wrap guide-wrap">
     <p class="guide-kicker">Guide</p>
@@ -67,27 +54,19 @@
     <div class="faq"><details><summary>How much does a usability check cost?</summary><p>The first Codestroller check is free. A one-time full report and monthly plans are on the pricing section of the home page.</p></details><details><summary>Does Codestroller change my website?</summary><p>No. It visits your site the way a customer would, in an ordinary browser. Nothing is installed, logged into or edited.</p></details><details><summary>Do I need a developer?</summary><p>Not to run a check or read the report. To make the changes, hand the fix list and sketched pages to whoever looks after your site.</p></details><details><summary>What kinds of business is it for?</summary><p>Any small business whose customers use its website to find, compare, book or buy: shops, florists, dentists, salons, studios, trades and local services.</p></details></div>
     <div class="guide-cta">
       <p><strong>See it on your own site.</strong> The first check is free, takes about 15 minutes and installs nothing.</p>
-      <a class="btn btn-ink" href="https://app.codestroller.com/stroll.html" data-track="guide_cta">Check my website</a>
-      <a class="btn btn-line" href="/sample-report">See a sample report</a>
+      <a class="button accent" href="https://app.codestroller.com/stroll.html" data-track="guide_cta">Check my website</a>
+      <a class="button" href="/sample-report">See a sample report</a>
     </div>
   </article>
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a class="brand" href="/"><img src="/assets/logo.svg" alt="Codestroller" width="181" height="32"></a>
-        <p>Website checks for small businesses, done by the customers who matter to them.</p>
-      </div>
-      <nav class="foot-col" aria-label="Product"><strong>Product</strong><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav>
-      <nav class="foot-col" aria-label="Guides"><strong>Guides</strong><a href="/guides/test-website-with-ai-customer-personas">Test with AI customer personas</a><a href="/guides/can-ai-assistants-shop-on-my-website">Can AI assistants use my site?</a><a href="/guides/website-usability-check-for-small-business">Usability check for small business</a></nav>
-      <nav class="foot-col" aria-label="Help"><strong>Help</strong><a href="/#faq">Questions</a><a href="/#contact">Contact us</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
-    </div>
-    <div class="foot-base">
-      <span>© <span class="year">2026</span> <img class="sift-logo" src="/assets/logo-siftlab.svg" alt="Sift:lab" width="58" height="14">. All rights reserved.</span>
-      <span>We visit sites the way a customer would, and never change them.</span>
-    </div>
+<footer class="cs-foot">
+  <div class="foot-row"><a class="cs-brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a><nav aria-label="Footer"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav></div>
+  <div class="foot-more">
+    <nav aria-label="Guides"><strong>Guides</strong><a href="/guides/test-website-with-ai-customer-personas">Test with AI customer personas</a><a href="/guides/can-ai-assistants-shop-on-my-website">Can AI assistants use my site?</a><a href="/guides/website-usability-check-for-small-business">Usability check for small business</a></nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/#faq">Questions</a><a href="/#contact">Contact us</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
+    <div><strong>About</strong><p>Website checks for small businesses, done by the customers who matter to them. We visit sites the way a customer would, and never change them.</p></div>
   </div>
+  <div class="foot-base"><span>© <span class="year">2026</span> <img class="sift-logo" src="/assets/logo-siftlab.svg" alt="Sift:lab" width="58" height="14">. All rights reserved.</span></div>
 </footer>
 </body>
 </html>

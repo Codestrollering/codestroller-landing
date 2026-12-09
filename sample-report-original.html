@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@600&family=Inter:wght@400;500;600&family=IM+Fell+Great+Primer&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   .r-hero { padding: 72px 0 64px; box-shadow: inset 0 14px 18px -14px rgba(28,27,24,.22); }
@@ -306,26 +306,16 @@
   }
 </style>
 <link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/design/legacy.css">
+<link rel="stylesheet" href="/assets/design/original-report.css">
 <script src="/assets/theme.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>
 </head>
 <body>
-<header class="site-head" id="top">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Codestroller home"><img src="/assets/logo.svg" alt="Codestroller" width="203" height="36"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu
-    </button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="/#features">What you get</a>
-      <a href="/#agents">AI agents</a>
-      <a href="/#how">How it works</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/sample-report" aria-current="page">Sample report</a>
-      <span class="nav-end"><a class="btn btn-ink btn-sm" href="https://app.codestroller.com/stroll.html">Check my website</a></span>
-    </nav>
-  </div>
-</header>
+<header class="cs-head" id="top"><div class="head-row">
+  <a class="cs-brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a>
+  <div class="head-actions"><a href="#handoff">Developer handoff</a><a class="button accent" href="https://app.codestroller.com/stroll.html">Check my website</a></div>
+</div></header>
 
 <main>
 <p class="r-fiction r-fiction-top">Larkspur &amp; Fern is a fictional neighbourhood florist we built to show Codestroller at work, and Bloom Street Flowers, Petal &amp; Post and The Stem Room are its fictional competitors. Everything below comes from a real check of those sites: the grades, the customers’ own words, the measurements and the wireframes.</p>
@@ -345,18 +335,18 @@
         <div class="counts"><span><b>1</b>of 3 customers got what they came for</span><span><b>1</b>of 3 tasks an AI agent could finish</span><span><b>2</b>serious accessibility problems</span></div>
       </div>
       <section class="top-fixes" id="top-fixes" aria-labelledby="top-fixes-title">
-        <div class="tf-head"><span class="tf-k">[ Start here ]</span><h2 id="top-fixes-title">Fix these three first</h2><p>Ranked by what stops customers first, then by how many of them it helps. Each one is in the dev handoff prompt, with the checks to test it.</p></div>
+        <div class="tf-head"><span class="tf-k">Start here</span><h2 id="top-fixes-title">Fix these three first</h2><p>Ranked by what stops customers first, then by how many of them it helps. Each one is in the dev handoff prompt, with the checks to test it.</p></div>
         <ol>
-          <li><span class="tf-n">1</span><div><b>Make the cart hold the bouquet that was chosen, and count it</b><span class="tf-who"><img src="/assets/derek.png" alt="" width="28" height="28"><img src="/assets/agent-ai.svg" alt="" width="28" height="28">Got in the way of Derek and the AI agent: checkout showed the wrong bouquet and the cart said (0).</span><span class="tf-tags"><span class="tf-tag stop">Stops customers</span><span class="tf-tag">Days</span><a href="#derek">See Derek’s visit</a></span></div></li>
-          <li><span class="tf-n">2</span><div><b>Give a starting price for wedding flowers, and a wedding form that says when you’ll reply</b><span class="tf-who"><img src="/assets/elena.png" alt="" width="28" height="28">Got in the way of Elena, the most valuable customer: no prices anywhere, only “email us”.</span><span class="tf-tags"><span class="tf-tag stop">Stops customers</span><span class="tf-tag">Days</span><a href="#elena">See Elena’s visit</a></span></div></li>
-          <li><span class="tf-n">3</span><div><b>Show the 1pm same-day cutoff where people choose a bouquet</b><span class="tf-who"><img src="/assets/derek.png" alt="" width="28" height="28"><img src="/assets/agent-ai.svg" alt="" width="28" height="28">Got in the way of Derek and the AI agent: it was only in a collapsed FAQ on another page.</span><span class="tf-tags"><span class="tf-tag">Days</span><a href="#agent">See the agent’s visit</a></span></div></li>
+          <li><span class="tf-n">1</span><div><b>Make the cart hold the bouquet that was chosen, and count it</b><span class="tf-who"><img src="/assets/design/persona-derek.webp" alt="" width="28" height="28"><img src="/assets/design/persona-agent.webp" alt="" width="28" height="28">Got in the way of Derek and the AI agent: checkout showed the wrong bouquet and the cart said (0).</span><span class="tf-tags"><span class="tf-tag stop">Stops customers</span><span class="tf-tag">Days</span><a href="#derek">See Derek’s visit</a></span></div></li>
+          <li><span class="tf-n">2</span><div><b>Give a starting price for wedding flowers, and a wedding form that says when you’ll reply</b><span class="tf-who"><img src="/assets/design/persona-elena.webp" alt="" width="28" height="28">Got in the way of Elena, the most valuable customer: no prices anywhere, only “email us”.</span><span class="tf-tags"><span class="tf-tag stop">Stops customers</span><span class="tf-tag">Days</span><a href="#elena">See Elena’s visit</a></span></div></li>
+          <li><span class="tf-n">3</span><div><b>Show the 1pm same-day cutoff where people choose a bouquet</b><span class="tf-who"><img src="/assets/design/persona-derek.webp" alt="" width="28" height="28"><img src="/assets/design/persona-agent.webp" alt="" width="28" height="28">Got in the way of Derek and the AI agent: it was only in a collapsed FAQ on another page.</span><span class="tf-tags"><span class="tf-tag">Days</span><a href="#agent">See the agent’s visit</a></span></div></li>
         </ol>
       </section>
       <div class="r-people">
-        <a class="r-person" href="#maya"><div class="person-top"><img src="/assets/maya.png" alt="" width="72" height="72"><span class="pgrade a" aria-label="Grade A">A</span></div><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="goal">Learn the shop’s story and where it is before visiting.</span></a>
-        <a class="r-person" href="#derek"><div class="person-top"><img src="/assets/derek.png" alt="" width="72" height="72"><span class="pgrade" aria-label="Grade D">D</span></div><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="goal">Get a bouquet delivered today.</span></a>
-        <a class="r-person top" href="#elena"><span class="badge">★ Most valuable</span><div class="person-top"><img src="/assets/elena.png" alt="" width="72" height="72"><span class="pgrade" aria-label="Grade D">D</span></div><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="goal">Find out roughly what wedding flowers cost, and how to start.</span></a>
-        <a class="r-person" href="#agent"><span class="preview-tag">New · Agent check</span><div class="person-top"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="pgrade f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Order a bouquet for today and send a wedding enquiry, with no person clicking.</span></a>
+        <a class="r-person" href="#maya"><div class="person-top"><img src="/assets/design/persona-maya.webp" alt="" width="72" height="72"><span class="pgrade a" aria-label="Grade A">A</span></div><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="goal">Learn the shop’s story and where it is before visiting.</span></a>
+        <a class="r-person" href="#derek"><div class="person-top"><img src="/assets/design/persona-derek.webp" alt="" width="72" height="72"><span class="pgrade" aria-label="Grade D">D</span></div><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="goal">Get a bouquet delivered today.</span></a>
+        <a class="r-person top" href="#elena"><span class="badge">★ Most valuable</span><div class="person-top"><img src="/assets/design/persona-elena.webp" alt="" width="72" height="72"><span class="pgrade" aria-label="Grade D">D</span></div><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="goal">Find out roughly what wedding flowers cost, and how to start.</span></a>
+        <a class="r-person" href="#agent"><span class="preview-tag">New · Agent check</span><div class="person-top"><img src="/assets/design/persona-agent.webp" alt="" width="72" height="72"><span class="pgrade f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Order a bouquet for today and send a wedding enquiry, with no person clicking.</span></a>
       </div>
     </div>
     <nav class="parts-nav" aria-label="In this report"><span class="parts-k">In this report</span><a href="#evaluation">1 · Evaluation</a><a href="#graded">2 · Graded report</a><a href="#alternatives">3 · Competitors</a><a href="#wireframe">4 · Wireframes</a><a href="#handoff">5 · Dev handoff</a></nav>
@@ -375,13 +365,13 @@
       <table>
         <thead><tr><th scope="col"><span class="sr">Expectation</span></th><th scope="col">Larkspur &amp; Fern<span>you</span></th><th scope="col">Bloom Street<span>competitor</span></th><th scope="col">Petal &amp; Post<span>competitor</span></th></tr></thead>
         <tbody>
-          <tr><th scope="row"><div class="label"><img src="/assets/maya.png" alt="" width="34" height="34"><span><span class="who">Maya expects</span>The shop’s story and address</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Since 2014”, 41 Hollis Street</span></td><td data-col="Bloom Street"><span class="mark part">Partly</span><span class="note">Address, but no story</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span><span class="note">Delivery only: no shop, address or story</span></td></tr>
-          <tr><th scope="row"><div class="label"><img src="/assets/maya.png" alt="" width="34" height="34"><span><span class="who">Maya expects</span>Opening hours, easy to find</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span><span class="note">Only on the Contact page</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Open today 9am–7pm” on the home page</span></td><td data-col="Petal &amp; Post"><span class="mark part">Partly</span><span class="note">An order-by time, but no shop hours</span></td></tr>
-          <tr><th scope="row"><div class="label"><img src="/assets/derek.png" alt="" width="34" height="34"><span><span class="who">Derek expects</span>The same-day delivery cutoff</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span><span class="note">1pm, inside a collapsed FAQ</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Order by 2pm”, $12, delivery area</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Order by 2pm for delivery today”, $12 citywide</span></td></tr>
-          <tr><th scope="row"><div class="label"><img src="/assets/derek.png" alt="" width="34" height="34"><span><span class="who">Derek expects</span>Prices and bouquets he can order now</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span><span class="note">2 of 4 bouquets “Sold out” or “Call to order”</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">$45, $60, $75 with “Add to cart”</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">$45, $60, $75 with “Add to cart”</span></td></tr>
-          <tr><th scope="row"><div class="label"><img src="/assets/derek.png" alt="" width="34" height="34"><span><span class="who">Derek expects</span>The bouquet he chose, in his cart</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark no">Missing</span><span class="note">Wrong bouquet; cart said (0)</span></td><td data-col="Bloom Street"><span class="mark na">Not walked</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">Cart kept the Peony Garden</span></td></tr>
-          <tr><th scope="row"><div class="label"><img src="/assets/elena.png" alt="" width="34" height="34"><span><span class="who">Elena expects</span>A rough idea of wedding cost</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark no">Missing</span><span class="note">No prices, ranges or examples</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Typically start from $2,500”</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span><span class="note">No wedding service listed</span></td></tr>
-          <tr><th scope="row"><div class="label"><img src="/assets/elena.png" alt="" width="34" height="34"><span><span class="who">Elena expects</span>A clear way to start, and a reply time</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span><span class="note">“Email us”; general contact form</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">Free 30-minute consultation, proposal within a week</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span><span class="note">No wedding enquiry or booking</span></td></tr>
+          <tr><th scope="row"><div class="label"><img src="/assets/design/persona-maya.webp" alt="" width="34" height="34"><span><span class="who">Maya expects</span>The shop’s story and address</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Since 2014”, 41 Hollis Street</span></td><td data-col="Bloom Street"><span class="mark part">Partly</span><span class="note">Address, but no story</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span><span class="note">Delivery only: no shop, address or story</span></td></tr>
+          <tr><th scope="row"><div class="label"><img src="/assets/design/persona-maya.webp" alt="" width="34" height="34"><span><span class="who">Maya expects</span>Opening hours, easy to find</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span><span class="note">Only on the Contact page</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Open today 9am–7pm” on the home page</span></td><td data-col="Petal &amp; Post"><span class="mark part">Partly</span><span class="note">An order-by time, but no shop hours</span></td></tr>
+          <tr><th scope="row"><div class="label"><img src="/assets/design/persona-derek.webp" alt="" width="34" height="34"><span><span class="who">Derek expects</span>The same-day delivery cutoff</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span><span class="note">1pm, inside a collapsed FAQ</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Order by 2pm”, $12, delivery area</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Order by 2pm for delivery today”, $12 citywide</span></td></tr>
+          <tr><th scope="row"><div class="label"><img src="/assets/design/persona-derek.webp" alt="" width="34" height="34"><span><span class="who">Derek expects</span>Prices and bouquets he can order now</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span><span class="note">2 of 4 bouquets “Sold out” or “Call to order”</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">$45, $60, $75 with “Add to cart”</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">$45, $60, $75 with “Add to cart”</span></td></tr>
+          <tr><th scope="row"><div class="label"><img src="/assets/design/persona-derek.webp" alt="" width="34" height="34"><span><span class="who">Derek expects</span>The bouquet he chose, in his cart</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark no">Missing</span><span class="note">Wrong bouquet; cart said (0)</span></td><td data-col="Bloom Street"><span class="mark na">Not walked</span></td><td data-col="Petal &amp; Post"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">Cart kept the Peony Garden</span></td></tr>
+          <tr><th scope="row"><div class="label"><img src="/assets/design/persona-elena.webp" alt="" width="34" height="34"><span><span class="who">Elena expects</span>A rough idea of wedding cost</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark no">Missing</span><span class="note">No prices, ranges or examples</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">“Typically start from $2,500”</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span><span class="note">No wedding service listed</span></td></tr>
+          <tr><th scope="row"><div class="label"><img src="/assets/design/persona-elena.webp" alt="" width="34" height="34"><span><span class="who">Elena expects</span>A clear way to start, and a reply time</span></div></th><td data-col="Larkspur &amp; Fern"><span class="mark part">Partly</span><span class="note">“Email us”; general contact form</span></td><td data-col="Bloom Street"><span class="mark yes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Met</span><span class="note">Free 30-minute consultation, proposal within a week</span></td><td data-col="Petal &amp; Post"><span class="mark no">Missing</span><span class="note">No wedding enquiry or booking</span></td></tr>
         </tbody>
       </table>
       <div class="score-key"><span>Met: the customer found it</span><span>Partly: there, but hard to find or incomplete</span><span>Missing: not on the site</span></div>
@@ -402,7 +392,7 @@
 
     <div class="visits">
       <article class="visit" id="maya">
-        <div class="visit-side"><div class="row"><img src="/assets/maya.png" alt="" width="72" height="72"><span class="grade-big a" aria-label="Grade A">A</span></div><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="goal">Learn about the shop’s story and location before deciding to visit in person.</span><span class="steps-n">3 steps</span></div>
+        <div class="visit-side"><div class="row"><img src="/assets/design/persona-maya.webp" alt="" width="72" height="72"><span class="grade-big a" aria-label="Grade A">A</span></div><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="goal">Learn about the shop’s story and location before deciding to visit in person.</span><span class="steps-n">3 steps</span></div>
         <div class="visit-main">
           <blockquote class="quote">“This was easy. I went to the About page and immediately got the shop’s story plus their address. Then I checked Contact and found hours and phone number right away. I feel ready to visit in person.”</blockquote>
           <div class="wf"><div><h4>What worked</h4><ul><li>About page gave the story and address in one click.</li><li>Hours and phone were on the Contact page.</li></ul></div><div><h4>Where it fell short</h4><ul><li>Nothing stopped her. Bloom Street still puts hours on its home page, which saves a visit like Maya’s two clicks.</li></ul></div></div>
@@ -410,7 +400,7 @@
       </article>
 
       <article class="visit" id="derek">
-        <div class="visit-side"><div class="row"><img src="/assets/derek.png" alt="" width="72" height="72"><span class="grade-big" aria-label="Grade D">D</span></div><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="goal">Find a bouquet he can have delivered today, and check same-day delivery is possible.</span><span class="steps-n">10 steps</span></div>
+        <div class="visit-side"><div class="row"><img src="/assets/design/persona-derek.webp" alt="" width="72" height="72"><span class="grade-big" aria-label="Grade D">D</span></div><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="goal">Find a bouquet he can have delivered today, and check same-day delivery is possible.</span><span class="steps-n">10 steps</span></div>
         <div class="visit-main">
           <blockquote class="quote">“I found the Peony Garden bouquet and confirmed same-day delivery works if I order before 1pm, which was great. But when I got to checkout it showed a totally different bouquet than what I picked, and the cart icon still said zero items. I’m now not confident my wife is actually getting what I ordered.”</blockquote>
           <div class="wf"><div><h4>What worked</h4><ul><li>He found a bouquet he liked and set today’s date.</li><li>Same-day delivery was available before 1pm.</li></ul></div><div><h4>Where it failed</h4><ul><li>The cutoff was only in a collapsed FAQ on a separate page.</li><li>Checkout showed the Seasonal Market Bouquet, not the Peony Garden he added.</li><li>The cart counter still read (0).</li></ul></div></div>
@@ -419,7 +409,7 @@
       </article>
 
       <article class="visit top" id="elena">
-        <div class="visit-side"><span class="badge">★ Most valuable</span><div class="row"><img src="/assets/elena.png" alt="" width="72" height="72"><span class="grade-big" aria-label="Grade D">D</span></div><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="goal">Find out roughly what wedding flowers would cost and how to start working with the shop.</span><span class="steps-n">10 steps</span></div>
+        <div class="visit-side"><span class="badge">★ Most valuable</span><div class="row"><img src="/assets/design/persona-elena.webp" alt="" width="72" height="72"><span class="grade-big" aria-label="Grade D">D</span></div><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="goal">Find out roughly what wedding flowers would cost and how to start working with the shop.</span><span class="steps-n">10 steps</span></div>
         <div class="visit-main">
           <blockquote class="quote">“I went looking for even a ballpark idea of what wedding flowers would cost, but the Weddings &amp; Events page just told me to email them, with no price ranges, packages or past wedding examples to compare. I ended up filling out the contact form instead, but I still have no idea what this will cost me or whether anyone will respond quickly.”</blockquote>
           <div class="wf"><div><h4>Why she matters most</h4><ul><li>A wedding is the biggest order a florist takes, and a happy couple brings referrals for years.</li></ul></div><div><h4>Where it failed</h4><ul><li>No pricing, ranges or examples anywhere on the site.</li><li>The only next step was a general contact form, with no reply time.</li></ul></div></div>
@@ -428,7 +418,7 @@
       </article>
 
       <article class="visit" id="agent">
-        <div class="visit-side"><span class="preview-tag">New · Agent check</span><div class="row"><img src="/assets/agent-ai.svg" alt="" width="72" height="72"><span class="grade-big f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Asked by its owner: “Send the Peony Garden to my wife today, and ask them about flowers for our daughter’s wedding.”</span><span class="steps-n">3 tasks · 1 done</span></div>
+        <div class="visit-side"><span class="preview-tag">New · Agent check</span><div class="row"><img src="/assets/design/persona-agent.webp" alt="" width="72" height="72"><span class="grade-big f" aria-label="Grade F">F</span></div><strong>An AI agent</strong><span class="role">Shopping on someone’s behalf</span><span class="goal">Asked by its owner: “Send the Peony Garden to my wife today, and ask them about flowers for our daughter’s wedding.”</span><span class="steps-n">3 tasks · 1 done</span></div>
         <div class="visit-main">
           <ol class="tasks">
             <li class="fail"><span class="st">Stuck</span><div><b>Find the price of the Peony Garden and the same-day cutoff</b><span>Going back to the home page and choosing “Shop now” on the Peony Garden led to a page that doesn’t exist. On the delivery page, the 1pm cutoff sits inside a collapsed answer, which an agent can’t open, so it never found it. It stalled at step 10.</span></div></li>
@@ -474,7 +464,7 @@
 
     <div class="alt-verdict">
       <div class="main"><span class="r-kicker" style="color:var(--lemon)">Verdict</span><strong>Two of three would leave, both for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. Neither alternative offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
-      <div class="counts"><span><span class="faces"><img src="/assets/maya.png" alt="" width="48" height="48"></span>Maya stayed with Larkspur &amp; Fern</span><span><span class="faces"><img src="/assets/derek.png" alt="" width="48" height="48"><img src="/assets/elena.png" alt="" width="48" height="48"></span>Derek and Elena are leaning to an alternative</span></div>
+      <div class="counts"><span><span class="faces"><img src="/assets/design/persona-maya.webp" alt="" width="48" height="48"></span>Maya stayed with Larkspur &amp; Fern</span><span><span class="faces"><img src="/assets/design/persona-derek.webp" alt="" width="48" height="48"><img src="/assets/design/persona-elena.webp" alt="" width="48" height="48"></span>Derek and Elena are leaning to an alternative</span></div>
     </div>
 
 
@@ -499,13 +489,13 @@
 
     <div class="race">
       <div class="race-h"><h3>Steps to the same answer</h3><span>Same goal · same day</span></div>
-        <div class="ar-lane"><div class="ar-who"><img src="/assets/maya.png" alt="" width="44" height="44"><div><b>Maya</b><span>Story and address</span></div></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/design/persona-maya.webp" alt="" width="44" height="44"><div><b>Maya</b><span>Story and address</span></div></div>
           <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="3 steps"><i></i><i></i><i></i></span><span class="ar-end ar-ok">3 steps · Got her answer</span></div><div class="ar-trk ar-them"><span class="ar-site"><img class="ar-logo" src="/assets/logo-bloom-street.svg" alt="" width="20" height="20">Bloom Street</span><span class="ar-steps" aria-label="1 steps"><i></i></span><span class="ar-end ">1 step · Hours fast, no story</span></div></div></div>
-        <div class="ar-lane"><div class="ar-who"><img src="/assets/derek.png" alt="" width="44" height="44"><div><b>Derek</b><span>Same-day delivery</span></div></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/design/persona-derek.webp" alt="" width="44" height="44"><div><b>Derek</b><span>Same-day delivery</span></div></div>
           <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Wrong bouquet at checkout</span></div><div class="ar-trk ar-them"><span class="ar-site"><img class="ar-logo" src="/assets/logo-petal-post.svg" alt="" width="20" height="20">Petal &amp; Post</span><span class="ar-steps" aria-label="4 steps"><i></i><i></i><i></i><i></i></span><span class="ar-end ar-ok">4 steps · Ordered in 4 steps</span></div></div></div>
-        <div class="ar-lane"><div class="ar-who"><img src="/assets/elena.png" alt="" width="44" height="44"><div><b>Elena</b><span>Wedding pricing</span></div></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/design/persona-elena.webp" alt="" width="44" height="44"><div><b>Elena</b><span>Wedding pricing</span></div></div>
           <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us">Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Stopped at a contact form</span></div><div class="ar-trk ar-them"><span class="ar-site"><img class="ar-logo" src="/assets/logo-stem-room-sm.svg" alt="" width="20" height="20">The Stem Room</span><span class="ar-steps" aria-label="3 steps"><i></i><i></i><i></i></span><span class="ar-end ar-ok">3 steps · Booked a call</span></div></div></div>
-      <div class="race-key"><span><i style="background:var(--forest)"></i>A step on Larkspur &amp; Fern</span><span><i style="background:var(--page);box-shadow:inset 0 0 0 1.5px var(--olive)"></i>A step on the alternative</span><span><i style="background:#b4532f"></i>Where they stopped</span></div>
+      <div class="race-key"><span><i style="background:var(--forest)"></i>A step on Larkspur &amp; Fern</span><span><i style="background:var(--page);box-shadow:inset 0 0 0 1.5px var(--muted)"></i>A step on the alternative</span><span><i style="background:var(--accent, #b4532f)"></i>Where they stopped</span></div>
     </div>
 
     <div class="alt-method">
@@ -516,7 +506,7 @@
 
     <div class="visits">
       <article class="visit" id="maya-alt">
-        <div class="visit-side"><img src="/assets/maya.png" alt="" width="72" height="72"><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="lean stay">Stayed with you</span><div class="checked"><small>Checked instead</small><b><img src="/assets/logo-bloom-street.svg" alt="" width="28" height="28">Bloom Street Flowers</b><span>The competitor nearest the shop</span></div></div>
+        <div class="visit-side"><img src="/assets/design/persona-maya.webp" alt="" width="72" height="72"><strong>Maya</strong><span class="role">New neighbourhood resident</span><span class="lean stay">Stayed with you</span><div class="checked"><small>Checked instead</small><b><img src="/assets/logo-bloom-street.svg" alt="" width="28" height="28">Bloom Street Flowers</b><span>The competitor nearest the shop</span></div></div>
         <div class="visit-main">
           <blockquote class="quote">“Bloom Street had the hours right up front, which was nice. But it felt like any flower shop. Larkspur &amp; Fern felt like neighbours. I’d still go there.”</blockquote>
           <div class="wf"><div><h4>Easier there</h4><ul><li>Today’s hours on the home page, no clicks needed.</li><li>Address and map pinned in the header.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your About page tells a real story, with a 2014 start and a street address.</li><li>Photos of the actual shop, not stock images.</li></ul></div></div>
@@ -524,7 +514,7 @@
         </div>
       </article>
       <article class="visit" id="derek-alt">
-        <div class="visit-side"><img src="/assets/derek.png" alt="" width="72" height="72"><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="lean away">Leaning to Petal &amp; Post</span><div class="checked"><small>Checked instead</small><b><img src="/assets/logo-petal-post.svg" alt="" width="28" height="28">Petal &amp; Post</b><span>Delivery-only florist, citywide</span></div></div>
+        <div class="visit-side"><img src="/assets/design/persona-derek.webp" alt="" width="72" height="72"><strong>Derek</strong><span class="role">Last-minute anniversary buyer</span><span class="lean away">Leaning to Petal &amp; Post</span><div class="checked"><small>Checked instead</small><b><img src="/assets/logo-petal-post.svg" alt="" width="28" height="28">Petal &amp; Post</b><span>Delivery-only florist, citywide</span></div></div>
         <div class="visit-main">
           <blockquote class="quote">“I just needed to know it would arrive today, and that it was the bouquet I picked. Petal &amp; Post said “order by 2pm” before I’d even scrolled, and the cart showed exactly what I chose. I’d have ordered there.”</blockquote>
           <div class="wf"><div><h4>Easier there</h4><ul><li>“Order by 2pm for today” in the first screen.</li><li>Prices and Add to cart on every bouquet, and a cart that kept his pick.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your 1pm cutoff works; it just needs saying where people choose.</li><li>The Peony Garden was the bouquet he wanted.</li></ul></div></div>
@@ -532,7 +522,7 @@
         </div>
       </article>
       <article class="visit" id="elena-alt">
-        <div class="visit-side"><img src="/assets/elena.png" alt="" width="72" height="72"><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="lean away">Leaning to Stem Room</span><div class="checked"><small>Checked instead</small><b><img src="/assets/logo-stem-room.svg" alt="" width="28" height="28">The Stem Room</b><span>Events and weddings studio</span></div></div>
+        <div class="visit-side"><img src="/assets/design/persona-elena.webp" alt="" width="72" height="72"><strong>Elena</strong><span class="role">Couple planning a wedding</span><span class="lean away">Leaning to Stem Room</span><div class="checked"><small>Checked instead</small><b><img src="/assets/logo-stem-room.svg" alt="" width="28" height="28">The Stem Room</b><span>Events and weddings studio</span></div></div>
         <div class="visit-main">
           <blockquote class="quote">“Your wedding page is lovely, but I couldn’t tell if you were in our budget. The Stem Room said “from $2,400” and let us pick a time to talk.”</blockquote>
           <div class="wf"><div><h4>Easier there</h4><ul><li>A “from” price beside each wedding package.</li><li>A calendar to book a 20-minute call instead of a form.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your wedding story is the warmer one; she saved two of your photos.</li><li>She was only lost at the last step.</li></ul></div></div>
@@ -541,7 +531,7 @@
       </article>
     </div>
 
-    <div class="watching"><b>[ Watching ]</b><p>We re-check these three alternatives every month. If Petal &amp; Post changes its delivery promise or The Stem Room adds something new, it shows up here first.</p></div>
+    <div class="watching"><b>Watching</b><p>We re-check these three alternatives every month. If Petal &amp; Post changes its delivery promise or The Stem Room adds something new, it shows up here first.</p></div>
   </div>
 </section>
 
@@ -568,7 +558,7 @@
 <div class="mk-sec"><div class="mk-story"><div><h5>A neighbourhood florist</h5><p class="mk-lede" style="margin-top:4px">Since 2014 we’ve arranged flowers on Hollis Street for birthdays, anniversaries, sympathy and every day in between. We buy from local growers whenever we can and deliver in our little green van.</p><p style="margin-top:8px"><span class="mk-link">Read our story</span></p></div>
 <div class="mk-hours mk-new"><b>Come say hello<span class="newtag">NEW</span></b>41 Hollis Street, Ashby Heights<br>Mon–Fri 9am–6pm · Sat 9am–5pm · Sun closed<br><span class="mk-link">Get directions</span></div></div></div>
 <div class="mk-foot"><div><b>Visit</b>41 Hollis Street<br>Ashby Heights</div><div><b>Call or email</b>(718) 555-0147<br>hello@larkspurandfern.example</div><div><b>Hours</b>Mon–Fri 9am–6pm · Sat 9am–5pm<br>Sunday closed</div></div></div></div>
-        <div class="serves"><img src="/assets/maya.png" alt="" width="72" height="72"><span><b>For Maya and Derek:</b> hours and directions on the home page, prices and the 1pm cutoff where people choose, and a cart that counts what’s in it.</span></div>
+        <div class="serves"><img src="/assets/design/persona-maya.webp" alt="" width="72" height="72"><span><b>For Maya and Derek:</b> hours and directions on the home page, prices and the 1pm cutoff where people choose, and a cart that counts what’s in it.</span></div>
       </div>
       <div class="frame">
         <h3>Weddings &amp; Events</h3>
@@ -584,7 +574,7 @@
 <div class="mk-form mk-new"><span class="mk-field">Wedding date<span></span></span><span class="mk-field">Venue<span></span></span><span class="mk-field">Colours<span></span></span><span class="mk-field">Guest count<span></span></span><span class="mk-field">Budget<span></span></span><span class="mk-field">Email<span></span></span><span class="mk-field wide">Inspiration you love<span></span></span>
 <div class="mk-formfoot"><span class="mk-btn">Send enquiry</span><span class="mk-small">You’ll see a confirmation straight away. A designer replies within <span class="mk-fill" title="The shop adds its own figure here">a set number of</span> days.</span></div></div></div>
 <div class="mk-foot"><div><b>Visit</b>41 Hollis Street<br>Ashby Heights</div><div><b>Call or email</b>(718) 555-0147<br>hello@larkspurandfern.example</div><div><b>Hours</b>Mon–Fri 9am–6pm · Sat 9am–5pm<br>Sunday closed</div></div></div></div>
-        <div class="serves"><img src="/assets/elena.png" alt="" width="72" height="72"><span><b>For Elena:</b> a starting price on the page itself, and a wedding form that replaces “email us”, with a confirmation and a reply time.</span></div>
+        <div class="serves"><img src="/assets/design/persona-elena.webp" alt="" width="72" height="72"><span><b>For Elena:</b> a starting price on the page itself, and a wedding form that replaces “email us”, with a confirmation and a reply time.</span></div>
       </div>
     </div>
     <p class="gap-note">The blanks are left for the owner. Codestroller only uses facts it finds on the site, so it won’t invent Larkspur &amp; Fern’s prices or reply times.</p>
@@ -754,21 +744,9 @@ List what you changed for each fix and anything you left as a TODO for the owner
 </dialog>
 
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a class="brand" href="/"><img src="/assets/logo.svg" alt="Codestroller" width="181" height="32"></a>
-        <p>Website checks for small businesses, done by the customers who matter to them.</p>
-      </div>
-      <nav class="foot-col" aria-label="Product"><strong>Product</strong><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav>
-      <nav class="foot-col" aria-label="Help"><strong>Help</strong><a href="/#faq">Questions</a><a href="/#contact">Contact us</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
-    </div>
-    <div class="foot-base">
-      <span>© <span class="year">2026</span> <img class="sift-logo" src="/assets/logo-siftlab.svg" alt="Sift:lab" width="58" height="14">. All rights reserved.</span>
-      <span>Larkspur &amp; Fern, Bloom Street Flowers, Petal &amp; Post and The Stem Room are fictional demo shops.</span>
-    </div>
-  </div>
+<footer class="cs-foot">
+  <div class="foot-row"><a class="cs-brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a><nav aria-label="Footer"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a><a href="/#faq">Questions</a><a href="/#contact">Contact us</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav></div>
+  <div class="foot-base"><span>© <span class="year">2026</span> <img class="sift-logo" src="/assets/logo-siftlab.svg" alt="Sift:lab" width="58" height="14">. All rights reserved.</span><span>Larkspur &amp; Fern, Bloom Street Flowers, Petal &amp; Post and The Stem Room are fictional demo shops.</span></div>
 </footer>
 <script>
 // Section tabs: once the report's own tab row scrolls away, a copy stays
@@ -780,11 +758,11 @@ List what you changed for each fix and anything you left as a TODO for the owner
   bar.className = 'parts-bar';
   // Same pieces as the site header, compacted: logo mark, the report's
   // tabs, and the primary button.
-  bar.innerHTML = '<div class="wrap"><a class="parts-home" href="/" aria-label="Codestroller home"><img src="/assets/mark.svg" alt="" width="32" height="32"></a></div>';
+  bar.innerHTML = '<div class="wrap"><a class="parts-home" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span></a></div>';
   var copy = nav.cloneNode(true);
   copy.setAttribute('aria-label', 'Report parts (pinned)');
   bar.firstChild.appendChild(copy);
-  var cta = document.querySelector('.site-head .nav-end .btn');
+  var cta = document.querySelector('.cs-head .button.accent');
   if (cta) { cta = cta.cloneNode(true); cta.classList.add('parts-cta'); bar.firstChild.appendChild(cta); }
   document.body.appendChild(bar);
   var ids = ['evaluation', 'graded', 'alternatives', 'wireframe', 'handoff'];

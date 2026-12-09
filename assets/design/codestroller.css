@@ -703,3 +703,91 @@ body { background:#fcf8f4; }
   #home .promise-line { gap:4px 14px; }
   #home .promise-line li::before, #home .promise-line li + li::before { content:"✓"; color:var(--accent); margin:0 .3em 0 0; }
 }
+
+/* Worth keeping / Worth borrowing: two side-by-side cards with a coloured top bar
+   (layout from the original sample report, Ziya's pick 2026-12-09). */
+#sample-report .keep-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+#sample-report .keep-box { border:1.5px solid; border-top-width:6px; border-radius:6px; padding:18px 22px 20px; }
+#sample-report .keep-box.keep-good { background:#eef4f0; border-color:var(--green); }
+#sample-report .keep-box.keep-borrow { background:var(--white); border-color:var(--accent); }
+#sample-report .keep-box .keep-k { display:block; margin-bottom:4px; font-size:.75rem; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+#sample-report .keep-good .keep-k { color:var(--green); }
+#sample-report .keep-borrow .keep-k { color:var(--accent); }
+#sample-report .keep-box h3 { font-size:1.35rem; letter-spacing:-.035em; margin-bottom:10px; }
+#sample-report .keep-box ul { padding-left:1.15em; }
+@media(max-width:700px) { #sample-report .keep-pair { grid-template-columns:1fr; } }
+@media print { #sample-report .keep-box { break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+
+/* Competitors: verdict with faces, then the "Worth borrowing" screenshot cards
+   (brought over from the original sample report, Ziya 2026-12-09). */
+#sample-report .alt-verdict { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); border-radius:6px; background:#591537; color:#fff9fb; margin-bottom:26px; }
+#sample-report .alt-main { padding:22px 26px; display:flex; flex-direction:column; gap:8px; }
+#sample-report .alt-main .mini-label { color:#f6d5e5; }
+#sample-report .alt-main strong { font:770 clamp(1.3rem,2.4vw,1.75rem)/1.12 var(--sans); letter-spacing:-.035em; }
+#sample-report .alt-main p { color:#f7e6ee; }
+#sample-report .alt-faces { display:flex; flex-direction:column; justify-content:center; gap:14px; padding:20px 26px; border-left:1px solid rgba(246,213,229,.28); color:#f6d5e5; font-size:.9rem; }
+#sample-report .alt-faces p { display:flex; flex-direction:column; gap:6px; }
+#sample-report .faces { display:flex; }
+#sample-report .faces img { width:44px; height:44px; padding:3px; border-radius:50%; background:var(--white); object-fit:contain; box-shadow:0 0 0 2px #591537; }
+#sample-report .faces img+img { margin-left:-6px; }
+#sample-report .borrow-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 16px; margin-bottom:12px; }
+#sample-report .borrow-head .mini-label { color:var(--muted); }
+#sample-report .borrow-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+#sample-report .borrow-card { display:flex; flex-direction:column; margin:0; border:1px solid var(--line); border-radius:6px; background:var(--white); overflow:hidden; scroll-margin-top:18px; }
+#sample-report .borrow-shot { position:relative; aspect-ratio:8/3; overflow:hidden; border-bottom:1px solid var(--line); background:var(--paper); }
+#sample-report .borrow-shot img { width:100%; height:100%; object-fit:cover; object-position:top left; }
+#sample-report .borrow-shot .bmk { position:absolute; border:3px solid #cb1870; border-radius:6px; box-shadow:0 0 0 2px #fff; pointer-events:none; }
+#sample-report .borrow-shot .barr { position:absolute; width:52px; height:21px; margin:-10.5px 0 0 -50.3px; transform-origin:96.7% 50%; transform:rotate(var(--a)); pointer-events:none; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+#sample-report .borrow-shot .barr svg { display:block; width:100%; height:100%; }
+#sample-report .borrow-card figcaption { display:flex; flex-direction:column; gap:7px; padding:14px 16px 16px; margin:0; color:var(--ink); font-size:.95rem; }
+#sample-report .borrow-card .who { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.85rem; }
+#sample-report .borrow-card .who .shop-logo { inline-size:26px; block-size:26px; }
+#sample-report .borrow-card b { font-size:1.08rem; line-height:1.25; letter-spacing:-.02em; }
+#sample-report .borrow-card .steps { font-size:.78rem; font-weight:750; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+#sample-report .borrow-card p { line-height:1.45; }
+#sample-report .borrow-card .you { color:var(--muted); font-size:.9rem; line-height:1.45; }
+#sample-report .borrow-card .you strong { color:var(--ink); }
+#sample-report .borrow-note { margin-top:10px; color:var(--muted); font-size:.85rem; }
+@media(max-width:860px) { #sample-report .borrow-cards { grid-template-columns:1fr; } #sample-report .alt-verdict { grid-template-columns:1fr; } #sample-report .alt-faces { border-left:0; border-top:1px solid rgba(246,213,229,.28); } }
+@media print { #sample-report .alt-verdict, #sample-report .borrow-card { break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+
+/* Each Worth borrowing card opens a detail dialog: the screenshot large, what the
+   customer saw, their words, and the fix (Ziya 2026-12-09). */
+#sample-report .borrow-card { position:relative; transition:border-color .15s; }
+#sample-report .borrow-card:hover, #sample-report .borrow-card:focus-within { border-color:var(--accent); }
+#sample-report .borrow-open { all:unset; cursor:pointer; font:inherit; color:inherit; }
+#sample-report .borrow-open::after { content:""; position:absolute; inset:0; z-index:1; }
+#sample-report .borrow-open:focus-visible { outline:none; }
+#sample-report .borrow-card:has(.borrow-open:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+#sample-report .borrow-more { margin-top:auto; padding-top:4px; color:var(--accent); font-size:.875rem; font-weight:700; text-decoration:underline; text-underline-offset:.24em; }
+#sample-report .borrow-more::after { content:" →"; }
+#sample-report .borrow-dialog { width:min(920px,calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:0; border:1px solid var(--line); border-radius:10px; background:var(--white); color:var(--ink); box-shadow:0 18px 60px #27132340; overflow-y:auto; overscroll-behavior:contain; }
+#sample-report .borrow-dialog::backdrop { background:#27132385; }
+#sample-report .bd-head { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:16px 20px 14px; background:var(--white); border-bottom:1px solid var(--line); }
+#sample-report .bd-head .who { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.85rem; }
+#sample-report .bd-head .who .shop-logo { inline-size:26px; block-size:26px; }
+#sample-report .bd-head h3 { margin-top:4px; font-size:clamp(1.25rem,2.6vw,1.6rem); line-height:1.15; letter-spacing:-.035em; }
+#sample-report .bd-close { flex:none; width:44px; height:44px; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--ink); font-size:1.5rem; line-height:1; }
+#sample-report .bd-close:hover { border-color:var(--accent); color:var(--accent); }
+#sample-report .bd-scroll { overflow-x:auto; }
+#sample-report .bd-shot { min-width:640px; border-bottom:1px solid var(--line); }
+#sample-report .bd-hint { display:none; margin:8px 20px 0; color:var(--muted); font-size:.8rem; }
+#sample-report .bd-body { display:grid; gap:14px; padding:18px 20px 22px; }
+#sample-report .bd-who { display:flex; align-items:center; gap:12px; }
+#sample-report .bd-who .persona-icon { width:48px; height:48px; object-fit:contain; flex:none; }
+#sample-report .bd-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+#sample-report .bd-tag { padding:2px 8px; border-radius:4px; border:1px solid var(--line); color:var(--muted); font-size:.72rem; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
+#sample-report .bd-tag.stay { border-color:transparent; background:#e5efe8; color:var(--green); }
+#sample-report .bd-tag.away { border-color:transparent; background:var(--soft); color:var(--accent); }
+#sample-report .borrow-dialog blockquote { margin:0; }
+#sample-report .borrow-dialog h4 { margin-bottom:6px; font-size:1rem; }
+#sample-report .borrow-dialog .grid-2 { gap:16px 24px; }
+#sample-report .bd-fix { padding:14px 16px; border-left:4px solid var(--accent); border-radius:6px; background:var(--soft); }
+#sample-report .bd-fix .mini-label { display:block; color:var(--accent); margin-bottom:4px; }
+#sample-report .bd-fix p+p { margin-top:6px; }
+html:has(.borrow-dialog[open]) { overflow:hidden; }
+@media(max-width:700px) {
+  #sample-report .bd-hint { display:block; }
+  #sample-report .borrow-dialog .grid-2 { grid-template-columns:1fr; }
+}
+@media print { #sample-report .borrow-more { display:none; } }

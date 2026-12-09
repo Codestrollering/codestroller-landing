@@ -73,4 +73,17 @@ btn.addEventListener('click', () => {
   if (navigator.share) navigator.share(data).catch((e) => { if (e && e.name !== 'AbortError') copy(); });
   else copy();
 });
+
+// Worth borrowing cards: each opens a dialog with the details. Escape, the close
+// button or a click outside closes it, and focus goes back to the card.
+document.querySelectorAll('.borrow-open[data-dialog]').forEach((button) => {
+  const dialog = document.getElementById(button.dataset.dialog);
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  button.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
+  });
+  dialog.addEventListener('close', () => button.focus());
+});
+
 })();
