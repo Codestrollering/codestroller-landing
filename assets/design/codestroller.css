@@ -739,11 +739,21 @@ body { background:#fcf8f4; }
 #sample-report .borrow-shot .bmk { position:absolute; border:3px solid #cb1870; border-radius:6px; box-shadow:0 0 0 2px #fff; pointer-events:none; }
 /* Numbered callouts: a magenta disc on each outline, keyed to the legend in the detail view. */
 #sample-report .bnum { display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font:800 .85rem/1 var(--sans); font-variant-numeric:tabular-nums; box-shadow:0 0 0 2px #fff, 0 1px 4px rgba(39,19,35,.45); }
-#sample-report .borrow-shot .bnum { position:absolute; transform:translate(-50%,-50%); width:22px; height:22px; font-size:.75rem; pointer-events:none; }
-#sample-report .bd-shot .bnum { width:32px; height:32px; font-size:1rem; box-shadow:0 0 0 3px #fff, 0 2px 6px rgba(39,19,35,.45); }
+/* On the screenshot: a pointer tag whose tip touches the outline (left/top = the tip). */
+#sample-report .bpin { --d:26px; --t:9px; position:absolute; display:grid; place-items:center; width:var(--d); height:var(--d); border-radius:50%; background:var(--accent); color:#fff; font:800 .85rem/1 var(--sans); font-variant-numeric:tabular-nums; box-shadow:0 0 0 2px #fff, 0 1px 4px rgba(39,19,35,.45); pointer-events:none; }
+#sample-report .bpin::after { content:""; position:absolute; border:var(--t) solid transparent; }
+#sample-report .bpin.to-right { transform:translate(calc(-100% - var(--t) + 1px),-50%); }
+#sample-report .bpin.to-right::after { left:calc(100% - 2px); top:50%; margin-top:calc(var(--t) * -1); border-left:calc(var(--t) + 2px) solid var(--accent); border-right:0; }
+#sample-report .bpin.to-left { transform:translate(calc(var(--t) - 1px),-50%); }
+#sample-report .bpin.to-left::after { right:calc(100% - 2px); top:50%; margin-top:calc(var(--t) * -1); border-right:calc(var(--t) + 2px) solid var(--accent); border-left:0; }
+#sample-report .bpin.to-up { transform:translate(-50%,calc(var(--t) - 1px)); }
+#sample-report .bpin.to-up::after { bottom:calc(100% - 2px); left:50%; margin-left:calc(var(--t) * -1); border-bottom:calc(var(--t) + 2px) solid var(--accent); border-top:0; }
+#sample-report .bpin.to-down { transform:translate(-50%,calc(-100% - var(--t) + 1px)); }
+#sample-report .bpin.to-down::after { top:calc(100% - 2px); left:50%; margin-left:calc(var(--t) * -1); border-top:calc(var(--t) + 2px) solid var(--accent); border-bottom:0; }
+#sample-report .bd-shot .bpin { --d:40px; --t:14px; font-size:1.2rem; box-shadow:0 0 0 3px #fff, 0 2px 6px rgba(39,19,35,.45); }
 #sample-report .bd-legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px 24px; margin:0; padding:16px 20px 0; list-style:none; }
 #sample-report .bd-legend li { display:flex; gap:12px; align-items:flex-start; }
-#sample-report .bd-legend .bnum { width:28px; height:28px; margin-top:1px; box-shadow:none; }
+#sample-report .bd-legend .bnum { width:32px; height:32px; font-size:.95rem; margin-top:1px; box-shadow:none; }
 #sample-report .bd-legend b { display:block; font-size:1rem; line-height:1.3; }
 #sample-report .bd-legend span:not(.bnum) { display:block; margin-top:2px; color:var(--muted); font-size:.92rem; line-height:1.45; }
 #sample-report .borrow-card figcaption { display:flex; flex-direction:column; gap:7px; padding:14px 16px 16px; margin:0; color:var(--ink); font-size:.95rem; }
