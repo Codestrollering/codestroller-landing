@@ -750,3 +750,44 @@ body { background:#fcf8f4; }
 #sample-report .borrow-note { margin-top:10px; color:var(--muted); font-size:.85rem; }
 @media(max-width:860px) { #sample-report .borrow-cards { grid-template-columns:1fr; } #sample-report .alt-verdict { grid-template-columns:1fr; } #sample-report .alt-faces { border-left:0; border-top:1px solid rgba(246,213,229,.28); } }
 @media print { #sample-report .alt-verdict, #sample-report .borrow-card { break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+
+/* Each Worth borrowing card opens a detail dialog: the screenshot large, what the
+   customer saw, their words, and the fix (Ziya 2026-12-09). */
+#sample-report .borrow-card { position:relative; transition:border-color .15s; }
+#sample-report .borrow-card:hover, #sample-report .borrow-card:focus-within { border-color:var(--accent); }
+#sample-report .borrow-open { all:unset; cursor:pointer; font:inherit; color:inherit; }
+#sample-report .borrow-open::after { content:""; position:absolute; inset:0; z-index:1; }
+#sample-report .borrow-open:focus-visible { outline:none; }
+#sample-report .borrow-card:has(.borrow-open:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+#sample-report .borrow-more { margin-top:auto; padding-top:4px; color:var(--accent); font-size:.875rem; font-weight:700; text-decoration:underline; text-underline-offset:.24em; }
+#sample-report .borrow-more::after { content:" →"; }
+#sample-report .borrow-dialog { width:min(920px,calc(100% - 32px)); max-height:calc(100dvh - 32px); padding:0; border:1px solid var(--line); border-radius:10px; background:var(--white); color:var(--ink); box-shadow:0 18px 60px #27132340; overflow-y:auto; overscroll-behavior:contain; }
+#sample-report .borrow-dialog::backdrop { background:#27132385; }
+#sample-report .bd-head { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:16px 20px 14px; background:var(--white); border-bottom:1px solid var(--line); }
+#sample-report .bd-head .who { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:.85rem; }
+#sample-report .bd-head .who .shop-logo { inline-size:26px; block-size:26px; }
+#sample-report .bd-head h3 { margin-top:4px; font-size:clamp(1.25rem,2.6vw,1.6rem); line-height:1.15; letter-spacing:-.035em; }
+#sample-report .bd-close { flex:none; width:44px; height:44px; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--ink); font-size:1.5rem; line-height:1; }
+#sample-report .bd-close:hover { border-color:var(--accent); color:var(--accent); }
+#sample-report .bd-scroll { overflow-x:auto; }
+#sample-report .bd-shot { min-width:640px; border-bottom:1px solid var(--line); }
+#sample-report .bd-hint { display:none; margin:8px 20px 0; color:var(--muted); font-size:.8rem; }
+#sample-report .bd-body { display:grid; gap:14px; padding:18px 20px 22px; }
+#sample-report .bd-who { display:flex; align-items:center; gap:12px; }
+#sample-report .bd-who .persona-icon { width:48px; height:48px; object-fit:contain; flex:none; }
+#sample-report .bd-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+#sample-report .bd-tag { padding:2px 8px; border-radius:4px; border:1px solid var(--line); color:var(--muted); font-size:.72rem; font-weight:750; letter-spacing:.07em; text-transform:uppercase; }
+#sample-report .bd-tag.stay { border-color:transparent; background:#e5efe8; color:var(--green); }
+#sample-report .bd-tag.away { border-color:transparent; background:var(--soft); color:var(--accent); }
+#sample-report .borrow-dialog blockquote { margin:0; }
+#sample-report .borrow-dialog h4 { margin-bottom:6px; font-size:1rem; }
+#sample-report .borrow-dialog .grid-2 { gap:16px 24px; }
+#sample-report .bd-fix { padding:14px 16px; border-left:4px solid var(--accent); border-radius:6px; background:var(--soft); }
+#sample-report .bd-fix .mini-label { display:block; color:var(--accent); margin-bottom:4px; }
+#sample-report .bd-fix p+p { margin-top:6px; }
+html:has(.borrow-dialog[open]) { overflow:hidden; }
+@media(max-width:700px) {
+  #sample-report .bd-hint { display:block; }
+  #sample-report .borrow-dialog .grid-2 { grid-template-columns:1fr; }
+}
+@media print { #sample-report .borrow-more { display:none; } }
