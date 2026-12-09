@@ -695,3 +695,11 @@ body { background:#fcf8f4; }
   #home .check-times-stages li > span:not(.ct-dot) { grid-row:1; color:var(--ink); }
   #home .check-times-stages .ct-dot { align-self:baseline; }
 }
+
+/* Promise line under the hero URL box (self-check follow-up, 2026-12-08). */
+#home .promise-line { list-style:none; padding:0; margin-bottom:0; display:flex; flex-wrap:wrap; gap:2px 0; color:var(--muted); }
+#home .promise-line li + li::before { content:"·"; margin:0 .5em; }
+@media(max-width:560px) {
+  #home .promise-line { gap:4px 14px; }
+  #home .promise-line li::before, #home .promise-line li + li::before { content:"✓"; color:var(--accent); margin:0 .3em 0 0; }
+}
