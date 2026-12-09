@@ -703,3 +703,17 @@ body { background:#fcf8f4; }
   #home .promise-line { gap:4px 14px; }
   #home .promise-line li::before, #home .promise-line li + li::before { content:"✓"; color:var(--accent); margin:0 .3em 0 0; }
 }
+
+/* Worth keeping / Worth borrowing: two side-by-side cards with a coloured top bar
+   (layout from the original sample report, Ziya's pick 2026-12-09). */
+#sample-report .keep-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+#sample-report .keep-box { border:1.5px solid; border-top-width:6px; border-radius:6px; padding:18px 22px 20px; }
+#sample-report .keep-box.keep-good { background:#eef4f0; border-color:var(--green); }
+#sample-report .keep-box.keep-borrow { background:var(--white); border-color:var(--accent); }
+#sample-report .keep-box .keep-k { display:block; margin-bottom:4px; font-size:.75rem; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+#sample-report .keep-good .keep-k { color:var(--green); }
+#sample-report .keep-borrow .keep-k { color:var(--accent); }
+#sample-report .keep-box h3 { font-size:1.35rem; letter-spacing:-.035em; margin-bottom:10px; }
+#sample-report .keep-box ul { padding-left:1.15em; }
+@media(max-width:700px) { #sample-report .keep-pair { grid-template-columns:1fr; } }
+@media print { #sample-report .keep-box { break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; } }

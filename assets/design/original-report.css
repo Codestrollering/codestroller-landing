@@ -145,9 +145,9 @@ img[src*="/assets/design/persona-"] { border-radius: 0 !important; object-fit: c
 .score-key { border-top-color: var(--hair); }
 
 /* ---- worth keeping / worth borrowing ---- */
-.keep .keep-card { background: var(--page) !important; box-shadow: 0 0 0 1px var(--hair) !important; border-top: 4px solid var(--green) !important; }
+.keep .keep-card { background: #eef4f0 !important; box-shadow: none !important; border: 1.5px solid var(--green) !important; border-top-width: 6px !important; }
 .keep .keep-card .keep-k { color: var(--green) !important; }
-.keep .borrow-card-k { background: var(--page) !important; box-shadow: 0 0 0 1px var(--hair) !important; border-top: 4px solid var(--accent) !important; }
+.keep .borrow-card-k { background: var(--page) !important; box-shadow: none !important; border: 1.5px solid var(--accent) !important; border-top-width: 6px !important; }
 .keep .borrow-card-k .keep-k { color: var(--accent) !important; }
 
 /* ---- visits ---- */
