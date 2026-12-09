@@ -17,6 +17,36 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/design/codestroller.css">
+<style>
+/* Headline number: who finished here, and at the site they tried next */
+#sample-report .headline-number { margin-top:23px; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:0; background:var(--white); border:1px solid var(--line); border-radius:6px; }
+#sample-report .hn-today { padding:18px 20px; }
+#sample-report .hn-goal { padding:18px 20px; background:var(--soft); border-left:1px solid var(--line); border-radius:0 6px 6px 0; }
+#sample-report .hn-big { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:4px 0 0; font-size:1.05rem; color:var(--muted); }
+#sample-report .hn-big strong { font:400 3.4rem/1 var(--serif); letter-spacing:-.04em; color:var(--ink); }
+#sample-report .hn-goal .hn-big strong { color:var(--accent); }
+#sample-report .hn-big span { font:500 1.05rem/1.4 var(--sans); letter-spacing:0; color:var(--muted); }
+#sample-report .hn-rival { margin-top:8px; font-weight:700; }
+#sample-report .hn-rival b { color:var(--accent); }
+#sample-report .hn-rows { list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--line); }
+#sample-report .hn-rows li { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr); gap:12px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+#sample-report .hn-who { display:flex; gap:10px; align-items:center; font-weight:700; }
+#sample-report .hn-who img { width:36px; height:36px; object-fit:contain; flex:none; }
+#sample-report .hn-us.bad { color:var(--accent); }
+#sample-report .hn-us.ok, #sample-report .hn-them.ok { color:var(--green); }
+#sample-report .hn-them { color:var(--muted); }
+#sample-report .hn-goal ol { margin:10px 0 0; padding-left:1.2em; }
+#sample-report .hn-goal li + li { margin-top:6px; }
+#sample-report .agent-alt { margin-top:16px; }
+#sample-report .hn-note { margin-top:12px; color:var(--muted); font-size:.82rem; }
+@media(max-width:700px) {
+  #sample-report .headline-number { grid-template-columns:1fr; }
+  #sample-report .hn-goal { border-left:0; border-top:1px solid var(--line); border-radius:0 0 6px 6px; }
+  #sample-report .hn-rows li { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #sample-report .hn-rows .hn-who { grid-column:1 / -1; }
+}
+@media print { #sample-report .headline-number { break-inside:avoid; } }
+</style>
 <script src="/assets/design/report.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>
 </head>
@@ -78,6 +108,29 @@
       <div class="metric metric-agent"><span class="metric-personas" aria-hidden="true"><img class="persona-icon persona-agent" src="/assets/design/persona-agent.webp" alt="" width="49" height="48"></span><div><strong>1 of 3</strong><span class="metric-label">AI shopper tasks completed</span></div></div>
       <div class="metric metric-accessibility"><div><strong>2 serious</strong><span class="metric-label">Accessibility findings</span></div></div>
     </div>
+    <section class="headline-number" aria-labelledby="hn-title">
+      <div class="hn-today">
+        <span class="mini-label">Today</span>
+        <h2 class="hn-big" id="hn-title"><strong>1 of 4</strong><span>visitors finished what they came to do</span></h2>
+        <p class="hn-rival">The sites they tried next got <b>3 of 4</b> there.</p>
+        <ul class="hn-rows" role="list">
+          <li><span class="hn-who"><img class="persona-icon persona-maya" src="/assets/design/persona-maya.webp" alt="" width="50" height="48">Maya</span><span class="hn-us ok">Finished · 3 steps</span><span class="hn-them">Bloom Street · hours only</span></li>
+          <li><span class="hn-who"><img class="persona-icon persona-derek" src="/assets/design/persona-derek.webp" alt="" width="49" height="48">Derek</span><span class="hn-us bad">Stuck at checkout</span><span class="hn-them ok">Petal &amp; Post · 4 steps</span></li>
+          <li><span class="hn-who"><img class="persona-icon persona-elena" src="/assets/design/persona-elena.webp" alt="" width="49" height="48">Elena</span><span class="hn-us bad">Stopped at a form</span><span class="hn-them ok">The Stem Room · 3 steps</span></li>
+          <li><span class="hn-who"><img class="persona-icon persona-agent" src="/assets/design/persona-agent.webp" alt="" width="49" height="48">AI shopper</span><span class="hn-us bad">1 of 3 tasks</span><span class="hn-them ok">Bloom Street · 3 of 3 tasks</span></li>
+        </ul>
+      </div>
+      <div class="hn-goal">
+        <span class="mini-label">The goal</span>
+        <p class="hn-big"><strong>4 of 4</strong><span>ahead of every alternative</span></p>
+        <ol>
+          <li>Keep the chosen bouquet in the cart. Gets Derek and the AI shopper through.</li>
+          <li>Show a wedding starting price. Gets Elena a number.</li>
+          <li>Put the 1pm cutoff where shoppers choose. Lets the AI shopper finish.</li>
+        </ol>
+        <p class="hn-note">Each competitor is walked read-only with the same goals. Only Larkspur &amp; Fern is graded.</p>
+      </div>
+    </section>
     <nav class="contents" aria-label="In this report">
       <a href="#graded">Walkthroughs</a><a href="#agent">Agent check</a><a href="#evaluation">Expectations</a><a href="#alternatives">Competitors</a><a href="#measurements">Site checks</a><a href="#wireframe">Wireframes</a><a href="#handoff">Developer handoff</a>
     </nav>
@@ -219,10 +272,10 @@
 
   <section class="report-section" id="alternatives">
     <h2>Where competitors made it easier</h2>
-    <p class="intro">Maya would stay with Larkspur &amp; Fern. Derek and Elena leaned toward alternatives that answered their questions sooner.</p>
+    <p class="intro">Maya would stay with Larkspur &amp; Fern. Derek, Elena and the AI shopper leaned toward alternatives that answered their questions sooner. Each tried one alternative with the same goal, read-only.</p>
     <div class="alt-verdict">
-      <div class="alt-main"><span class="mini-label">Verdict</span><strong>Two of three would leave, both for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. Neither alternative offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
-      <div class="alt-faces"><p><span class="faces"><img class="persona-icon" src="/assets/design/persona-maya.webp" alt="" width="44" height="44"></span>Maya stayed with Larkspur &amp; Fern</p><p><span class="faces"><img class="persona-icon" src="/assets/design/persona-derek.webp" alt="" width="44" height="44"><img class="persona-icon" src="/assets/design/persona-elena.webp" alt="" width="44" height="44"></span>Derek and Elena are leaning to an alternative</p></div>
+      <div class="alt-main"><span class="mini-label">Verdict</span><strong>Three of four would leave, all for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. None of the alternatives offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
+      <div class="alt-faces"><p><span class="faces"><img class="persona-icon" src="/assets/design/persona-maya.webp" alt="" width="44" height="44"></span>Maya stayed with Larkspur &amp; Fern</p><p><span class="faces"><img class="persona-icon" src="/assets/design/persona-derek.webp" alt="" width="44" height="44"><img class="persona-icon" src="/assets/design/persona-elena.webp" alt="" width="44" height="44"><img class="persona-icon" src="/assets/design/persona-agent.webp" alt="" width="44" height="44"></span>Derek, Elena and the AI shopper are leaning to an alternative</p></div>
     </div>
     <div class="borrow-head"><h3 class="subhead">Worth borrowing</h3><span class="mini-label">From the competitors’ own pages</span></div>
     <div class="borrow-cards">
@@ -239,6 +292,7 @@
         <figcaption><span class="who"><span class="shop-logo brand-stem" aria-hidden="true"></span>The Stem Room · wedding page</span><b><button type="button" class="borrow-open" data-dialog="elena-alt-detail" aria-haspopup="dialog">A starting price and a call you can book</button></b><span class="steps">10 steps here · 3 at The Stem Room</span><p>Elena saw “from $2,400” and picked a time to talk, instead of sending an email and waiting.</p><span class="you"><strong>For you:</strong> add a starting price to Weddings &amp; Events and a booking link with a reply time.</span><span class="borrow-more" aria-hidden="true">See the details</span></figcaption>
       </figure>
     </div>
+    <article class="panel agent-alt" id="agent-alt"><div class="competitor-brand"><span class="shop-logo brand-bloom" aria-hidden="true"></span><h3>The AI shopper at Bloom Street Flowers</h3></div><p><strong>1 of 3 tasks here · 3 of 3 at Bloom Street</strong></p><p>The price and the 2pm cutoff were plain text on the product page, every button had a name, and today was open in the date picker. It reached Add to cart in 6 steps and stopped there, because runs on a competitor’s site never change their data.</p><p><strong>For you:</strong> keep the chosen bouquet in the cart, show the 1pm cutoff as plain text, label the icon buttons, and publish prices as structured data.</p></article>
     <p class="borrow-note">Screenshots of the fictional competitor sites, with each idea worth borrowing outlined and numbered. Open a card for what each number shows.</p>
     <div class="race">
       <div class="race-h"><h3>Steps to the same answer</h3><span class="mini-label">Same goal · same day</span></div>
