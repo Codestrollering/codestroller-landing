@@ -17,6 +17,36 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/design/codestroller.css">
+<style>
+/* Headline number: who finished here, and at the site they tried next */
+#sample-report .headline-number { margin-top:23px; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:0; background:var(--white); border:1px solid var(--line); border-radius:6px; }
+#sample-report .hn-today { padding:18px 20px; }
+#sample-report .hn-goal { padding:18px 20px; background:var(--soft); border-left:1px solid var(--line); border-radius:0 6px 6px 0; }
+#sample-report .hn-big { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:4px 0 0; font-size:1.05rem; color:var(--muted); }
+#sample-report .hn-big strong { font:400 3.4rem/1 var(--serif); letter-spacing:-.04em; color:var(--ink); }
+#sample-report .hn-goal .hn-big strong { color:var(--accent); }
+#sample-report .hn-big span { font:500 1.05rem/1.4 var(--sans); letter-spacing:0; color:var(--muted); }
+#sample-report .hn-rival { margin-top:8px; font-weight:700; }
+#sample-report .hn-rival b { color:var(--accent); }
+#sample-report .hn-rows { list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--line); }
+#sample-report .hn-rows li { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr); gap:12px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+#sample-report .hn-who { display:flex; gap:10px; align-items:center; font-weight:700; }
+#sample-report .hn-who img { width:36px; height:36px; object-fit:contain; flex:none; }
+#sample-report .hn-us.bad { color:var(--accent); }
+#sample-report .hn-us.ok, #sample-report .hn-them.ok { color:var(--green); }
+#sample-report .hn-them { color:var(--muted); }
+#sample-report .hn-goal ol { margin:10px 0 0; padding-left:1.2em; }
+#sample-report .hn-goal li + li { margin-top:6px; }
+#sample-report .agent-alt { margin-top:16px; }
+#sample-report .hn-note { margin-top:12px; color:var(--muted); font-size:.82rem; }
+@media(max-width:700px) {
+  #sample-report .headline-number { grid-template-columns:1fr; }
+  #sample-report .hn-goal { border-left:0; border-top:1px solid var(--line); border-radius:0 0 6px 6px; }
+  #sample-report .hn-rows li { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #sample-report .hn-rows .hn-who { grid-column:1 / -1; }
+}
+@media print { #sample-report .headline-number { break-inside:avoid; } }
+</style>
 <script src="/assets/design/report.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>
 </head>
@@ -26,7 +56,8 @@
 <a href="#top-fixes" class="skip">Skip to priority fixes</a>
 <header class="site-head"><div class="wrap head-row">
   <a class="brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a>
-  <div class="head-actions"><a href="#handoff">Developer handoff</a><a class="button accent" href="https://app.codestroller.com/stroll.html">Check my website</a></div>
+  <nav class="site-nav" aria-label="Main"><a href="/#features">What you get</a><a href="/#agents">AI agents</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report" aria-current="page">Sample report</a></nav>
+  <a class="button accent head-cta" href="https://app.codestroller.com/stroll.html">Check my website</a>
 </div></header>
 <main class="wrap">
   <header class="mast">
@@ -77,6 +108,29 @@
       <div class="metric metric-agent"><span class="metric-personas" aria-hidden="true"><img class="persona-icon persona-agent" src="/assets/design/persona-agent.webp" alt="" width="49" height="48"></span><div><strong>1 of 3</strong><span class="metric-label">AI shopper tasks completed</span></div></div>
       <div class="metric metric-accessibility"><div><strong>2 serious</strong><span class="metric-label">Accessibility findings</span></div></div>
     </div>
+    <section class="headline-number" aria-labelledby="hn-title">
+      <div class="hn-today">
+        <span class="mini-label">Today</span>
+        <h2 class="hn-big" id="hn-title"><strong>1 of 4</strong><span>visitors finished what they came to do</span></h2>
+        <p class="hn-rival">The sites they tried next got <b>3 of 4</b> there.</p>
+        <ul class="hn-rows" role="list">
+          <li><span class="hn-who"><img class="persona-icon persona-maya" src="/assets/design/persona-maya.webp" alt="" width="50" height="48">Maya</span><span class="hn-us ok">Finished · 3 steps</span><span class="hn-them">Bloom Street · hours only</span></li>
+          <li><span class="hn-who"><img class="persona-icon persona-derek" src="/assets/design/persona-derek.webp" alt="" width="49" height="48">Derek</span><span class="hn-us bad">Stuck at checkout</span><span class="hn-them ok">Petal &amp; Post · 4 steps</span></li>
+          <li><span class="hn-who"><img class="persona-icon persona-elena" src="/assets/design/persona-elena.webp" alt="" width="49" height="48">Elena</span><span class="hn-us bad">Stopped at a form</span><span class="hn-them ok">The Stem Room · 3 steps</span></li>
+          <li><span class="hn-who"><img class="persona-icon persona-agent" src="/assets/design/persona-agent.webp" alt="" width="49" height="48">AI shopper</span><span class="hn-us bad">1 of 3 tasks</span><span class="hn-them ok">Bloom Street · 3 of 3 tasks</span></li>
+        </ul>
+      </div>
+      <div class="hn-goal">
+        <span class="mini-label">The goal</span>
+        <p class="hn-big"><strong>4 of 4</strong><span>ahead of every alternative</span></p>
+        <ol>
+          <li>Keep the chosen bouquet in the cart. Gets Derek and the AI shopper through.</li>
+          <li>Show a wedding starting price. Gets Elena a number.</li>
+          <li>Put the 1pm cutoff where shoppers choose. Lets the AI shopper finish.</li>
+        </ol>
+        <p class="hn-note">Each competitor is walked read-only with the same goals. Only Larkspur &amp; Fern is graded.</p>
+      </div>
+    </section>
     <nav class="contents" aria-label="In this report">
       <a href="#graded">Walkthroughs</a><a href="#agent">Agent check</a><a href="#evaluation">Expectations</a><a href="#alternatives">Competitors</a><a href="#measurements">Site checks</a><a href="#wireframe">Wireframes</a><a href="#handoff">Developer handoff</a>
     </nav>
@@ -210,43 +264,118 @@
 <dt><span class="scorecard-shop"><span class="shop-logo brand-petal" aria-hidden="true"></span><span>Petal &amp; Post</span></span></dt><dd><strong class="score-status missing"><span class="score-ball" aria-hidden="true"></span>Missing</strong>No wedding enquiry</dd>
 </dl></article>
 </div>
-    <div class="grid-2 spaced">
-      <div class="panel"><h3>Worth keeping</h3><p>The local story, the 2014 founding date, the specific street address and the wedding photography establish trust.</p></div>
-      <div class="panel"><h3>Worth borrowing</h3><p>Put hours, delivery terms and a wedding starting price where customers first look for them.</p></div>
+    <div class="keep-pair spaced">
+      <div class="keep-box keep-good"><span class="keep-k">What you do better</span><h3>Worth keeping</h3><ul><li>The founding story and “Since 2014”, which builds local trust.</li><li>A specific address with a “come say hello” tone.</li><li>Weddings told as a story, with photos of the shop’s own work.</li></ul></div>
+      <div class="keep-box keep-borrow"><span class="keep-k">From Bloom Street Flowers</span><h3>Worth borrowing</h3><ul><li>Today’s hours on the home page.</li><li>The same-day cutoff, fee and delivery area, stated up front.</li><li>A starting wedding price and a bookable consultation.</li></ul></div>
     </div>
   </section>
 
   <section class="report-section" id="alternatives">
     <h2>Where competitors made it easier</h2>
-    <p class="intro">Maya would stay with Larkspur &amp; Fern. Derek and Elena leaned toward alternatives that answered their questions sooner.</p>
-    <div class="grid-3">
-      <article class="panel" id="maya-alt"><div class="competitor-brand"><span class="shop-logo brand-bloom" aria-hidden="true"></span><h3>Bloom Street Flowers</h3></div><p><strong>3 steps here · 1 at Bloom Street</strong></p><p>Maya saw hours and the address up front. She still preferred Larkspur &amp; Fern’s local story.</p><p><strong>Apply it:</strong> add today’s hours and the address to Home.</p></article>
-      <article class="panel" id="derek-alt"><div class="competitor-brand"><span class="shop-logo brand-petal" aria-hidden="true"></span><h3>Petal &amp; Post</h3></div><p><strong>10 steps here · 4 at Petal &amp; Post</strong></p><p>Derek saw the 2pm cutoff before scrolling, and the cart kept the bouquet he chose.</p><p><strong>Apply it:</strong> show the florist’s own 1pm cutoff at the point of choice.</p></article>
-      <article class="panel" id="elena-alt"><div class="competitor-brand"><span class="shop-logo brand-stem" aria-hidden="true"></span><h3>The Stem Room</h3></div><p><strong>10 steps here · 3 at The Stem Room</strong></p><p>Elena saw a $2,400 starting price and could choose a time for a 20-minute call.</p><p><strong>Apply it:</strong> show a starting price and a clear enquiry route with a reply time.</p></article>
+    <p class="intro">Maya would stay with Larkspur &amp; Fern. Derek, Elena and the AI shopper leaned toward alternatives that answered their questions sooner. Each tried one alternative with the same goal, read-only.</p>
+    <div class="alt-verdict">
+      <div class="alt-main"><span class="mini-label">Verdict</span><strong>Three of four would leave, all for answers the site already has.</strong><p>The 1pm delivery cutoff exists, and so does a wedding service. They are just buried. None of the alternatives offers anything Larkspur &amp; Fern can’t; they say it sooner.</p></div>
+      <div class="alt-faces"><p><span class="faces"><img class="persona-icon" src="/assets/design/persona-maya.webp" alt="" width="44" height="44"></span>Maya stayed with Larkspur &amp; Fern</p><p><span class="faces"><img class="persona-icon" src="/assets/design/persona-derek.webp" alt="" width="44" height="44"><img class="persona-icon" src="/assets/design/persona-elena.webp" alt="" width="44" height="44"><img class="persona-icon" src="/assets/design/persona-agent.webp" alt="" width="44" height="44"></span>Derek, Elena and the AI shopper are leaning to an alternative</p></div>
     </div>
-    <p class="spaced"><a href="/sample-report-original#alternatives">Open the original annotated competitor examples</a></p>
+    <div class="borrow-head"><h3 class="subhead">Worth borrowing</h3><span class="mini-label">From the competitors’ own pages</span></div>
+    <div class="borrow-cards">
+      <figure class="borrow-card" id="maya-alt">
+        <div class="borrow-shot"><img src="/assets/compare-bloom-street.jpg" alt="Bloom Street Flowers’ home page, with “Open today 9am–7pm” in a bar across the top and the street address in the header" width="1600" height="600" loading="lazy"><span class="bmk" style="left:0.4%;top:0.7%;width:99.2%;height:16.4%"></span><span class="bpin to-up" aria-hidden="true" style="left:53%;top:17.1%">1</span><span class="bmk" style="left:68.3%;top:22.4%;width:27.2%;height:16.7%"></span><span class="bpin to-right" aria-hidden="true" style="left:68.3%;top:30.7%">2</span></div>
+        <figcaption><span class="who"><span class="shop-logo brand-bloom" aria-hidden="true"></span>Bloom Street Flowers · home page</span><b><button type="button" class="borrow-open" data-dialog="maya-alt-detail" aria-haspopup="dialog">Today’s hours and the address, before you scroll</button></b><span class="steps">3 steps here · 1 at Bloom Street</span><p>Maya found both on the first screen. On Larkspur &amp; Fern she needed two clicks to reach them.</p><span class="you"><strong>For you:</strong> add an “Open today” line and the address to the top of the home page.</span><span class="borrow-more" aria-hidden="true">See the details</span></figcaption>
+      </figure>
+      <figure class="borrow-card" id="derek-alt">
+        <div class="borrow-shot"><img src="/assets/compare-petal-post.jpg" alt="Petal &amp; Post’s home page, with “Order by 2pm for delivery today” in a box above the bouquets, each with a price and an Add to cart button" width="1600" height="600" loading="lazy"><span class="bmk" style="left:4.5%;top:36%;width:91%;height:24.7%"></span><span class="bpin to-up" aria-hidden="true" style="left:88%;top:60.7%">1</span></div>
+        <figcaption><span class="who"><span class="shop-logo brand-petal" aria-hidden="true"></span>Petal &amp; Post · home page</span><b><button type="button" class="borrow-open" data-dialog="derek-alt-detail" aria-haspopup="dialog">The same-day cutoff and fee, up front</button></b><span class="steps">10 steps here · 4 at Petal &amp; Post</span><p>Derek saw “order by 2pm” before he scrolled, and every bouquet had a price and Add to cart.</p><span class="you"><strong>For you:</strong> show the 1pm cutoff on the home page and every bouquet page, not only in the FAQ.</span><span class="borrow-more" aria-hidden="true">See the details</span></figcaption>
+      </figure>
+      <figure class="borrow-card" id="elena-alt">
+        <div class="borrow-shot"><img src="/assets/compare-stem-room.jpg" alt="The Stem Room’s wedding page, with a “from” price on each package and a panel to book a 20-minute call" width="1600" height="600" loading="lazy"><span class="bmk" style="left:3.1%;top:53.3%;width:26.3%;height:8.8%"></span><span class="bpin to-down" aria-hidden="true" style="left:24%;top:53.3%">1</span><span class="bmk" style="left:63.9%;top:38.5%;width:34.8%;height:51.5%"></span><span class="bpin to-right" aria-hidden="true" style="left:63.9%;top:80%">2</span></div>
+        <figcaption><span class="who"><span class="shop-logo brand-stem" aria-hidden="true"></span>The Stem Room · wedding page</span><b><button type="button" class="borrow-open" data-dialog="elena-alt-detail" aria-haspopup="dialog">A starting price and a call you can book</button></b><span class="steps">10 steps here · 3 at The Stem Room</span><p>Elena saw “from $2,400” and picked a time to talk, instead of sending an email and waiting.</p><span class="you"><strong>For you:</strong> add a starting price to Weddings &amp; Events and a booking link with a reply time.</span><span class="borrow-more" aria-hidden="true">See the details</span></figcaption>
+      </figure>
+    </div>
+    <article class="panel agent-alt" id="agent-alt"><div class="competitor-brand"><span class="shop-logo brand-bloom" aria-hidden="true"></span><h3>The AI shopper at Bloom Street Flowers</h3></div><p><strong>1 of 3 tasks here · 3 of 3 at Bloom Street</strong></p><p>The price and the 2pm cutoff were plain text on the product page, every button had a name, and today was open in the date picker. It reached Add to cart in 6 steps and stopped there, because runs on a competitor’s site never change their data.</p><p><strong>For you:</strong> keep the chosen bouquet in the cart, show the 1pm cutoff as plain text, label the icon buttons, and publish prices as structured data.</p></article>
+    <p class="borrow-note">Screenshots of the fictional competitor sites, with each idea worth borrowing outlined and numbered. Open a card for what each number shows.</p>
+    <div class="race">
+      <div class="race-h"><h3>Steps to the same answer</h3><span class="mini-label">Same goal · same day</span></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/design/persona-maya.webp" alt="" width="44" height="44"><div><b>Maya</b><span>Story and address</span></div></div>
+          <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us"><span class="shop-logo brand-larkspur" aria-hidden="true"></span>Larkspur &amp; Fern</span><span class="ar-steps" aria-label="3 steps"><i></i><i></i><i></i></span><span class="ar-end ar-ok">3 steps · Got her answer</span></div><div class="ar-trk ar-them"><span class="ar-site"><span class="shop-logo brand-bloom" aria-hidden="true"></span>Bloom Street</span><span class="ar-steps" aria-label="1 steps"><i></i></span><span class="ar-end ">1 step · Hours fast, no story</span></div></div></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/design/persona-derek.webp" alt="" width="44" height="44"><div><b>Derek</b><span>Same-day delivery</span></div></div>
+          <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us"><span class="shop-logo brand-larkspur" aria-hidden="true"></span>Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Wrong bouquet at checkout</span></div><div class="ar-trk ar-them"><span class="ar-site"><span class="shop-logo brand-petal" aria-hidden="true"></span>Petal &amp; Post</span><span class="ar-steps" aria-label="4 steps"><i></i><i></i><i></i><i></i></span><span class="ar-end ar-ok">4 steps · Ordered in 4 steps</span></div></div></div>
+        <div class="ar-lane"><div class="ar-who"><img src="/assets/design/persona-elena.webp" alt="" width="44" height="44"><div><b>Elena</b><span>Wedding pricing</span></div></div>
+          <div class="ar-tracks"><div class="ar-trk"><span class="ar-site ar-us"><span class="shop-logo brand-larkspur" aria-hidden="true"></span>Larkspur &amp; Fern</span><span class="ar-steps" aria-label="10 steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span class="ar-end ar-bad">10 steps · Stopped at a contact form</span></div><div class="ar-trk ar-them"><span class="ar-site"><span class="shop-logo brand-stem" aria-hidden="true"></span>The Stem Room</span><span class="ar-steps" aria-label="3 steps"><i></i><i></i><i></i></span><span class="ar-end ar-ok">3 steps · Booked a call</span></div></div></div>
+      <div class="race-key"><span><i class="k-us"></i>A step on Larkspur &amp; Fern</span><span><i class="k-them"></i>A step on the alternative</span><span><i class="k-stop"></i>Where they stopped</span></div>
+    </div>
+    <div class="alt-method">
+      <div><h4>Only you are graded</h4><p>Alternatives get no score, only notes on what was easier there, so the focus stays on what you can change.</p></div>
+      <div><h4>One alternative each</h4><p>You name up to three at sign-up, or we suggest them from your category and area.</p></div>
+      <div><h4>Measured, not opinion</h4><p>Steps are clicks and page loads in a real browser, on the same day, with the same goal.</p></div>
+    </div>
+    <div class="watching"><b>Watching</b><p>We re-check these three alternatives every month. If Petal &amp; Post changes its delivery promise or The Stem Room adds something new, it shows up here first.</p></div>
+<dialog class="borrow-dialog" id="maya-alt-detail" aria-labelledby="maya-alt-detail-title">
+  <div class="bd-head"><div><span class="who"><span class="shop-logo brand-bloom" aria-hidden="true"></span>Bloom Street Flowers · home page</span><h3 id="maya-alt-detail-title">Today’s hours and the address, before you scroll</h3></div><button type="button" class="bd-close" data-close aria-label="Close">×</button></div>
+  <div class="bd-scroll"><div class="borrow-shot bd-shot"><img src="/assets/compare-bloom-street.jpg" alt="Bloom Street Flowers’ home page, with “Open today 9am–7pm” in a bar across the top and the street address in the header" width="1600" height="600"><span class="bmk" style="left:0.4%;top:0.7%;width:99.2%;height:16.4%"></span><span class="bpin to-up" aria-hidden="true" style="left:53%;top:17.1%">1</span><span class="bmk" style="left:68.3%;top:22.4%;width:27.2%;height:16.7%"></span><span class="bpin to-right" aria-hidden="true" style="left:68.3%;top:30.7%">2</span></div></div>
+  <p class="bd-hint">Scroll sideways to see the whole screenshot.</p>
+  <ol class="bd-legend" aria-label="What’s marked on the screenshot"><li><span class="bnum" aria-hidden="true">1</span><div><b>Open today, across the top</b><span>Today’s hours sit in a bar above everything else, so nobody has to look for them.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><b>The address in the header</b><span>12 Bloom Street, two blocks from the park, with a map link, on every page.</span></div></li></ol>
+  <div class="bd-body">
+    <div class="bd-who"><img class="persona-icon" src="/assets/design/persona-maya.webp" alt="" width="48" height="48"><div><strong>Maya</strong> · New neighbourhood resident<span class="bd-tags"><span class="bd-tag stay">Stayed with you</span><span class="bd-tag">3 steps here · 1 at Bloom Street</span></span></div></div>
+    <p>Maya found both on the first screen. On Larkspur &amp; Fern she needed two clicks to reach them. Bloom Street Flowers is the competitor nearest the shop.</p>
+    <blockquote>“Bloom Street had the hours right up front, which was nice. But it felt like any flower shop. Larkspur &amp; Fern felt like neighbours. I’d still go there.”</blockquote>
+    <div class="grid-2"><div><h4>Easier there</h4><ul><li>Today’s hours on the home page, no clicks needed.</li><li>Address and map pinned in the header.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your About page tells a real story, with a 2014 start and a street address.</li><li>Photos of the actual shop, not stock images.</li></ul></div></div>
+    <div class="bd-fix"><span class="mini-label">For you</span><p>Add an “Open today” line and the address to the top of the home page.</p><p><strong>The fix:</strong> Add “Open today” hours to the home page. Maya stays either way; this just saves her two clicks.</p></div>
+  </div>
+</dialog>
+<dialog class="borrow-dialog" id="derek-alt-detail" aria-labelledby="derek-alt-detail-title">
+  <div class="bd-head"><div><span class="who"><span class="shop-logo brand-petal" aria-hidden="true"></span>Petal &amp; Post · home page</span><h3 id="derek-alt-detail-title">The same-day cutoff and fee, up front</h3></div><button type="button" class="bd-close" data-close aria-label="Close">×</button></div>
+  <div class="bd-scroll"><div class="borrow-shot bd-shot"><img src="/assets/compare-petal-post.jpg" alt="Petal &amp; Post’s home page, with “Order by 2pm for delivery today” in a box above the bouquets, each with a price and an Add to cart button" width="1600" height="600"><span class="bmk" style="left:4.5%;top:36%;width:91%;height:24.7%"></span><span class="bpin to-up" aria-hidden="true" style="left:88%;top:60.7%">1</span></div></div>
+  <p class="bd-hint">Scroll sideways to see the whole screenshot.</p>
+  <ol class="bd-legend" aria-label="What’s marked on the screenshot"><li><span class="bnum" aria-hidden="true">1</span><div><b>The cutoff before the bouquets</b><span>“Order by 2pm for delivery today” and the $12 fee, before you scroll to choose.</span></div></li></ol>
+  <div class="bd-body">
+    <div class="bd-who"><img class="persona-icon" src="/assets/design/persona-derek.webp" alt="" width="48" height="48"><div><strong>Derek</strong> · Last-minute anniversary buyer<span class="bd-tags"><span class="bd-tag away">Leaning to Petal &amp; Post</span><span class="bd-tag">10 steps here · 4 at Petal &amp; Post</span></span></div></div>
+    <p>Derek saw “order by 2pm” before he scrolled, and every bouquet had a price and Add to cart. Petal &amp; Post is a delivery-only florist that covers the whole city.</p>
+    <blockquote>“I just needed to know it would arrive today, and that it was the bouquet I picked. Petal &amp; Post said “order by 2pm” before I’d even scrolled, and the cart showed exactly what I chose. I’d have ordered there.”</blockquote>
+    <div class="grid-2"><div><h4>Easier there</h4><ul><li>“Order by 2pm for today” in the first screen.</li><li>Prices and Add to cart on every bouquet, and a cart that kept his pick.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your 1pm cutoff works; it just needs saying where people choose.</li><li>The Peony Garden was the bouquet he wanted.</li></ul></div></div>
+    <div class="bd-fix"><span class="mini-label">For you</span><p>Show the 1pm cutoff on the home page and every bouquet page, not only in the FAQ.</p><p><strong>The fix:</strong> Make the cart hold the chosen bouquet and count it, then put the 1pm cutoff on every bouquet page.</p></div>
+  </div>
+</dialog>
+<dialog class="borrow-dialog" id="elena-alt-detail" aria-labelledby="elena-alt-detail-title">
+  <div class="bd-head"><div><span class="who"><span class="shop-logo brand-stem" aria-hidden="true"></span>The Stem Room · wedding page</span><h3 id="elena-alt-detail-title">A starting price and a call you can book</h3></div><button type="button" class="bd-close" data-close aria-label="Close">×</button></div>
+  <div class="bd-scroll"><div class="borrow-shot bd-shot"><img src="/assets/compare-stem-room.jpg" alt="The Stem Room’s wedding page, with a “from” price on each package and a panel to book a 20-minute call" width="1600" height="600"><span class="bmk" style="left:3.1%;top:53.3%;width:26.3%;height:8.8%"></span><span class="bpin to-down" aria-hidden="true" style="left:24%;top:53.3%">1</span><span class="bmk" style="left:63.9%;top:38.5%;width:34.8%;height:51.5%"></span><span class="bpin to-right" aria-hidden="true" style="left:63.9%;top:80%">2</span></div></div>
+  <p class="bd-hint">Scroll sideways to see the whole screenshot.</p>
+  <ol class="bd-legend" aria-label="What’s marked on the screenshot"><li><span class="bnum" aria-hidden="true">1</span><div><b>A starting price on each package</b><span>“From $2,400” tells a couple straight away whether they’re in budget.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><b>A call you can book</b><span>Pick a 20-minute slot on the page. No form, no waiting for a reply.</span></div></li></ol>
+  <div class="bd-body">
+    <div class="bd-who"><img class="persona-icon" src="/assets/design/persona-elena.webp" alt="" width="48" height="48"><div><strong>Elena</strong> · Couple planning a wedding<span class="bd-tags"><span class="bd-tag away">Leaning to Stem Room</span><span class="bd-tag">10 steps here · 3 at The Stem Room</span></span></div></div>
+    <p>Elena saw “from $2,400” and picked a time to talk, instead of sending an email and waiting. The Stem Room is an events and weddings studio.</p>
+    <blockquote>“Your wedding page is lovely, but I couldn’t tell if you were in our budget. The Stem Room said “from $2,400” and let us pick a time to talk.”</blockquote>
+    <div class="grid-2"><div><h4>Easier there</h4><ul><li>A “from” price beside each wedding package.</li><li>A calendar to book a 20-minute call instead of a form.</li></ul></div><div><h4>Still in your favour</h4><ul><li>Your wedding story is the warmer one; she saved two of your photos.</li><li>She was only lost at the last step.</li></ul></div></div>
+    <div class="bd-fix"><span class="mini-label">For you</span><p>Add a starting price to Weddings &amp; Events and a booking link with a reply time.</p><p><strong>The fix:</strong> Give a starting price on Weddings &amp; Events and swap “email us” for a booking link with a reply time.</p></div>
+  </div>
+</dialog>
   </section>
 
   <section class="report-section" id="measurements">
     <h2>Site checks and next fixes</h2>
     <p class="intro">Use these alongside the three ordering and enquiry fixes. The measured issues can be checked again after changes ship.</p>
-    <div class="grid-2">
-      <div class="panel"><h3>Two serious accessibility findings</h3><ol class="numbered-fixes">
-        <li>Darken the five text elements below the contrast minimum.</li>
-        <li>Give the three unlabeled links accessible names. Check the icon controls flagged in the agent run as well.</li>
-      </ol></div>
-      <div class="panel"><h3>Remaining fixes</h3><ol class="numbered-fixes">
-        <li>Repair Peony Garden’s broken Shop now link and the three placeholder links.</li>
-        <li>Enlarge the one target below 24 × 24 px and review the three below the 44 × 44 px recommendation.</li>
-        <li>Load the two head scripts without blocking the page.</li>
-        <li>Publish prices and shop details as structured data, put hours on Home, and make more bouquets orderable online.</li>
-      </ol></div>
+    <h3 class="subhead">Measured on every page</h3>
+    <p class="intro">Checked by instruments, not opinions, so each one can be confirmed and re-tested after changes ship.</p>
+    <ul class="mlist" role="list">
+        <li><span class="ref">S1</span><span>Text that’s too faint to read comfortably: 5 elements fail the colour contrast minimum.</span><span class="sev serious">Serious</span></li>
+        <li><span class="ref">S2</span><span>3 links with no text, such as the social icons, so screen readers announce them as blank.</span><span class="sev serious">Serious</span></li>
+        <li><span class="ref">S3</span><span>1 tap target smaller than 24 × 24 px on a phone, below the WCAG 2.2 minimum.</span><span class="sev">Friction</span></li>
+        <li><span class="ref">S4</span><span>3 tap targets under the recommended 44 × 44 px, fiddly with a thumb.</span><span class="sev">Friction</span></li>
+        <li><span class="ref">S5</span><span>2 scripts in the page head load before anything shows, delaying every page.</span><span class="sev">Friction</span></li>
+        <li><span class="ref">S6</span><span>3 links point to “#” and go nowhere.</span><span class="sev">Friction</span></li>
+      </ul>
+    <h3 class="subhead spaced-lg">Three ways forward</h3>
+    <p class="intro">Every fix in this report, grouped by how long it takes.</p>
+    <div class="grid-3 ways">
+        <div class="panel way"><span class="mini-label">Hours</span><h3>Quick wins</h3><ul><li>Darken the 5 faint text elements.</li><li>Label the 3 icon links.</li><li>Enlarge the small tap targets.</li><li>Point the 3 “#” links somewhere real.</li></ul></div>
+        <div class="panel way"><span class="mini-label">Days</span><h3>Experience upgrade</h3><ul><li>Fix the cart so it holds the chosen bouquet and counts it.</li><li>Show the same-day cutoff where people choose.</li><li>Publish a starting wedding price.</li><li>Make more bouquets orderable online.</li></ul></div>
+        <div class="panel way"><span class="mini-label">Weeks</span><h3>Transformation</h3><ul><li>Rebuild Home and Weddings &amp; Events around the three customers (see the wireframes).</li><li>Load the 2 head scripts without blocking the page.</li></ul></div>
     </div>
   </section>
 
   <section class="report-section" id="wireframe">
     <h2>Wireframes for the two key pages</h2>
-    <p class="intro">These storefront mockups show where the fixes go. The shop owner supplies the wedding price and reply time.</p>
+    <p class="intro">These storefront mockups show where the fixes go. The prices and times shown are examples for the shop owner to confirm.</p>
 
     <div class="grid-2">
       <figure id="home-wireframe">
@@ -255,7 +384,7 @@
           <div class="utility">Order by 1pm for same-day delivery, Mon–Sat</div>
           <div class="wire-nav"><span>Shop<br>Weddings &amp; Events</span><span class="shop-logo brand-larkspur" role="img" aria-label="Larkspur &amp; Fern"></span><span>About · Contact<br>Cart (1)</span></div>
           <div class="wire-hero">
-            <div><h3>Your neighbourhood florist since 2014</h3><p>41 Hollis Street · (718) 555-0147<br>Today’s hours: [SHOP HOURS]</p><span class="shop-action">Shop bouquets</span></div>
+            <div><h3>Your neighbourhood florist since 2014</h3><p>41 Hollis Street · (718) 555-0147<br>Today’s hours: 9am–6pm</p><span class="shop-action">Shop bouquets</span></div>
             <img src="/assets/design/larkspur-shop.jpg" width="200" height="170" alt="Flower displays inside the demo florist">
           </div>
           <div class="wire-content">
@@ -275,15 +404,15 @@
         <span class="wireframe-note">Proposed storefront · Weddings &amp; Events</span>
         <div class="shop-wire">
           <div class="wire-nav"><span>Shop<br>Weddings &amp; Events</span><span class="shop-logo brand-larkspur" role="img" aria-label="Larkspur &amp; Fern"></span><span>About · Contact<br>Cart</span></div>
-          <div class="wire-weddings"><h3>Wedding flowers that tell your story</h3><p><strong>Weddings typically start from $[SHOP’S PRICE].</strong></p><span class="shop-action">Tell us about your wedding</span><p>Call (718) 555-0147</p></div>
+          <div class="wire-weddings"><h3>Wedding flowers that tell your story</h3><p><strong>Weddings typically start from $1,800.</strong></p><span class="shop-action">Tell us about your wedding</span><p>Call (718) 555-0147</p></div>
           <div class="wire-content"><h4>What we design</h4><p>Bouquets, boutonnieres, ceremony arches and centrepieces.</p></div>
           <div class="wire-content">
             <h4>Tell us about your wedding</h4>
             <div class="field-layout"><span>Date</span><span>Venue</span><span>Colours</span><span>Guest count</span><span>Budget</span><span>Email</span><span>Inspiration</span></div>
-            <span class="shop-action">Send enquiry</span><p>A designer replies within [NUMBER] days. Confirm receipt after sending.</p>
+            <span class="shop-action">Send enquiry</span><p>We’ll confirm we got it right away. A designer replies within 2 days.</p>
           </div>
         </div>
-        <figcaption><strong>Weddings &amp; Events.</strong> Put the price near the headline and the reply time beside the form. The shop owner supplies both values.</figcaption>
+        <figcaption><strong>Weddings &amp; Events.</strong> Put the price near the headline and the reply time beside the form. The shop owner confirms both values.</figcaption>
       </figure>
     </div>
   </section>
@@ -292,12 +421,12 @@
     <h2>Developer handoff</h2>
     <p class="intro">Use this brief with the wireframes. Its first three tasks follow the same order as the top of the report.</p>
     <div class="prompt-actions">
-      <button class="button accent" type="button" id="copy-prompt">Copy developer prompt</button>
+      <button class="button accent" type="button" id="copy-prompt">Copy the brief</button>
       <button class="button" type="button" id="download-prompt">Download Markdown</button>
       <span class="prompt-status" id="prompt-status" role="status"></span>
     </div>
     <details id="prompt-detail">
-      <summary>Read the developer prompt</summary>
+      <summary>Read the brief</summary>
       <div class="detail-body"><pre id="prompt-text"># Larkspur &amp; Fern website fixes
 
 Implement the following changes using the existing shop’s typography, colours, components and tone. Keep the local story and photography. Use the Home and Weddings &amp; Events wireframes as layout guidance. Leave clearly marked owner TODOs for business facts that the site does not supply.
@@ -312,7 +441,7 @@ Derek and the AI shopper added Peony Garden. Both saw Seasonal Market Bouquet in
 Elena found no price and only a general contact form.
 - Add “Weddings typically start from $[SHOP’S PRICE]” near the top of Weddings &amp; Events.
 - Add a labelled form for date, venue, colours, guest count, budget, email and inspiration. Confirm receipt and say “A designer replies within [NUMBER] days.”
-- Acceptance: Elena can find the starting price and reach the enquiry form in three steps or fewer from Home. The owner supplies the actual price and reply time.
+- Acceptance: Elena can find the starting price and reach the enquiry form in three steps or fewer from Home. The owner confirms the actual price and reply time.
 
 ## 3. Put the 1pm same-day cutoff where shoppers choose
 The cutoff appeared only in a collapsed delivery FAQ. The AI shopper missed it.
@@ -338,7 +467,7 @@ The cutoff appeared only in a collapsed delivery FAQ. The AI shopper missed it.
 </main>
 <footer class="wrap footer">
   <a class="brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a>
-  <p>Larkspur &amp; Fern and its competitors are fictional demo shops. <a href="/sample-report-original">Original sample report</a></p>
+  <p>Larkspur &amp; Fern and its competitors are fictional demo shops.</p>
 </footer>
 </div>
 </div>
