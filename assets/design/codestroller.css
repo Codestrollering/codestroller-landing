@@ -669,6 +669,33 @@ body { background:#fcf8f4; }
 }
 #home input { scroll-margin-bottom:160px; }
 
+/* How long recent checks took (filled from the app's measured timings). */
+#home .check-times { margin:26px 0 0; padding:clamp(16px,3vw,24px); border:1px solid var(--line); border-radius:6px; background:var(--white); }
+#home .check-times[hidden] { display:none; }
+#home .check-times figcaption { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin-bottom:14px; }
+#home .check-times h3 { margin:0; font-size:1rem; }
+#home .check-times-total { margin:0; color:var(--muted); }
+#home .check-times-total strong { color:var(--ink); font-size:1.25rem; }
+#home .check-times-bar { display:flex; gap:3px; block-size:14px; border-radius:4px; overflow:hidden; }
+#home .ct-seg { flex:1 1 0; min-inline-size:6px; }
+#home .ct-seg-1 { background:#e7b6c8; }
+#home .ct-seg-2 { background:var(--accent); }
+#home .ct-seg-3 { background:var(--ink); }
+#home .check-times-stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 22px; margin:14px 0 0; padding:0; list-style:none; }
+#home .check-times-stages li { display:grid; grid-template-columns:12px minmax(0,1fr); gap:2px 8px; align-items:baseline; font-size:.92rem; }
+#home .check-times-stages strong { grid-column:2; grid-row:1; font-size:1.05rem; }
+#home .check-times-stages li > span:not(.ct-dot) { grid-column:2; grid-row:2; color:var(--muted); }
+#home .check-times-stages .ct-dot { grid-row:1; align-self:center; }
+#home .ct-dot { inline-size:10px; block-size:10px; border-radius:2px; }
+#home .check-times-note { margin:14px 0 0; color:var(--muted); font-size:.85rem; max-width:80ch; }
+@media(max-width:560px) {
+  #home .check-times-stages { grid-template-columns:minmax(0,1fr); }
+  #home .check-times-stages li { grid-template-columns:12px minmax(0,1fr) auto; }
+  #home .check-times-stages strong { grid-column:3; grid-row:1; font-size:.95rem; white-space:nowrap; }
+  #home .check-times-stages li > span:not(.ct-dot) { grid-row:1; color:var(--ink); }
+  #home .check-times-stages .ct-dot { align-self:baseline; }
+}
+
 /* Promise line under the hero URL box (self-check follow-up, 2026-12-08). */
 #home .promise-line { list-style:none; padding:0; margin-bottom:0; display:flex; flex-wrap:wrap; gap:2px 0; color:var(--muted); }
 #home .promise-line li + li::before { content:"·"; margin:0 .5em; }

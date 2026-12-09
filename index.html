@@ -35,6 +35,7 @@
 </script>
 <link rel="stylesheet" href="/assets/design/codestroller.css">
 <script src="/assets/design/home.js" defer></script>
+<script src="/assets/design/check-times.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>
 </head>
 <body>
@@ -148,6 +149,15 @@
         <p>Your evaluation against customer expectations, each customer’s graded visit, and a wireframe of a better site.</p>
       </li>
     </ol>
+    <figure class="check-times" aria-labelledby="check-times-title" hidden>
+      <figcaption>
+        <h3 id="check-times-title">How long recent checks took</h3>
+        <p class="check-times-total">Report ready in <strong data-ct="report"></strong> <span class="check-times-from">after you press start</span></p>
+      </figcaption>
+      <div class="check-times-bar" aria-hidden="true"></div>
+      <ol class="check-times-stages" role="list"></ol>
+      <p class="check-times-note"></p>
+    </figure>
   </section>
   <section id="pricing" aria-labelledby="pricing-title">
     <div class="section-title offer-heading">
