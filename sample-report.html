@@ -17,6 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/design/codestroller.css">
+<link rel="stylesheet" href="/assets/design/compare-cards.css">
 <style>
 /* Headline number: who finished here, and at the site they tried next */
 #sample-report .headline-number { margin-top:23px; display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:0; background:var(--white); border:1px solid var(--line); border-radius:6px; }
@@ -56,7 +57,7 @@
 <a href="#top-fixes" class="skip">Skip to priority fixes</a>
 <header class="site-head"><div class="wrap head-row">
   <a class="brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a>
-  <nav class="site-nav" aria-label="Main"><a href="/#features">What you get</a><a href="/#agents">AI agents</a><a href="/#how">How it works</a><a href="/#audit">Competitive audit</a><a href="/#pricing">Pricing</a><a href="/sample-report" aria-current="page">Sample report</a></nav>
+  <nav class="site-nav" aria-label="Main"><a href="/#features">What you get</a><a href="/#agents">AI agents</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report" aria-current="page">Sample report</a></nav>
   <a class="button accent head-cta" href="https://app.codestroller.com/stroll.html">Check my website</a>
 </div></header>
 <main class="wrap">
@@ -462,6 +463,58 @@ The cutoff appeared only in a collapsed delivery FAQ. The AI shopper missed it.
   <a class="brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a>
   <p>Larkspur &amp; Fern and its competitors are fictional demo shops.</p>
 </footer>
+<template id="audit-compare">
+  <div class="bd-audit cmp-cards">
+    <p class="cmp-kicker">Want this for every rival, page by page?</p>
+    <div class="vs2">
+  <div class="vs2-h"><h2 >Two ways to see your competition</h2><p>Your Codestroll finds where customers get stuck. The audit goes deeper on rivals.</p></div>
+  <div class="vs2-grid">
+    <article class="pc report">
+      <div class="pc-top"><span class="pc-badge">The report</span><div class="pc-name"><h3>Codestroll report</h3><strong>$49</strong></div><p class="pc-q">Answers: <b>where do my customers get stuck?</b></p></div>
+      <div class="pc-learn"><h4>What you’ll learn</h4><ul>
+<li>Where real customers get stuck on your site, and why</li>
+<li>Which three fixes will save the most orders</li>
+<li>Whether rivals answer your customers’ questions sooner</li>
+</ul></div>
+<div class="pc-viz" aria-hidden="true">
+<div class="vz-cap"><span></span><span style="grid-column:span 4">One visit, start to finish</span></div>
+<div class="vz-row"><span><span class="shop-logo brand-larkspur"></span>Your site</span><i class="you span4"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-bloom"></span>Rival 1</span><i class="dot"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-petal"></span>Rival 2</span><i class="dot"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-stem"></span>Rival 3</span><i class="dot"></i></div>
+<p class="vz-note">Your whole site, in depth. Each rival gets one quick try.</p></div>
+      <ul class="pc-rows"><li><span>Your site</span><div>Walked by 3 customers and an AI shopper, and graded</div></li><li><span>Competitors</span><div>3, chosen for you. One task each, notes only</div></li><li><span>Scoring</span><div>Only your site</div></li><li><span>Screenshots</span><div>Your worst moments, plus 3 ideas to borrow</div></li><li><span>Checked by</span><div>Automated</div></li><li><span>Ready in</span><div>About 30 minutes</div></li></ul>
+      <div class="pc-best"><b>Best for</b>Finding and fixing what blocks orders on your own site.<br><span class="you-have">First check free</span></div>
+    </article>
+    <article class="pc audit">
+      <div class="pc-top"><span class="pc-badge">Add-on</span><div class="pc-name"><h3>Competitive audit</h3><strong>$399 <small>one time</small></strong></div><p class="pc-q">Answers: <b>how do I stack up against my rivals, page by page?</b></p></div>
+      <div class="pc-learn"><h4>What you’ll learn</h4><ul>
+<li class="plus">Everything from your Codestroll report, plus:</li>
+<li>Exactly how each rival beats you, page by page, and where you beat them</li>
+<li>Your score out of 50 next to theirs, so you know how far behind or ahead you are</li>
+<li>Which of their ideas are worth copying, and which to avoid</li>
+<li>The five changes that would close the gap fastest, in order</li>
+</ul></div>
+<div class="pc-viz" aria-hidden="true">
+<div class="vz-cap"><span></span><span>Home</span><span>Category</span><span>Product</span><span>Cart</span></div>
+<div class="vz-row"><span><span class="shop-logo brand-larkspur"></span>Your site</span><i class="you"></i><i class="you"></i><i class="you"></i><i class="you"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-bloom"></span>Rival 1</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-petal"></span>Rival 2</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-stem"></span>Your pick</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<p class="vz-note">Every site, the same four pages, scored and compared side by side.</p></div>
+      <ul class="pc-rows"><li><span>Your site</span><div><b>Everything in the Codestroll report, plus:</b></div></li><li><span>Competitors</span><div><b>Up to 4, including your own pick.</b> Four key pages each</div></li><li><span>Scoring</span><div><b>Every site, on 10 usability principles</b> (score out of 50)</div></li><li><span>Screenshots</span><div><b>Every key page, side by side,</b> with numbered callouts</div></li><li><span>Checked by</span><div><b>A person on our team,</b> before it’s sent</div></li><li><span>Ready in</span><div><b>Within 2 business days</b></div></li></ul>
+      <div class="pc-best"><b>Best for</b>Planning a redesign, pitching changes to a team, or a crowded local market.</div>
+    </article>
+  </div>
+</div>
+    <div class="cmp-actions"><a class="button" data-track="sample_audit_clicked" href="/sample-competitive-audit">See a sample audit</a><span>Order the audit from your own report, once it’s unlocked.</span></div>
+  </div>
+</template>
+<script>
+document.querySelectorAll('.borrow-dialog .bd-body').forEach(function (b) {
+  b.appendChild(document.getElementById('audit-compare').content.cloneNode(true));
+});
+</script>
 </div>
 </div>
 </body>
