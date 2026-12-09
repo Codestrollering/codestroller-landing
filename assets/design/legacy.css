@@ -1,5 +1,5 @@
-/* Dec 2026 design for the pages built on the old site.css + theme.css: the 404 page,
-   /guides/* and /sample-report-original. Loaded after theme.css, it remaps the old
+/* Dec 2026 design for the pages built on the old site.css + theme.css: the 404 page
+   and /guides/*. Loaded after theme.css, it remaps the old
    forest/lemongrass tokens to plum / magenta / paper and supplies the new header,
    footer and buttons, so these pages match codestroller.com. */
 :root {

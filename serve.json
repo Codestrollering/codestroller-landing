@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/sample-report-original", "destination": "/sample-report", "type": 301 },
+    { "source": "/sample-report-original.html", "destination": "/sample-report", "type": 301 }
+  ]
+}
