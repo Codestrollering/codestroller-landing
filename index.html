@@ -30,11 +30,12 @@
    {"@type":"Offer","name":"Monthly","price":"49","priceCurrency":"USD","description":"One site walked again every month: the full report each time, fixes tracked and confirmed, competitors compared.","priceSpecification":{"@type":"UnitPriceSpecification","price":"49","priceCurrency":"USD","unitText":"MONTH"}},
    {"@type":"Offer","name":"Agency","price":"199","priceCurrency":"USD","description":"Up to 10 sites walked every month, with sites added in bulk, your name on reports and a monthly email to each client.","priceSpecification":{"@type":"UnitPriceSpecification","price":"199","priceCurrency":"USD","unitText":"MONTH"}}
   ]},
- {"@type": "FAQPage", "@id": "https://codestroller.com/#faq", "mainEntity": [{"@type": "Question", "name": "Does Codestroller change my website?", "acceptedAnswer": {"@type": "Answer", "text": "Your website stays as it is. Codestroller visits the public pages and gives you a report with suggested fixes."}}, {"@type": "Question", "name": "Who are the three customers, and can I change them?", "acceptedAnswer": {"@type": "Answer", "text": "They’re simulated customers, each visiting with a different goal. You can review and edit them before you start the check."}}, {"@type": "Question", "name": "How are competitors chosen?", "acceptedAnswer": {"@type": "Answer", "text": "Codestroller suggests sites your customers might consider alongside yours. You can review and edit the list before the check starts."}}, {"@type": "Question", "name": "Do I need a developer?", "acceptedAnswer": {"@type": "Answer", "text": "You can run a check and read the report yourself. If a fix calls for code, the full report includes a prompt you can hand to a developer."}}, {"@type": "Question", "name": "Is the wireframe a finished website?", "acceptedAnswer": {"@type": "Answer", "text": "The wireframe sketches suggested changes to key pages. Use it as a guide when updating your website."}}, {"@type": "Question", "name": "What is the AI agent check?", "acceptedAnswer": {"@type": "Answer", "text": "An AI shopping agent tries tasks like finding prices, starting an enquiry, and getting through checkout. The report shows where it got stuck and what you can fix."}}, {"@type": "Question", "name": "What’s free, and what does the $49 report add?", "acceptedAnswer": {"@type": "Answer", "text": "The free check gives you the verdict, each visitor’s grade, where they got stuck, and what to fix first. The $49 report adds the full ranked fix list, a competitor comparison, wireframes, and a developer prompt, all available as a PDF."}}, {"@type": "Question", "name": "What do the Monthly and Agency plans add?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly reruns the full report and AI agent check, compares competitors, and tracks your fixes. Agency covers up to 10 sites and adds bulk client setup, reports with your name, and a monthly email to each client."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "About 15 minutes. The suggested customers and competitors are ready to review after about 30 seconds."}}]}
+ {"@type": "FAQPage", "@id": "https://codestroller.com/#faq", "mainEntity": [{"@type": "Question", "name": "Does Codestroller change my website?", "acceptedAnswer": {"@type": "Answer", "text": "Your website stays as it is. Codestroller visits the public pages and gives you a report with suggested fixes."}}, {"@type": "Question", "name": "Who are the three customers, and can I change them?", "acceptedAnswer": {"@type": "Answer", "text": "They’re simulated customers, each visiting with a different goal. You can review and edit them before you start the check."}}, {"@type": "Question", "name": "How are competitors chosen?", "acceptedAnswer": {"@type": "Answer", "text": "Codestroller suggests sites your customers might consider alongside yours. You can review and edit the list before the check starts."}}, {"@type": "Question", "name": "Do I need a developer?", "acceptedAnswer": {"@type": "Answer", "text": "You can run a check and read the report yourself. If a fix calls for code, the full report includes a prompt you can hand to a developer."}}, {"@type": "Question", "name": "Is the wireframe a finished website?", "acceptedAnswer": {"@type": "Answer", "text": "The wireframe sketches suggested changes to key pages. Use it as a guide when updating your website."}}, {"@type": "Question", "name": "What is the AI agent check?", "acceptedAnswer": {"@type": "Answer", "text": "An AI shopping agent tries tasks like finding prices, starting an enquiry, and getting through checkout. The report shows where it got stuck and what you can fix."}}, {"@type": "Question", "name": "What’s free, and what does the $49 report add?", "acceptedAnswer": {"@type": "Answer", "text": "The free check gives you the verdict, each visitor’s grade, where they got stuck, and what to fix first. The $49 report adds the full ranked fix list, a competitor comparison, wireframes, and a brief for your developer, all available as a PDF."}}, {"@type": "Question", "name": "What do the Monthly and Agency plans add?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly reruns the full report and AI agent check, compares competitors, and tracks your fixes. Agency covers up to 10 sites and adds bulk client setup, reports with your name, and a monthly email to each client."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "About 15 minutes. The suggested customers and competitors are ready to review after about 30 seconds."}}]}
 ]}
 </script>
 <link rel="stylesheet" href="/assets/design/codestroller.css">
 <script src="/assets/design/home.js" defer></script>
+<script src="/assets/design/check-times.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>
 </head>
 <body>
@@ -51,7 +52,7 @@
       <form action="https://app.codestroller.com/stroll.html" method="get">
         <input aria-label="Website address" name="url" autocomplete="url" type="text" inputmode="url" required placeholder="yourwebsite.com">
         <button class="button" type="submit" data-track="hero_check_submitted">Check my website</button>
-      </form><p class="first-check">First check free</p>
+      </form><ul class="first-check promise-line"><li>First check free</li><li>Results in about 15 minutes</li><li>$49 for the full report</li><li>We never change your site</li></ul>
     </div>
     <div class="hero-art">
       <ol class="hero-map" aria-label="Example customer journey" role="list">
@@ -148,6 +149,15 @@
         <p>Your evaluation against customer expectations, each customer’s graded visit, and a wireframe of a better site.</p>
       </li>
     </ol>
+    <figure class="check-times" aria-labelledby="check-times-title" hidden>
+      <figcaption>
+        <h3 id="check-times-title">How long recent checks took</h3>
+        <p class="check-times-total">Report ready in <strong data-ct="report"></strong> <span class="check-times-from">after you press start</span></p>
+      </figcaption>
+      <div class="check-times-bar" aria-hidden="true"></div>
+      <ol class="check-times-stages" role="list"></ol>
+      <p class="check-times-note"></p>
+    </figure>
   </section>
   <section id="pricing" aria-labelledby="pricing-title">
     <div class="section-title offer-heading">
@@ -249,7 +259,7 @@
     </details>
     <details>
       <summary>What’s free, and what does the $49 report add?</summary>
-      <p>The free check gives you the verdict, each visitor’s grade, where they got stuck, and what to fix first. The $49 report adds the full ranked fix list, a competitor comparison, wireframes, and a developer prompt, all available as a PDF.</p>
+      <p>The free check gives you the verdict, each visitor’s grade, where they got stuck, and what to fix first. The $49 report adds the full ranked fix list, a competitor comparison, wireframes, and a brief for your developer, all available as a PDF.</p>
     </details>
     <details>
       <summary>What do the Monthly and Agency plans add?</summary>

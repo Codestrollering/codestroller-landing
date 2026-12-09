@@ -23,7 +23,7 @@ revealEvidence();
 document.getElementById('copy-prompt').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(promptText.textContent.trim());
-    promptStatus.textContent = 'Prompt copied.';
+    promptStatus.textContent = 'Brief copied.';
   } catch {
     promptDetail.open = true;
     const selection = window.getSelection();
@@ -31,7 +31,7 @@ document.getElementById('copy-prompt').addEventListener('click', async () => {
     range.selectNodeContents(promptText);
     selection.removeAllRanges();
     selection.addRange(range);
-    promptStatus.textContent = 'Prompt selected. Use your keyboard to copy it.';
+    promptStatus.textContent = 'Brief selected. Use your keyboard to copy it.';
   }
 });
 
@@ -73,4 +73,17 @@ btn.addEventListener('click', () => {
   if (navigator.share) navigator.share(data).catch((e) => { if (e && e.name !== 'AbortError') copy(); });
   else copy();
 });
+
+// Worth borrowing cards: each opens a dialog with the details. Escape, the close
+// button or a click outside closes it, and focus goes back to the card.
+document.querySelectorAll('.borrow-open[data-dialog]').forEach((button) => {
+  const dialog = document.getElementById(button.dataset.dialog);
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  button.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
+  });
+  dialog.addEventListener('close', () => button.focus());
+});
+
 })();
