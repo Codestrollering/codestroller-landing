@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample competitive audit: a florist next to two rivals, page by page — Codestroller</title>
+<meta name="description" content="A sample competitive audit for Larkspur &amp; Fern, a fictional florist: Nielsen’s 10 heuristics scored for each site, a side-by-side walkthrough of four key pages with numbered callouts, and the top five changes.">
+<link rel="canonical" href="https://codestroller.com/sample-competitive-audit">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Codestroller">
+<meta property="og:url" content="https://codestroller.com/sample-competitive-audit">
+<meta property="og:title" content="Sample competitive audit: a florist next to two rivals, page by page — Codestroller">
+<meta property="og:description" content="A sample competitive audit for Larkspur &amp; Fern, a fictional florist: Nielsen’s 10 heuristics scored for each site, a side-by-side walkthrough of four key pages with numbered callouts, and the top five changes.">
+<meta property="og:image" content="https://codestroller.com/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/design/codestroller.css">
+<style>
+#sample-report .shop-logo { display:inline-block; width:36px; height:36px; flex:none; background:var(--shop-mark) center/contain no-repeat; }
+#sample-report .tag { display:inline-block; font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; border-radius:3px; padding:2px 6px; margin-bottom:3px; }
+#sample-report .t-borrow { background:#e3efe8; color:var(--green); }
+#sample-report .t-lead { background:#e3efe8; color:var(--green); }
+#sample-report .t-gap { background:var(--soft); color:var(--accent); }
+#sample-report .t-critical { background:var(--accent); color:#fff; }
+#sample-report .t-avoid { background:#ece8ea; color:#55474f; }
+
+/* ---------- Part 1: the offer ---------- */
+#sample-report .offer { margin-top:18px; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); background:var(--white); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+#sample-report .offer-main { padding:26px 28px; }
+#sample-report .offer-main h2 { font:400 clamp(1.9rem,3.6vw,2.7rem)/1.02 var(--serif); letter-spacing:-.045em; margin:4px 0 10px; }
+#sample-report .offer-main > p { color:var(--muted); max-width:58ch; }
+#sample-report .get-h { font-size:1.05rem; margin:22px 0 10px; }
+#sample-report .get { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px 22px; }
+#sample-report .get li { display:flex; gap:11px; align-items:flex-start; }
+#sample-report .get b { display:block; line-height:1.3; }
+#sample-report .get span:not(.ck) { display:block; color:var(--muted); font-size:.88rem; line-height:1.45; margin-top:2px; }
+#sample-report .ck { flex:none; width:22px; height:22px; margin-top:1px; border-radius:50%; background:var(--accent); position:relative; }
+#sample-report .ck::after { content:""; position:absolute; left:7px; top:4px; width:6px; height:11px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+#sample-report .offer-side { background:var(--soft); border-left:1px solid var(--line); padding:26px 24px; display:flex; flex-direction:column; gap:18px; }
+#sample-report .price-row { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+#sample-report .price-row strong { font:400 3.2rem/1 var(--serif); letter-spacing:-.04em; }
+#sample-report .price-row span { color:var(--muted); font-size:.9rem; }
+#sample-report .member { font-size:.85rem; margin-top:4px; }
+#sample-report .member b { color:var(--accent); }
+#sample-report .rivals h3 { font-size:.95rem; margin-bottom:8px; }
+#sample-report .rivals ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+#sample-report .rivals li { display:flex; align-items:center; gap:10px; background:var(--white); border:1px solid var(--line); border-radius:6px; padding:7px 10px; font-size:.9rem; }
+#sample-report .rivals li .shop-logo { width:26px; height:26px; }
+#sample-report .rivals li small { display:block; color:var(--muted); font-size:.76rem; }
+#sample-report .rivals li .x { margin-left:auto; color:var(--muted); font-size:.8rem; text-decoration:underline; }
+#sample-report .rivals li.own { border-color:var(--accent); }
+#sample-report .rivals li.own small { color:var(--accent); font-weight:700; }
+#sample-report .add-own { display:flex; gap:6px; margin-top:8px; }
+#sample-report .add-own input { flex:1; min-width:0; border:1px dashed #b9a9b1; border-radius:6px; padding:9px 10px; font:inherit; font-size:.88rem; background:var(--white); }
+#sample-report .add-own button { border:1px solid var(--ink); background:var(--white); border-radius:6px; padding:0 12px; font:inherit; font-weight:700; font-size:.85rem; }
+#sample-report .slots { margin-top:6px; color:var(--muted); font-size:.78rem; }
+#sample-report .steps4 { list-style:none; margin:0; padding:0; display:grid; gap:8px; counter-reset:s; }
+#sample-report .steps4 li { counter-increment:s; display:flex; gap:10px; align-items:center; font-size:.88rem; }
+#sample-report .steps4 li::before { content:counter(s); flex:none; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--ink); display:grid; place-items:center; font-size:.75rem; font-weight:800; }
+#sample-report .steps4 li.human { font-weight:700; }
+#sample-report .steps4 li.human::before { background:var(--accent); border-color:var(--accent); color:#fff; }
+#sample-report .offer-cta { display:grid; gap:8px; }
+#sample-report .offer-cta .button { width:100%; min-height:46px; font-size:.95rem; }
+#sample-report .fine { font-size:.76rem; color:var(--muted); line-height:1.45; }
+#sample-report .cmp { margin-top:22px; }
+#sample-report .cmp table { width:100%; min-width:0; border-collapse:collapse; background:var(--white); border:1px solid var(--line); border-radius:6px; font-size:.9rem; }
+#sample-report .cmp th, #sample-report .cmp td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+#sample-report .cmp thead th { font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+#sample-report .cmp thead th:last-child, #sample-report .cmp td:last-child { background:#fbf1f5; color:var(--ink); font-weight:650; }
+#sample-report .cmp tbody th { font-weight:600; }
+
+/* ---------- Part 2: the sample audit ---------- */
+#sample-report .audit-mast { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:28px; align-items:end; padding:24px 0 22px; border-bottom:1px solid var(--line); }
+#sample-report .audit-mast h1 { font:400 clamp(2.4rem,5.2vw,4.4rem)/.98 var(--serif); letter-spacing:-.06em; }
+#sample-report .audit-mast h1 em { font-style:normal; color:var(--muted); }
+#sample-report .audit-mast .vs { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px; font-size:.88rem; }
+#sample-report .audit-mast .vs span { display:flex; align-items:center; gap:7px; }
+#sample-report .audit-mast .vs .shop-logo { width:24px; height:24px; }
+#sample-report .audit-mast .vs small { color:var(--muted); }
+#sample-report .reviewed { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:14px 16px; display:flex; gap:12px; }
+#sample-report .reviewed .seal { flex:none; width:40px; height:40px; border-radius:50%; background:var(--green); position:relative; }
+#sample-report .reviewed .seal::after { content:""; position:absolute; left:15px; top:9px; width:8px; height:16px; border:solid #fff; border-width:0 3px 3px 0; transform:rotate(45deg); }
+#sample-report .reviewed b { display:block; }
+#sample-report .reviewed span { display:block; color:var(--muted); font-size:.84rem; line-height:1.4; margin-top:2px; }
+
+#sample-report .totals { margin-top:24px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#sample-report .tot { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+#sample-report .tot.you { border-color:var(--accent); box-shadow:inset 0 3px 0 var(--accent); }
+#sample-report .tot-h { display:flex; align-items:center; gap:10px; font-weight:700; }
+#sample-report .tot-h small { display:block; font-weight:500; color:var(--muted); font-size:.78rem; }
+#sample-report .tot strong { display:block; font:400 3rem/1 var(--serif); letter-spacing:-.04em; margin-top:12px; }
+#sample-report .tot strong small { font:500 1rem var(--sans); color:var(--muted); letter-spacing:0; }
+#sample-report .bar { height:8px; background:#efe6ea; border-radius:4px; margin-top:10px; overflow:hidden; }
+#sample-report .bar i { display:block; height:100%; background:var(--ink); }
+#sample-report .tot.you .bar i { background:var(--accent); }
+#sample-report .summary { margin-top:16px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); gap:12px; }
+#sample-report .summary .panel h3 { font-size:1rem; }
+#sample-report .summary ul { margin:6px 0 0; padding-left:1.1em; font-size:.9rem; }
+#sample-report .summary li + li { margin-top:4px; }
+#sample-report .verdict-p strong { font:400 1.45rem/1.15 var(--serif); letter-spacing:-.03em; display:block; margin:4px 0 8px; }
+
+#sample-report .heur { list-style:none; margin:0; padding:0; background:var(--white); border:1px solid var(--line); border-radius:8px; }
+#sample-report .heur-head, #sample-report .heur li { display:grid; grid-template-columns:minmax(0,1.25fr) 64px 64px 64px minmax(0,1.5fr); gap:10px; align-items:center; padding:10px 16px; }
+#sample-report .heur li { border-top:1px solid var(--line); }
+#sample-report .heur-head { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; font-weight:750; color:var(--muted); }
+#sample-report .heur-head span { text-align:center; }
+#sample-report .heur-head span:first-child, #sample-report .heur-head span:last-child { text-align:left; }
+#sample-report .heur-head .shop-logo { width:28px; height:28px; display:block; margin:0 auto; }
+#sample-report .h-name { display:flex; gap:10px; align-items:flex-start; }
+#sample-report .h-n { flex:none; width:22px; color:var(--muted); font-weight:800; font-size:.85rem; padding-top:1px; }
+#sample-report .h-name b { display:block; font-size:.93rem; line-height:1.3; }
+#sample-report .h-name span:not(.h-n) { display:block; color:var(--muted); font-size:.8rem; }
+#sample-report .sc { justify-self:center; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:.95rem; }
+#sample-report .s1, #sample-report .s2 { background:var(--accent); color:#fff; }
+#sample-report .s3 { background:#305d99; color:#fff; }
+#sample-report .s4, #sample-report .s5 { background:#6a7c42; color:#fff; }
+#sample-report .h-why { margin:0; font-size:.86rem; color:var(--muted); line-height:1.4; }
+#sample-report .heur-total { display:grid; grid-template-columns:minmax(0,1.25fr) 64px 64px 64px minmax(0,1.5fr); gap:10px; padding:12px 16px; border-top:2px solid var(--ink); font-weight:800; align-items:center; }
+#sample-report .heur-total span { text-align:center; font-size:1.1rem; }
+#sample-report .heur-total span:first-child { text-align:left; font-size:.95rem; }
+#sample-report .score-key { display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:.8rem; color:var(--muted); }
+#sample-report .score-key i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+
+#sample-report .wt-page { margin-top:34px; }
+#sample-report .wt-head { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; }
+#sample-report .wt-head h3 { font:400 1.9rem/1.05 var(--serif); letter-spacing:-.04em; margin-top:2px; }
+#sample-report .wt-head .mini-label { color:var(--accent); }
+#sample-report .wt-best { font-size:.88rem; background:#e3efe8; color:var(--green); padding:5px 10px; border-radius:4px; }
+#sample-report .wt-verdict { margin:8px 0 14px; color:var(--muted); max-width:80ch; }
+#sample-report .wt-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+#sample-report .wt-col { margin:0; background:var(--white); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+#sample-report .wt-col.you { border-color:var(--accent); }
+#sample-report .wt-site { display:flex; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line); }
+#sample-report .wt-site .shop-logo { width:30px; height:30px; }
+#sample-report .wt-site b { display:block; font-size:.92rem; line-height:1.2; }
+#sample-report .wt-site span:not(.shop-logo):not(.wt-score) { display:block; font-size:.74rem; color:var(--muted); }
+#sample-report .wt-col.you .wt-site span:not(.shop-logo):not(.wt-score) { color:var(--accent); font-weight:700; }
+#sample-report .wt-score { margin-left:auto; font:400 1.6rem/1 var(--serif); }
+#sample-report .wt-score small { font:600 .75rem var(--sans); color:var(--muted); }
+#sample-report .wt-col .borrow-shot { position:relative; aspect-ratio:4/3; border-bottom:1px solid var(--line); }
+#sample-report .wt-col .borrow-shot img { display:block; width:100%; height:auto; }
+#sample-report .wt-col .bd-legend { grid-template-columns:1fr; padding:14px 14px 16px; gap:12px; }
+#sample-report .wt-col .bd-legend .bnum { width:26px; height:26px; font-size:.82rem; }
+#sample-report .wt-col .bd-legend b { font-size:.93rem; }
+#sample-report .wt-col .bd-legend span:not(.bnum):not(.tag) { font-size:.85rem; }
+#sample-report .wt-col .bd-legend span.tag { display:inline-block; font-size:.66rem; color:inherit; margin:0 0 3px; padding:2px 6px; }
+#sample-report .wt-col .bd-legend span.t-borrow, #sample-report .wt-col .bd-legend span.t-lead { color:var(--green); }
+#sample-report .wt-col .bd-legend span.t-gap { color:var(--accent); }
+#sample-report .wt-col .bd-legend span.t-critical { color:#fff; }
+#sample-report .wt-col .bd-legend span.t-avoid { color:#55474f; }
+
+#sample-report .borrow5 { list-style:none; margin:0; padding:0; background:var(--white); border:1px solid var(--line); border-radius:8px; }
+#sample-report .borrow5 li { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:12px; align-items:center; padding:12px 16px; border-top:1px solid var(--line); }
+#sample-report .borrow5 li:first-child { border-top:0; }
+#sample-report .borrow5 b { display:block; }
+#sample-report .borrow5 div span { display:block; color:var(--muted); font-size:.84rem; }
+#sample-report .pill { font-size:.78rem; border:1px solid var(--line); border-radius:20px; padding:3px 9px; white-space:nowrap; }
+#sample-report .imp-critical { background:var(--accent); color:#fff; border-color:var(--accent); }
+#sample-report .imp-high { background:var(--soft); color:var(--accent); border-color:#efc6d6; }
+#sample-report .review-note { margin-top:16px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; background:#fff; border:1px solid var(--line); border-left:4px solid var(--green); border-radius:0 8px 8px 0; padding:16px 18px; }
+#sample-report .review-note .seal { width:34px; height:34px; border-radius:50%; background:var(--green); position:relative; }
+#sample-report .review-note .seal::after { content:""; position:absolute; left:12px; top:7px; width:7px; height:14px; border:solid #fff; border-width:0 3px 3px 0; transform:rotate(45deg); }
+#sample-report .review-note p + p { margin-top:6px; }
+#sample-report .review-note .sig { color:var(--muted); font-size:.85rem; }
+
+@media(max-width:900px) {
+  #sample-report .offer { grid-template-columns:1fr; }
+  #sample-report .offer-side { border-left:0; border-top:1px solid var(--line); }
+  #sample-report .wt-grid { grid-template-columns:1fr; }
+  #sample-report .summary { grid-template-columns:1fr; }
+}
+@media(max-width:700px) {
+  #sample-report .get { grid-template-columns:1fr; }
+  #sample-report .offer-main, #sample-report .offer-side { padding:20px 18px; }
+  #sample-report .audit-mast { grid-template-columns:1fr; }
+  #sample-report .totals { grid-template-columns:1fr; }
+  #sample-report .heur-head, #sample-report .heur li, #sample-report .heur-total { grid-template-columns:minmax(0,1fr) 40px 40px 40px; padding:10px 12px; gap:6px; }
+  #sample-report .heur-head span:last-child { display:none; }
+  #sample-report .heur-total span:last-child { display:none; }
+  #sample-report .h-why { grid-column:1 / -1; }
+  #sample-report .sc { width:30px; height:30px; font-size:.85rem; }
+  #sample-report .h-name span:not(.h-n) { display:none; }
+  #sample-report .borrow5 li { grid-template-columns:auto minmax(0,1fr); }
+  #sample-report .borrow5 .pill { grid-column:2; justify-self:start; }
+  #sample-report .cmp table { table-layout:fixed; }
+  #sample-report .cmp th, #sample-report .cmp td { padding:8px 8px; font-size:.8rem; overflow-wrap:anywhere; }
+  #sample-report .cmp thead th { font-size:.66rem; letter-spacing:.05em; }
+}
+
+/* Two products, side by side */
+#sample-report .vs2 { margin-top:16px; }
+#sample-report .vs2-h { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
+#sample-report .vs2-h h2 { font:400 clamp(1.7rem,3vw,2.3rem)/1.05 var(--serif); letter-spacing:-.04em; }
+#sample-report .vs2-h p { color:var(--muted); font-size:.92rem; }
+#sample-report .vs2-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; }
+#sample-report .pc { background:var(--white); border:1px solid var(--line); border-radius:8px; display:flex; flex-direction:column; }
+#sample-report .pc.audit { border:2px solid var(--accent); }
+#sample-report .pc-top { padding:18px 20px 14px; border-bottom:1px solid var(--line); }
+#sample-report .pc.audit .pc-top { background:var(--soft); border-radius:6px 6px 0 0; }
+#sample-report .pc-name { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+#sample-report .pc-name h3 { font-size:1.2rem; letter-spacing:-.02em; }
+#sample-report .pc-name strong { font:400 2rem/1 var(--serif); letter-spacing:-.03em; white-space:nowrap; }
+#sample-report .pc-name strong small { font:500 .8rem var(--sans); color:var(--muted); letter-spacing:0; }
+#sample-report .pc-badge { display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:2px 7px; border-radius:3px; margin-bottom:6px; background:#ece8ea; color:#55474f; }
+#sample-report .pc.audit .pc-badge { background:var(--accent); color:#fff; }
+#sample-report .pc-q { margin-top:8px; font:400 1.15rem/1.25 var(--serif); letter-spacing:-.02em; }
+#sample-report .pc-q b { font-weight:400; color:var(--accent); }
+#sample-report .pc-viz { padding:14px 20px; border-bottom:1px solid var(--line); display:grid; gap:6px; }
+#sample-report .vz-row { display:grid; grid-template-columns:104px repeat(4,minmax(0,1fr)); gap:5px; align-items:center; font-size:.76rem; color:var(--muted); }
+#sample-report .vz-row > span:first-child { display:flex; align-items:center; gap:6px; white-space:nowrap; overflow:hidden; }
+#sample-report .vz-row .shop-logo { width:18px; height:18px; }
+#sample-report .vz-row i { display:block; height:18px; border-radius:3px; background:#efe6ea; }
+#sample-report .vz-row i.on { background:var(--ink); }
+#sample-report .vz-row i.you { background:var(--accent); }
+#sample-report .vz-row i.span4 { grid-column:span 4; }
+#sample-report .vz-row i.dot { width:18px; border-radius:50%; background:#b9a9b1; }
+#sample-report .vz-cap { display:grid; grid-template-columns:104px repeat(4,minmax(0,1fr)); gap:5px; font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+#sample-report .vz-cap span:first-child { visibility:hidden; }
+#sample-report .vz-note { font-size:.78rem; color:var(--muted); margin-top:4px; }
+#sample-report .pc-rows { list-style:none; margin:0; padding:0; }
+#sample-report .pc-rows li { display:grid; grid-template-columns:118px minmax(0,1fr); gap:10px; padding:9px 20px; border-top:1px solid var(--line); font-size:.9rem; }
+#sample-report .pc-rows li:first-child { border-top:0; }
+#sample-report .pc-rows li > span { color:var(--muted); font-size:.8rem; padding-top:2px; }
+#sample-report .pc-rows .no { color:var(--muted); }
+#sample-report .pc.audit .pc-rows b { color:var(--ink); }
+#sample-report .pc-best { margin-top:auto; padding:12px 20px 16px; border-top:1px solid var(--line); font-size:.86rem; }
+#sample-report .pc-best b { display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+#sample-report .pc.report .pc-best .you-have { display:inline-block; margin-top:6px; font-size:.78rem; font-weight:700; color:var(--green); }
+@media(max-width:760px) {
+  #sample-report .vs2-grid { grid-template-columns:1fr; }
+  #sample-report .vz-row, #sample-report .vz-cap { grid-template-columns:92px repeat(4,minmax(0,1fr)); }
+  #sample-report .vz-cap { font-size:.56rem; letter-spacing:0; }
+  #sample-report .pc-rows li { grid-template-columns:104px minmax(0,1fr); padding:9px 16px; }
+  #sample-report .pc-top, #sample-report .pc-viz, #sample-report .pc-best { padding-left:16px; padding-right:16px; }
+}
+
+#sample-report .pc-learn { padding:14px 20px 16px; border-bottom:1px solid var(--line); }
+#sample-report .pc-learn h4 { font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+#sample-report .pc.audit .pc-learn h4 { color:var(--accent); }
+#sample-report .pc-learn ul { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+#sample-report .pc-learn li { display:flex; gap:9px; align-items:flex-start; font-size:.92rem; line-height:1.4; }
+#sample-report .pc-learn li::before { content:""; flex:none; width:16px; height:16px; margin-top:2px; border-radius:50%; background:#b9a9b1; }
+#sample-report .pc.audit .pc-learn li::before { background:var(--accent); }
+#sample-report .pc-learn li.plus { color:var(--muted); font-size:.85rem; }
+#sample-report .pc.audit .pc-learn li.plus::before, #sample-report .pc-learn li.plus::before { background:transparent; border:1.5px solid var(--muted); width:13px; height:13px; }
+@media(max-width:760px) { #sample-report .pc-learn { padding:12px 16px 14px; } }
+
+#sample-report .pc-best { padding:18px 20px 20px; background:#efe6ea; border-top:0; border-radius:0 0 7px 7px; font:400 1.3rem/1.25 var(--serif); letter-spacing:-.02em; color:var(--ink); }
+#sample-report .pc-best b { display:flex; align-items:center; gap:7px; font:800 .78rem/1 var(--sans); letter-spacing:.1em; color:var(--ink); margin-bottom:8px; }
+#sample-report .pc-best b::before { content:"★"; font-size:1rem; letter-spacing:0; }
+#sample-report .pc.audit .pc-best { background:var(--accent); color:#fff; border-radius:0 0 6px 6px; }
+#sample-report .pc.audit .pc-best b { color:#fff; }
+#sample-report .pc.report .pc-best .you-have { font:700 .82rem var(--sans); letter-spacing:0; color:var(--green); margin-top:10px; }
+#sample-report .ca-intro { margin:34px 0 0; max-width:760px; }
+#sample-report .ca-intro .eyebrow { color:var(--accent); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; font-weight:750; }
+#sample-report .ca-intro h1 { font:400 clamp(2.1rem,4.4vw,3.4rem)/1.04 var(--serif); letter-spacing:-.04em; margin:8px 0 10px; }
+#sample-report .ca-intro p { color:var(--muted); font-size:1.05rem; }
+#sample-report .ca-divider { display:flex; align-items:center; gap:12px; margin:46px 0 0; color:var(--muted); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; font-weight:750; }
+#sample-report .ca-divider::after { content:""; flex:1; border-top:1px solid var(--line); }
+</style>
+<script src="https://app.codestroller.com/analytics.js" async></script>
+</head>
+<body>
+<div class="cs-site">
+<div id="sample-report">
+<header class="site-head"><div class="wrap head-row">
+  <a class="brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a>
+  <nav class="site-nav" aria-label="Main"><a href="/#features">What you get</a><a href="/#agents">AI agents</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav>
+  <a class="button accent head-cta" href="https://app.codestroller.com/stroll.html">Check my website</a>
+</div></header>
+<main class="wrap">
+<div class="ca-intro">
+  <p class="eyebrow">Sample · Competitive audit add-on</p>
+  <h1>How a florist stacks up against two rivals, page by page</h1>
+  <p>This is what a competitive audit looks like when it arrives. Larkspur &amp; Fern and both rivals are fictional demo shops. Order the audit for your own site from your Codestroll report: $399 one time, or $299 on Monthly and Agency.</p>
+</div>
+<section class="vs2" aria-labelledby="vs2-title">
+  <div class="vs2-h"><h2 id="vs2-title">Two ways to see your competition</h2><p>Your Codestroll finds where customers get stuck. The audit goes deeper on rivals.</p></div>
+  <div class="vs2-grid">
+    <article class="pc report">
+      <div class="pc-top"><span class="pc-badge">What you have now</span><div class="pc-name"><h3>Codestroll report</h3><strong>$49</strong></div><p class="pc-q">Answers: <b>where do my customers get stuck?</b></p></div>
+      <div class="pc-learn"><h4>What you’ll learn</h4><ul>
+<li>Where real customers get stuck on your site, and why</li>
+<li>Which three fixes will save the most orders</li>
+<li>Whether rivals answer your customers’ questions sooner</li>
+</ul></div>
+<div class="pc-viz" aria-hidden="true">
+<div class="vz-cap"><span></span><span style="grid-column:span 4">One visit, start to finish</span></div>
+<div class="vz-row"><span><span class="shop-logo brand-larkspur"></span>Your site</span><i class="you span4"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-bloom"></span>Rival 1</span><i class="dot"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-petal"></span>Rival 2</span><i class="dot"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-stem"></span>Rival 3</span><i class="dot"></i></div>
+<p class="vz-note">Your whole site, in depth. Each rival gets one quick try.</p></div>
+      <ul class="pc-rows"><li><span>Your site</span><div>Walked by 3 customers and an AI shopper, and graded</div></li><li><span>Competitors</span><div>3, chosen for you. One task each, notes only</div></li><li><span>Scoring</span><div>Only your site</div></li><li><span>Screenshots</span><div>Your worst moments, plus 3 ideas to borrow</div></li><li><span>Checked by</span><div>Automated</div></li><li><span>Ready in</span><div>About 30 minutes</div></li></ul>
+      <div class="pc-best"><b>Best for</b>Finding and fixing what blocks orders on your own site.<br><span class="you-have">✓ Included in your report</span></div>
+    </article>
+    <article class="pc audit">
+      <div class="pc-top"><span class="pc-badge">Add-on</span><div class="pc-name"><h3>Competitive audit</h3><strong>$399 <small>one time</small></strong></div><p class="pc-q">Answers: <b>how do I stack up against my rivals, page by page?</b></p></div>
+      <div class="pc-learn"><h4>What you’ll learn</h4><ul>
+<li class="plus">Everything from your Codestroll report, plus:</li>
+<li>Exactly how each rival beats you, page by page, and where you beat them</li>
+<li>Your score out of 50 next to theirs, so you know how far behind or ahead you are</li>
+<li>Which of their ideas are worth copying, and which to avoid</li>
+<li>The five changes that would close the gap fastest, in order</li>
+</ul></div>
+<div class="pc-viz" aria-hidden="true">
+<div class="vz-cap"><span></span><span>Home</span><span>Category</span><span>Product</span><span>Cart</span></div>
+<div class="vz-row"><span><span class="shop-logo brand-larkspur"></span>Your site</span><i class="you"></i><i class="you"></i><i class="you"></i><i class="you"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-bloom"></span>Rival 1</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-petal"></span>Rival 2</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<div class="vz-row"><span><span class="shop-logo brand-stem"></span>Your pick</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+<p class="vz-note">Every site, the same four pages, scored and compared side by side.</p></div>
+      <ul class="pc-rows"><li><span>Your site</span><div><b>Everything in the Codestroll report, plus:</b></div></li><li><span>Competitors</span><div><b>Up to 4, including your own pick.</b> Four key pages each</div></li><li><span>Scoring</span><div><b>Every site, on 10 usability principles</b> (score out of 50)</div></li><li><span>Screenshots</span><div><b>Every key page, side by side,</b> with numbered callouts</div></li><li><span>Checked by</span><div><b>A person on our team,</b> before it’s sent</div></li><li><span>Ready in</span><div><b>Within 2 business days</b></div></li></ul>
+      <div class="pc-best"><b>Best for</b>Planning a redesign, pitching changes to a team, or a crowded local market.</div>
+    </article>
+  </div>
+</section>
+<div class="ca-divider" id="audit">The sample audit</div>
+<header class="audit-mast">
+  <div>
+    <div class="eyebrow">Competitive audit · sample</div>
+    <h1>Larkspur &amp; Fern <em>vs.</em> two rivals</h1>
+    <div class="vs">
+      <span><span class="shop-logo brand-larkspur" aria-hidden="true"></span>Larkspur &amp; Fern <small>your site</small></span>
+      <span><span class="shop-logo brand-bloom" aria-hidden="true"></span>Bloom Street Flowers <small>picked by Codestroller</small></span>
+      <span><span class="shop-logo brand-petal" aria-hidden="true"></span>Petal &amp; Post <small>added by you</small></span>
+    </div>
+    <p style="margin-top:10px;color:var(--muted);font-size:.9rem">Walked December 8, 2026 · same goals, same day · four pages per site</p>
+  </div>
+  <div class="reviewed"><span class="seal" aria-hidden="true"></span><div><b>Reviewed by a person</b><span>Every score and callout was checked by the Codestroller team on December 9, before this audit was sent.</span></div></div>
+</header>
+
+<div class="totals">
+  <div class="tot you"><div class="tot-h"><span class="shop-logo brand-larkspur" aria-hidden="true"></span><div>Larkspur &amp; Fern<small>Your site</small></div></div><strong>26<small> / 50</small></strong><div class="bar"><i style="width:calc(26 / 50 * 100%)"></i></div></div>
+  <div class="tot"><div class="tot-h"><span class="shop-logo brand-bloom" aria-hidden="true"></span><div>Bloom Street Flowers<small>Picked by Codestroller</small></div></div><strong>41<small> / 50</small></strong><div class="bar"><i style="width:calc(41 / 50 * 100%)"></i></div></div>
+  <div class="tot"><div class="tot-h"><span class="shop-logo brand-petal" aria-hidden="true"></span><div>Petal &amp; Post<small>Added by you</small></div></div><strong>38<small> / 50</small></strong><div class="bar"><i style="width:calc(38 / 50 * 100%)"></i></div></div>
+</div>
+<div class="summary">
+  <div class="panel verdict-p"><span class="mini-label">Verdict</span><strong>You trail on the pages where people buy.</strong><p>Your range, card messages and wedding service beat both rivals. But nobody can see whether today’s delivery is still possible, and the cart loses what they chose.</p></div>
+  <div class="panel"><h3>Where you lead</h3><ul><li>Size, date and card message on the product page</li><li>The calmest, most on-brand look</li><li>A real wedding service (neither rival has one)</li></ul></div>
+  <div class="panel"><h3>Where you trail</h3><ul><li>Cart and checkout: 1 of 5, the lowest score here</li><li>Delivery cutoff and hours, hidden</li><li>No fast path: no filters, guest or express pay</li></ul></div>
+</div>
+
+<section class="report-section">
+  <h2>Heuristic analysis</h2>
+  <p class="intro">Each site scored 1 to 5 on Nielsen’s 10 usability heuristics, the standard checklist UX designers use. Scores come from what our customers actually ran into, not from a quick look.</p>
+  <div class="heur">
+    <div class="heur-head"><span>Principle</span><span><span class="shop-logo brand-larkspur" aria-label="Larkspur &amp; Fern"></span></span><span><span class="shop-logo brand-bloom" aria-label="Bloom Street Flowers"></span></span><span><span class="shop-logo brand-petal" aria-label="Petal &amp; Post"></span></span><span>What made the difference</span></div>
+    <ol class="heur" style="border:0;border-radius:0"><li><div class="h-name"><span class="h-n">1</span><div><b>Visibility of system status</b><span>Does the site show what’s happening?</span></div></div><span class="sc s2" aria-label="2 out of 5">2</span><span class="sc s5" aria-label="5 out of 5">5</span><span class="sc s4" aria-label="4 out of 5">4</span><p class="h-why">Your cart counter stays at 0 after adding. Bloom Street shows a live countdown.</p></li><li><div class="h-name"><span class="h-n">2</span><div><b>Match with the real world</b><span>Does it speak the customer’s language?</span></div></div><span class="sc s3" aria-label="3 out of 5">3</span><span class="sc s4" aria-label="4 out of 5">4</span><span class="sc s4" aria-label="4 out of 5">4</span><p class="h-why">“Call to order” and “From $55” leave people guessing what they’ll pay.</p></li><li><div class="h-name"><span class="h-n">3</span><div><b>User control and freedom</b><span>Can people change their mind easily?</span></div></div><span class="sc s3" aria-label="3 out of 5">3</span><span class="sc s4" aria-label="4 out of 5">4</span><span class="sc s3" aria-label="3 out of 5">3</span><p class="h-why">Bloom Street’s date buttons are easy to switch. Petal &amp; Post has no size choice.</p></li><li><div class="h-name"><span class="h-n">4</span><div><b>Consistency and standards</b><span>Do pages behave the same way?</span></div></div><span class="sc s3" aria-label="3 out of 5">3</span><span class="sc s4" aria-label="4 out of 5">4</span><span class="sc s4" aria-label="4 out of 5">4</span><p class="h-why">“From $55” on the shop, a fixed $85 on the product page.</p></li><li><div class="h-name"><span class="h-n">5</span><div><b>Error prevention</b><span>Does it stop mistakes before they happen?</span></div></div><span class="sc s2" aria-label="2 out of 5">2</span><span class="sc s4" aria-label="4 out of 5">4</span><span class="sc s4" aria-label="4 out of 5">4</span><p class="h-why">Your date box accepts today after the cutoff. The cart swapped the bouquet.</p></li><li><div class="h-name"><span class="h-n">6</span><div><b>Recognition rather than recall</b><span>Is the key info on screen when needed?</span></div></div><span class="sc s2" aria-label="2 out of 5">2</span><span class="sc s5" aria-label="5 out of 5">5</span><span class="sc s4" aria-label="4 out of 5">4</span><p class="h-why">Your 1pm cutoff is on the delivery page and in small print at checkout.</p></li><li><div class="h-name"><span class="h-n">7</span><div><b>Flexibility and efficiency</b><span>Is there a fast path for people in a hurry?</span></div></div><span class="sc s2" aria-label="2 out of 5">2</span><span class="sc s3" aria-label="3 out of 5">3</span><span class="sc s5" aria-label="5 out of 5">5</span><p class="h-why">Petal &amp; Post: express pay and guest checkout. Yours: nine required fields.</p></li><li><div class="h-name"><span class="h-n">8</span><div><b>Aesthetic and minimal design</b><span>Does design help, not hide, the content?</span></div></div><span class="sc s4" aria-label="4 out of 5">4</span><span class="sc s4" aria-label="4 out of 5">4</span><span class="sc s4" aria-label="4 out of 5">4</span><p class="h-why">Yours looks the calmest of the three. The hero just carries no information.</p></li><li><div class="h-name"><span class="h-n">9</span><div><b>Help people recover from errors</b><span>Are problems explained with a way out?</span></div></div><span class="sc s3" aria-label="3 out of 5">3</span><span class="sc s4" aria-label="4 out of 5">4</span><span class="sc s3" aria-label="3 out of 5">3</span><p class="h-why">“Sold out” offers nothing similar. Bloom Street suggests a swap.</p></li><li><div class="h-name"><span class="h-n">10</span><div><b>Help and documentation</b><span>Are answers easy to find?</span></div></div><span class="sc s2" aria-label="2 out of 5">2</span><span class="sc s4" aria-label="4 out of 5">4</span><span class="sc s3" aria-label="3 out of 5">3</span><p class="h-why">Delivery details live on a separate page, linked only from the footer.</p></li></ol>
+    <div class="heur-total"><span>Total out of 50</span><span>26</span><span>41</span><span>38</span><span></span></div>
+  </div>
+  <div class="score-key"><span><i style="background:var(--accent)"></i>1–2 Gets in the way</span><span><i style="background:#305d99"></i>3 Works, with effort</span><span><i style="background:#6a7c42"></i>4–5 Works well</span></div>
+</section>
+
+<section class="report-section">
+  <h2>Side-by-side walkthrough</h2>
+  <p class="intro">The same four pages on each site, captured the same day. Each number on a screenshot matches a note underneath it.</p>
+  <section class="wt-page" id="wt-home">
+<div class="wt-head"><div><span class="mini-label">Page 1 of 4</span><h3>Home page</h3></div><span class="wt-best">Best here: <b>Bloom Street</b></span></div>
+<p class="wt-verdict">Both rivals answer “can I get it today?” on the first screen. Yours sets a mood and leaves the answer two clicks away.</p>
+<div class="wt-grid"><figure class="wt-col you">
+<figcaption class="wt-site"><span class="shop-logo brand-larkspur" aria-hidden="true"></span><div><b>Larkspur &amp; Fern</b><span>Your site</span></div><span class="wt-score" title="Page score">2<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/lf-home.jpg" alt="Larkspur &amp; Fern home page with a large “Flowers for every moment” banner" width="1600" height="1200"><span class="bmk" style="left:0.3%;top:34.6%;width:99.3%;height:15.7%"></span><span class="bpin to-up" aria-hidden="true" style="left:49.9%;top:50.3%">1</span><span class="bmk" style="left:2%;top:13%;width:73.9%;height:5.4%"></span><span class="bpin to-left" aria-hidden="true" style="left:75.9%;top:15.7%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-gap">Gap</span><b>A mood, not an answer</b><span>The first screen says “Flowers for every moment”. No hours, no cutoff, no price.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-gap">Gap</span><b>No delivery in the menu</b><span>Delivery info is linked only from the footer. Derek never found it.</span></div></li></ol>
+</figure><figure class="wt-col">
+<figcaption class="wt-site"><span class="shop-logo brand-bloom" aria-hidden="true"></span><div><b>Bloom Street Flowers</b><span>Picked by Codestroller</span></div><span class="wt-score" title="Page score">5<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/bs-home.jpg" alt="Bloom Street home page with an “Open today” bar and the address in the header" width="1600" height="1200"><span class="bmk" style="left:0.3%;top:0.3%;width:99.3%;height:9%"></span><span class="bpin to-up" aria-hidden="true" style="left:59.9%;top:9.3%">1</span><span class="bmk" style="left:68.3%;top:11.2%;width:27.2%;height:8.3%"></span><span class="bpin to-up" aria-hidden="true" style="left:81.9%;top:19.5%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-borrow">Worth borrowing</span><b>Open today, across the top</b><span>Hours and the 2pm same-day cutoff sit above everything else.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-borrow">Worth borrowing</span><b>The address in the header</b><span>12 Bloom Street, with a map link, on every page.</span></div></li></ol>
+</figure><figure class="wt-col">
+<figcaption class="wt-site"><span class="shop-logo brand-petal" aria-hidden="true"></span><div><b>Petal &amp; Post</b><span>Added by you</span></div><span class="wt-score" title="Page score">4<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/pp-home.jpg" alt="Petal &amp; Post home page with an “Order by 2pm” box above priced bouquets" width="1600" height="1200"><span class="bmk" style="left:4.5%;top:18%;width:91%;height:12.3%"></span><span class="bpin to-up" aria-hidden="true" style="left:50.0%;top:30.3%">1</span><span class="bmk" style="left:18.7%;top:69.8%;width:12.8%;height:10.3%"></span><span class="bpin to-up" aria-hidden="true" style="left:25.1%;top:80.1%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-borrow">Worth borrowing</span><b>Cutoff and fee before the bouquets</b><span>“Order by 2pm for delivery today” and $12 citywide, before you scroll.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-borrow">Worth borrowing</span><b>Add to cart from the home page</b><span>Every bouquet shows a price and a button. One click to buy.</span></div></li></ol>
+</figure></div>
+</section><section class="wt-page" id="wt-category">
+<div class="wt-head"><div><span class="mini-label">Page 2 of 4</span><h3>Shop (category) page</h3></div><span class="wt-best">Best here: <b>Bloom Street</b></span></div>
+<p class="wt-verdict">Bloom Street lets people narrow to “delivers today”. Your shop grid has no filters and three of six bouquets can’t be bought online.</p>
+<div class="wt-grid"><figure class="wt-col you">
+<figcaption class="wt-site"><span class="shop-logo brand-larkspur" aria-hidden="true"></span><div><b>Larkspur &amp; Fern</b><span>Your site</span></div><span class="wt-score" title="Page score">2<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/lf-shop.jpg" alt="Larkspur &amp; Fern shop page with a title and a grid of six bouquets" width="1600" height="1200"><span class="bmk" style="left:0.3%;top:1.2%;width:99.3%;height:23.1%"></span><span class="bpin to-up" aria-hidden="true" style="left:49.9%;top:24.3%">1</span><span class="bmk" style="left:78.8%;top:79%;width:7.9%;height:4.3%"></span><span class="bpin to-left" aria-hidden="true" style="left:86.7%;top:81.2%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-gap">Gap</span><b>No way to narrow it down</b><span>No filter for delivery today, price or occasion, and no sort.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-gap">Gap</span><b>Dead ends in the grid</b><span>Three of six are “Sold out” or “Call to order”, with nothing suggested instead.</span></div></li></ol>
+</figure><figure class="wt-col">
+<figcaption class="wt-site"><span class="shop-logo brand-bloom" aria-hidden="true"></span><div><b>Bloom Street Flowers</b><span>Picked by Codestroller</span></div><span class="wt-score" title="Page score">5<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/bs-shop.jpg" alt="Bloom Street shop page with filter chips and “Delivers today” tags" width="1600" height="1200"><span class="bmk" style="left:0.3%;top:18.1%;width:99.3%;height:10.7%"></span><span class="bpin to-down" aria-hidden="true" style="left:59.9%;top:18.1%">1</span><span class="bmk" style="left:6.4%;top:56.6%;width:13%;height:4.7%"></span><span class="bpin to-left" aria-hidden="true" style="left:19.4%;top:59.0%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-borrow">Worth borrowing</span><b>Filters that match the job</b><span>“Delivers today”, “Under $60” and occasions, plus sort by price.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-borrow">Worth borrowing</span><b>“Delivers today” on every card</b><span>You know before you click into a bouquet.</span></div></li></ol>
+</figure><figure class="wt-col">
+<figcaption class="wt-site"><span class="shop-logo brand-petal" aria-hidden="true"></span><div><b>Petal &amp; Post</b><span>Added by you</span></div><span class="wt-score" title="Page score">3<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/pp-shop.jpg" alt="Petal &amp; Post shop page with six bouquets, each with Add to cart" width="1600" height="1200"><span class="bmk" style="left:0.3%;top:22%;width:99.3%;height:68.3%"></span><span class="bpin to-down" aria-hidden="true" style="left:84.7%;top:22.0%">1</span><span class="bmk" style="left:26.7%;top:16.7%;width:20.1%;height:4.2%"></span><span class="bpin to-left" aria-hidden="true" style="left:46.8%;top:18.8%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-borrow">Worth borrowing</span><b>Add to cart on every card</b><span>Fast for people who already know what they want.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-avoid">Don’t copy</span><b>24 bouquets, no filters</b><span>Fine at this size. It gets hard to scan past about 30.</span></div></li></ol>
+</figure></div>
+</section><section class="wt-page" id="wt-product">
+<div class="wt-head"><div><span class="mini-label">Page 3 of 4</span><h3>Product page</h3></div><span class="wt-best">Best here: <b>Bloom Street</b></span></div>
+<p class="wt-verdict">Yours has the best options (size, date, card message), but nothing says whether today is still possible or what delivery costs.</p>
+<div class="wt-grid"><figure class="wt-col you">
+<figcaption class="wt-site"><span class="shop-logo brand-larkspur" aria-hidden="true"></span><div><b>Larkspur &amp; Fern</b><span>Your site</span></div><span class="wt-score" title="Page score">3<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/lf-product.jpg" alt="Larkspur &amp; Fern Peony Garden page with price, size menu and a blank date box" width="1600" height="1200"><span class="bmk" style="left:52%;top:18.6%;width:46%;height:6.7%"></span><span class="bpin to-right" aria-hidden="true" style="left:52.0%;top:22.0%">1</span><span class="bmk" style="left:52%;top:59.2%;width:46%;height:8.2%"></span><span class="bpin to-right" aria-hidden="true" style="left:52.0%;top:63.3%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-gap">Gap</span><b>A price, but no delivery cost or cutoff</b><span>$85, with no word on the $15 fee or the 1pm cutoff.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-lead">You lead</span><b>Size, date and card message in one place</b><span>Better than Petal &amp; Post. Just tell people which dates still work.</span></div></li></ol>
+</figure><figure class="wt-col">
+<figcaption class="wt-site"><span class="shop-logo brand-bloom" aria-hidden="true"></span><div><b>Bloom Street Flowers</b><span>Picked by Codestroller</span></div><span class="wt-score" title="Page score">5<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/bs-product.jpg" alt="Bloom Street product page with a countdown and Today, Tomorrow, Pick a date buttons" width="1600" height="1200"><span class="bmk" style="left:49.6%;top:37.5%;width:45.9%;height:7.7%"></span><span class="bpin to-right" aria-hidden="true" style="left:49.6%;top:41.4%">1</span><span class="bmk" style="left:49.6%;top:49.6%;width:35.3%;height:6.7%"></span><span class="bpin to-right" aria-hidden="true" style="left:49.6%;top:53.0%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-borrow">Worth borrowing</span><b>A live countdown</b><span>“Order in the next 2h 14m for delivery today”.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-borrow">Worth borrowing</span><b>Today, preselected</b><span>The date is three buttons, and today is the default while it’s still possible.</span></div></li></ol>
+</figure><figure class="wt-col">
+<figcaption class="wt-site"><span class="shop-logo brand-petal" aria-hidden="true"></span><div><b>Petal &amp; Post</b><span>Added by you</span></div><span class="wt-score" title="Page score">3<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/pp-product.jpg" alt="Petal &amp; Post product page with one size and a photo promise badge" width="1600" height="1200"><span class="bmk" style="left:49.6%;top:39.3%;width:45.9%;height:4%"></span><span class="bpin to-right" aria-hidden="true" style="left:49.6%;top:41.3%">1</span><span class="bmk" style="left:6.3%;top:58.8%;width:32.2%;height:5.8%"></span><span class="bpin to-left" aria-hidden="true" style="left:38.5%;top:61.7%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-lead">You lead</span><b>One size, message after payment</b><span>No size choice, and the card message comes after you pay. You do this better.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-borrow">Worth borrowing</span><b>A photo before it leaves</b><span>Answers “will it really look like this?” right on the picture.</span></div></li></ol>
+</figure></div>
+</section><section class="wt-page" id="wt-cart">
+<div class="wt-head"><div><span class="mini-label">Page 4 of 4</span><h3>Cart and checkout</h3></div><span class="wt-best">Best here: <b>Petal &amp; Post</b></span></div>
+<p class="wt-verdict">This is where you lose orders. Your cart showed a different bouquet from the one chosen, then asks for nine required fields.</p>
+<div class="wt-grid"><figure class="wt-col you">
+<figcaption class="wt-site"><span class="shop-logo brand-larkspur" aria-hidden="true"></span><div><b>Larkspur &amp; Fern</b><span>Your site</span></div><span class="wt-score" title="Page score">1<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/lf-cart.jpg" alt="Larkspur &amp; Fern cart showing Seasonal Market Bouquet and a long checkout form" width="1600" height="1200"><span class="bmk" style="left:9.5%;top:38.8%;width:81%;height:5.3%"></span><span class="bpin to-right" aria-hidden="true" style="left:9.5%;top:41.4%">1</span><span class="bmk" style="left:9.5%;top:60.8%;width:81%;height:38.5%"></span><span class="bpin to-right" aria-hidden="true" style="left:9.5%;top:80.0%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-critical">Fix first</span><b>The wrong bouquet</b><span>Derek added Peony Garden. The cart showed the Seasonal Market Bouquet.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-gap">Gap</span><b>Nine required fields</b><span>Including “How did you hear about us?”. No guest or express pay.</span></div></li></ol>
+</figure><figure class="wt-col">
+<figcaption class="wt-site"><span class="shop-logo brand-bloom" aria-hidden="true"></span><div><b>Bloom Street Flowers</b><span>Picked by Codestroller</span></div><span class="wt-score" title="Page score">3<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/bs-cart.jpg" alt="Bloom Street cart with the bouquet, delivery day and card message, and an account form" width="1600" height="1200"><span class="bmk" style="left:4.5%;top:29.6%;width:49.8%;height:17.3%"></span><span class="bpin to-up" aria-hidden="true" style="left:29.4%;top:46.9%">1</span><span class="bmk" style="left:59.4%;top:35.1%;width:33.8%;height:10.3%"></span><span class="bpin to-right" aria-hidden="true" style="left:59.4%;top:40.2%">2</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-borrow">Worth borrowing</span><b>Everything confirmed in one line</b><span>Bouquet, delivery day and card message, together.</span></div></li><li><span class="bnum" aria-hidden="true">2</span><div><span class="tag t-avoid">Don’t copy</span><b>An account before you can pay</b><span>Email, password, confirm. The one place Bloom Street slows people down.</span></div></li></ol>
+</figure><figure class="wt-col">
+<figcaption class="wt-site"><span class="shop-logo brand-petal" aria-hidden="true"></span><div><b>Petal &amp; Post</b><span>Added by you</span></div><span class="wt-score" title="Page score">5<small>/5</small></span></figcaption>
+<div class="borrow-shot"><img src="/assets/audit/pp-cart.jpg" alt="Petal &amp; Post cart with Express pay and Check out as guest" width="1600" height="1200"><span class="bmk" style="left:59.4%;top:28.3%;width:33.8%;height:16.7%"></span><span class="bpin to-up" aria-hidden="true" style="left:76.3%;top:45.0%">1</span></div>
+<ol class="bd-legend"><li><span class="bnum" aria-hidden="true">1</span><div><span class="tag t-borrow">Worth borrowing</span><b>Express pay and guest checkout</b><span>Two buttons, no account. The fastest checkout of the three.</span></div></li></ol>
+</figure></div>
+</section>
+</section>
+
+<section class="report-section">
+  <h2>Your top five changes</h2>
+  <p class="intro">Ranked by how many orders they’d save, with where each idea came from.</p>
+  <ol class="borrow5"><li><span class="bnum">1</span><div><b>Fix the cart so it keeps the bouquet that was chosen</b><span>From: Your own bug</span></div><span class="pill">Effort: Small</span><span class="pill imp-critical">Impact: Critical</span></li><li><span class="bnum">2</span><div><b>Put today’s hours, the 1pm cutoff and the delivery fee across the top</b><span>From: Bloom Street, Petal &amp; Post</span></div><span class="pill">Effort: Small</span><span class="pill imp-high">Impact: High</span></li><li><span class="bnum">3</span><div><b>Show delivery dates as Today / Tomorrow buttons with a countdown</b><span>From: Bloom Street</span></div><span class="pill">Effort: Medium</span><span class="pill imp-high">Impact: High</span></li><li><span class="bnum">4</span><div><b>Add guest checkout and express pay; make “How did you hear” optional</b><span>From: Petal &amp; Post</span></div><span class="pill">Effort: Medium</span><span class="pill imp-high">Impact: High</span></li><li><span class="bnum">5</span><div><b>Add a “Delivers today” filter and tag to the shop grid</b><span>From: Bloom Street</span></div><span class="pill">Effort: Medium</span><span class="pill imp-medium">Impact: Medium</span></li></ol>
+  <div class="review-note"><span class="seal" aria-hidden="true"></span><div><p><b>From your reviewer</b></p><p>We changed one automated call before sending this. The AI scored Petal &amp; Post’s single-size product page as a strength (“fewer choices, faster”). For a florist, size and a card message matter to buyers, so we marked it as a place where you lead instead.</p><p class="sig">Codestroller review team · December 9, 2026</p></div></div>
+</section>
+
+<div class="closing"><h2>Start with a Codestroll, then add the audit from your report.</h2><a class="button accent" href="https://app.codestroller.com/stroll.html">Check my website</a></div>
+</main>
+<footer class="wrap footer">
+  <a class="brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a>
+  <p>Larkspur &amp; Fern and its competitors are fictional demo shops.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

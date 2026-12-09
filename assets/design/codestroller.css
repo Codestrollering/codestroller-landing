@@ -494,6 +494,12 @@ html { scroll-padding-top:50px; }
 #home .process-list p { max-width:33ch; color:var(--muted); font-size:.92rem; }
 #home .pricing-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
 #home .pricing-card { display:flex; flex-direction:column; min-width:0; padding:16px; border:1px solid var(--line); border-radius:7px; background:var(--white); }
+#home .addon-band { display:flex; align-items:center; justify-content:space-between; gap:22px; margin-top:13px; padding:18px 20px; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:7px; background:var(--soft); }
+#home .addon-eyebrow { margin:0; color:var(--accent); font-size:.72rem; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+#home .addon-band h3 { margin:4px 0 6px; }
+#home .addon-price { margin-left:8px; color:var(--muted); font-size:.85rem; font-weight:600; }
+#home .addon-text p:last-child { margin:0; color:var(--muted); font-size:.92rem; max-width:760px; }
+@media (max-width:700px) { #home .addon-band { flex-direction:column; align-items:flex-start; } #home .addon-price { display:block; margin:2px 0 0; } }
 #home .plan-heading { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 7px; }
 #home .plan-recommended { color:#ffc8e5; font-size:.65rem; font-weight:750; letter-spacing:.04em; text-transform:uppercase; }
 #home .plan-description { font-size:.9rem; color:var(--muted); line-height:1.4; margin:7px 0 10px; min-block-size:2.8em; }
