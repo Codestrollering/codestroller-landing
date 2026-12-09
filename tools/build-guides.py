@@ -3,31 +3,21 @@ ROOT = sys.argv[1]
 HEAD_ASSETS = '''<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/design/legacy.css">
 <script src="/assets/theme.js" defer></script>
 <script src="https://app.codestroller.com/analytics.js" async></script>'''
 HEADER = open(os.path.join(ROOT,'404.html')).read().split('<header',1)[1].split('</header>',1)[0]
 HEADER = '<header' + HEADER + '</header>'
-FOOTER = '''<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a class="brand" href="/"><img src="/assets/logo.svg" alt="Codestroller" width="181" height="32"></a>
-        <p>Website checks for small businesses, done by the customers who matter to them.</p>
-      </div>
-      <nav class="foot-col" aria-label="Product"><strong>Product</strong><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav>
-      <nav class="foot-col" aria-label="Guides"><strong>Guides</strong>{guides}</nav>
-      <nav class="foot-col" aria-label="Help"><strong>Help</strong><a href="/#faq">Questions</a><a href="/#contact">Contact us</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
-    </div>
-    <div class="foot-base">
-      <span>© <span class="year">2026</span> <img class="sift-logo" src="/assets/logo-siftlab.svg" alt="Sift:lab" width="58" height="14">. All rights reserved.</span>
-      <span>We visit sites the way a customer would, and never change them.</span>
-    </div>
+FOOTER = '''<footer class="cs-foot">
+  <div class="foot-row"><a class="cs-brand" href="/" aria-label="Codestroller home"><span class="compass" aria-hidden="true"></span>codestroller</a><nav aria-label="Footer"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/sample-report">Sample report</a></nav></div>
+  <div class="foot-more">
+    <nav aria-label="Guides"><strong>Guides</strong>{guides}</nav>
+    <nav aria-label="Help"><strong>Help</strong><a href="/#faq">Questions</a><a href="/#contact">Contact us</a><a href="https://app.codestroller.com/login.html">Sign in</a></nav>
+    <div><strong>About</strong><p>Website checks for small businesses, done by the customers who matter to them. We visit sites the way a customer would, and never change them.</p></div>
   </div>
+  <div class="foot-base"><span>© <span class="year">2026</span> <img class="sift-logo" src="/assets/logo-siftlab.svg" alt="Sift:lab" width="58" height="14">. All rights reserved.</span></div>
 </footer>'''
 
 GUIDES = json.load(open(sys.argv[2]))
@@ -74,8 +64,8 @@ for g in GUIDES:
     <div class="faq">{faq_html}</div>
     <div class="guide-cta">
       <p><strong>See it on your own site.</strong> The first check is free, takes about 15 minutes and installs nothing.</p>
-      <a class="btn btn-ink" href="https://app.codestroller.com/stroll.html" data-track="guide_cta">Check my website</a>
-      <a class="btn btn-line" href="/sample-report">See a sample report</a>
+      <a class="button accent" href="https://app.codestroller.com/stroll.html" data-track="guide_cta">Check my website</a>
+      <a class="button" href="/sample-report">See a sample report</a>
     </div>
   </article>
 </main>

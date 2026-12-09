@@ -1,50 +1,10 @@
 /* The original long sample report (/sample-report-original) in the Dec 2026 design.
-   Loaded after site.css + theme.css: it remaps their tokens to plum / magenta / paper
-   and overrides the forest-and-lemongrass rules, so the page matches codestroller.com
-   and /sample-report without rewriting its markup. */
-:root {
-  --page: #fffdfa; --paper: #fcf8f4; --ink: #271323; --text-2: #4a3944; --muted: #665760;
-  --hair: #d9ced1; --edge: #e9dfe2; --action: #271323; --on-action: #ffffff;
-  --inverse: #271323; --on-inverse: #fff9fb; --walk: #aa0858; --walk-on-dark: #f6d5e5;
-  --lemon: #f8e9ee; --olive: #665760; --forest: #271323; --fail: #a40950;
-  --accent: #aa0858; --accent-dark: #8e0648; --soft: #f8e9ee; --green: #266448; --green-soft: #e5efe8;
-  --plum-band: #591537; --on-plum: #f6d5e5;
-  --grade-ab: #6a7c42; --grade-cd: #305d99; --grade-f: #a40950;
-  --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
-  --display: var(--sans); --read: var(--sans); --mono: var(--sans); --wordmark: var(--sans);
-  --lift: 0 0 0 1px var(--hair);
-  --lift-high: 0 0 0 1px var(--hair), 0 12px 40px -28px rgba(39,19,35,.35);
-}
-html, body { background: var(--paper); }
-body { color: var(--ink); font: 500 1rem/1.55 var(--sans); }
-::selection { background: var(--soft); color: var(--ink); }
-a { color: var(--accent); text-underline-offset: .22em; }
-a:hover { color: var(--accent-dark); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+   Loaded after legacy.css (tokens, header, footer, buttons); these rules restyle the
+   report's own parts without rewriting its markup. */
 
-/* ---- header: same as /sample-report ---- */
-.cs-head { border-bottom: 1px solid var(--hair); background: var(--paper); }
-.cs-head .head-row, .cs-foot .foot-row { width: min(1120px, calc(100% - 80px)); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.cs-head .head-row { min-height: 65px; }
-.cs-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font: 800 1.32rem/1 var(--sans); letter-spacing: -.06em; }
-.cs-brand:hover { color: var(--ink); }
-.compass { width: 29px; height: 29px; flex: none; position: relative; display: inline-grid; place-items: center; }
-.compass::before { content: ""; width: 20px; height: 20px; position: absolute; border: 1px solid var(--accent); border-radius: 50%; }
-.compass::after { content: ""; position: absolute; inset: 0; background: var(--accent); clip-path: polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%); }
-.head-actions { display: flex; align-items: center; gap: 20px; }
-.head-actions a { white-space: nowrap; }
-.head-actions > a:not(.button) { color: var(--ink); }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: .55rem .85rem; border: 1px solid var(--ink); border-radius: 6px; background: transparent; color: var(--ink); font: 700 .875rem/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
-.button:hover { background: #f3eaf0; color: var(--ink); }
-.button.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-.button.accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
 @media (max-width: 700px) { .head-actions a[href="#handoff"] { display: none; } }
 
 /* ---- type ---- */
-h1, h2, h3, h4 { font-family: var(--sans); color: var(--ink); }
-h2 { font-weight: 760; letter-spacing: -.05em; line-height: 1.08; }
-h3 { font-weight: 700; letter-spacing: -.03em; }
 .band h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin-top: 6px; }
 .r-hero h1 { font: 400 clamp(2.5rem, 5.4vw, 4.4rem)/1 var(--serif); letter-spacing: -.055em; }
 .part-intro, .lede { color: var(--muted); }
@@ -70,13 +30,6 @@ main, main:has(> .sheet) { background: var(--paper) !important; padding: 0 0 56p
 .r-photo figcaption { border-radius: 6px 0 6px 0; }
 .r-hero .parts-nav { border-top: 1px solid var(--hair); }
 
-/* ---- buttons from the old theme ---- */
-.btn { font-family: var(--sans) !important; font-size: .875rem !important; font-weight: 700 !important; border-radius: 6px; min-height: 40px; }
-.btn-ink { color: #fff !important; } .btn-ink::before { background: var(--accent) !important; } .btn-ink:hover::before { background: var(--accent-dark) !important; }
-.btn-line { color: var(--ink) !important; } .btn-line::before { box-shadow: inset 0 0 0 1px var(--ink) !important; } .btn-line:hover::before { background: #f3eaf0 !important; }
-.btn-paper { color: #fff !important; } .btn-paper::before { background: var(--accent) !important; } .btn-paper:hover::before { background: var(--accent-dark) !important; }
-.btn-line-inverse { color: var(--ink) !important; } .btn-line-inverse::before { box-shadow: inset 0 0 0 1px var(--ink) !important; } .btn-line-inverse:hover::before { background: #fff !important; }
-.r-share-status, .prompt-status { color: var(--green) !important; }
 
 /* ---- cards: hairline border, 6px corners, white ---- */
 .r-person, .visit, .way, .keep > div, .serves, .compare, .borrow-card, .race, .prompt-box, .top-fixes li, .wire2 { background: var(--page); border-radius: 6px !important; box-shadow: 0 0 0 1px var(--hair) !important; }
@@ -193,14 +146,6 @@ main > .closing { margin: 40px auto 0 !important; width: min(1120px, calc(100% -
 main > .closing .wrap { max-width: none; padding: 0; }
 main > .closing h2 { font-size: clamp(1.5rem, 2.6vw, 2rem) !important; color: var(--ink) !important; }
 main > .closing h2 span:last-child { color: var(--accent) !important; }
-.cs-foot { padding: 0 0 28px; }
-.cs-foot .foot-row { padding: 15px 0; border-top: 1px solid var(--hair); flex-wrap: wrap; }
-.cs-foot nav { display: flex; flex-wrap: wrap; gap: 8px 21px; }
-.cs-foot nav a { color: var(--ink); text-decoration: none; font-size: .91rem; }
-.cs-foot nav a:hover { color: var(--accent); }
-.cs-foot .foot-base { width: min(1120px, calc(100% - 80px)); margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-top: 14px; border-top: 1px solid var(--hair); color: var(--muted); font-size: .82rem; }
-.cs-foot .foot-base { margin-top: 0 !important; font-family: var(--sans) !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important; font-size: .82rem !important; }
-.cs-foot .foot-base img { display: inline-block; vertical-align: -2px; }
 
 /* ---- dialog ---- */
 .lead-dialog h2 { font-family: var(--sans) !important; font-weight: 760 !important; letter-spacing: -.04em !important; }
