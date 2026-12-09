@@ -73,7 +73,18 @@
 :is(#home, #sample-report) .cmp-cards .cmp-actions { display:flex; align-items:center; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:14px; }
 :is(#home, #sample-report) .cmp-cards .cmp-actions span { color:var(--muted); font-size:.85rem; flex-basis:100%; text-align:right; }
 @media (max-width:700px) { :is(#home, #sample-report) .cmp-cards .cmp-actions { justify-content:flex-start; } :is(#home, #sample-report) .cmp-cards .cmp-actions span { text-align:left; } }
-#sample-report .bd-audit { margin-top:22px; padding-top:20px; border-top:1px solid var(--line); }
-#sample-report .bd-audit .cmp-kicker { font-size:.8rem; }
-#sample-report .bd-audit .vs2-h h2 { font-size:1.6rem; }
+/* The offer sits in its own tinted band, cut off from the dialog content above */
+#sample-report .bd-audit { margin:30px -20px -22px; padding:28px 20px 26px; background:#f6ebf0; border-top:5px solid var(--accent); }
+#sample-report .bd-audit .cmp-big { font:400 clamp(1.9rem,6.4vw,2.9rem)/1.05 var(--serif); letter-spacing:-.04em; color:var(--ink); margin:0 0 6px; overflow-wrap:anywhere; }
+#sample-report .bd-audit .vs2 { margin-top:10px; }
+#sample-report .bd-audit .cmp-sub { font:400 1.05rem/1.3 var(--serif); letter-spacing:-.01em; margin:0; }
+#sample-report .bd-audit .vs2-h p { max-width:60ch; }
+#sample-report .bd-audit .pc, #sample-report .bd-audit .pc-viz, #sample-report .bd-audit .pc-rows, #sample-report .bd-audit .pc-learn { min-width:0; }
 @media (max-width:900px) { #sample-report .bd-audit .vs2-grid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:520px) {
+  #sample-report .bd-audit { margin:26px -20px -22px; padding:24px 16px 24px; }
+  #sample-report .bd-audit .pc-name strong { font-size:1.6rem; }
+  #sample-report .bd-audit .pc-q { font-size:1.05rem; }
+  #sample-report .bd-audit .pc-best { font-size:1.15rem; }
+  #sample-report .bd-audit .cmp-actions .button { width:100%; text-align:center; }
+}
