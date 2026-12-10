@@ -254,3 +254,16 @@ dialog.addEventListener('close', () => trigger.focus({preventScroll:true}));
 })();
 
   document.querySelectorAll('.year').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
+// Phones: once the check form scrolls out of view, a bottom button takes visitors back to it.
+(() => {
+  const form = document.getElementById('hero-check');
+  const bar = document.getElementById('sticky-check');
+  if (!form || !bar || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => { bar.hidden = e.isIntersecting; }).observe(form);
+  bar.addEventListener('click', ev => {
+    ev.preventDefault();
+    form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => document.getElementById('hero-url').focus({ preventScroll: true }), 400);
+  });
+})();
