@@ -48,11 +48,13 @@
 </header>
 <main class="wrap">
   <div class="hero">
-    <div><h1><span>See where</span> <span>your customers</span> <span>get stuck.</span></h1><p><button class="hero-explainer" id="show-simulated-customer" type="button" aria-haspopup="dialog" aria-controls="simulated-customer-dialog">Three simulated customers and an AI shopping agent try your site.</button></p>
-      <form action="https://app.codestroller.com/stroll.html" method="get">
-        <input aria-label="Website address" name="url" autocomplete="url" type="text" inputmode="url" required placeholder="yourwebsite.com">
-        <button class="button" type="submit" data-track="hero_check_submitted">Check my website</button>
+    <div><h1><span>See where</span> <span>your customers</span> <span>get stuck.</span></h1>
+      <form id="hero-check" action="https://app.codestroller.com/stroll.html" method="get">
+        <label class="hero-label" for="hero-url">Your website address</label>
+        <input id="hero-url" name="url" autocomplete="url" type="text" inputmode="url" required placeholder="yourwebsite.com">
+        <button class="button" type="submit" data-track="hero_check_submitted">Check my website free</button>
       </form><ul class="first-check promise-line"><li>First check free</li><li>Results in about 15 minutes</li><li>$49 for the full report</li><li>We never change your site</li></ul>
+      <p><button class="hero-explainer" id="show-simulated-customer" type="button" aria-haspopup="dialog" aria-controls="simulated-customer-dialog">Three simulated customers and an AI shopping agent try your site.</button></p>
     </div>
     <div class="hero-art">
       <ol class="hero-map" aria-label="Example customer journey" role="list">
@@ -294,6 +296,7 @@
   </section>
   <section class="closing"><h2>Ready to check your site?</h2><a class="button" href="https://app.codestroller.com/stroll.html">Check my website</a></section>
 </main>
+<a class="sticky-check" id="sticky-check" href="#hero-check" hidden>Check my website free</a>
 <footer class="wrap">
   <div class="footer"><a class="wordmark" href="#top"><span class="compass" aria-hidden="true"></span>codestroller</a><nav aria-label="Footer"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="/sample-report">Sample report</a><a href="/sample-competitive-audit">Sample competitive audit</a></nav></div>
   <div class="footer-more">

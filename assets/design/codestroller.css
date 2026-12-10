@@ -909,3 +909,15 @@ html:has(.borrow-dialog[open]) { overflow:hidden; }
 @media(max-width:350px) { #sample-report .site-nav a { font-size:.78rem; } }
 @media print { #sample-report .site-nav, #sample-report .head-cta { display:none; } }
 @media(max-width:560px) { #sample-report .head-cta { grid-column:2; grid-row:1; } #sample-report .site-nav { grid-row:2; } }
+
+/* Home check form: one labelled field, big enough to thumb, and a bottom bar once it scrolls away on phones. */
+#home .hero form { flex-wrap:wrap; }
+#home .hero .hero-label { flex:0 0 100%; font-weight:750; margin-bottom:6px; }
+#home .hero .hero-explainer { margin-top:6px; }
+.sticky-check { display:none; }
+@media(max-width:700px) {
+  #home .hero input { min-height:56px; font-size:1.125rem; padding:8px 14px; }
+  #home .hero .button { min-height:56px; font-size:1.125rem; }
+  #home .hero form { width:100%; }
+  .sticky-check:not([hidden]) { display:flex; position:fixed; z-index:30; left:12px; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); min-height:52px; align-items:center; justify-content:center; border-radius:8px; background:#aa0858; color:#fff; font-weight:750; text-decoration:none; box-shadow:0 8px 24px rgba(40,10,30,.35); }
+}
