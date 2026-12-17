@@ -27,7 +27,7 @@ for g in GUIDES:
     url = f'https://codestroller.com/guides/{g["slug"]}'
     faq = {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in g["faq"]]}
     art = {"@type":"Article","headline":g["h1"],"description":g["desc"],"url":url,"mainEntityOfPage":url,
-           "datePublished":"2026-12-07","dateModified":"2026-12-07","image":"https://codestroller.com/assets/og-image.jpg",
+           "datePublished":"2026-12-07","dateModified":"2026-12-07","image":"https://codestroller.com/assets/og-image-dec2026.jpg",
            "author":{"@type":"Organization","name":"Codestroller","url":"https://codestroller.com/"},
            "publisher":{"@type":"Organization","name":"Codestroller","logo":{"@type":"ImageObject","url":"https://codestroller.com/assets/mark-512.png"}}}
     ld = json.dumps({"@context":"https://schema.org","@graph":[art,faq]}, ensure_ascii=False)
@@ -45,7 +45,7 @@ for g in GUIDES:
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{html.escape(g["h1"])}">
 <meta property="og:description" content="{html.escape(g["desc"])}">
-<meta property="og:image" content="https://codestroller.com/assets/og-image.jpg">
+<meta property="og:image" content="https://codestroller.com/assets/og-image-dec2026.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {HEAD_ASSETS}
 <script type="application/ld+json">
