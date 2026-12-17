@@ -587,6 +587,19 @@ img[src$="/agent-ai.svg"] { border-radius: 50%; background: none !important; asp
 /* footer credit */
 .sift-logo { display: inline-block; height: .95em; width: auto; vertical-align: -0.12em; margin-left: .2em; }
 
+/* ---- privacy and terms pages ---- */
+.legal { padding: 56px 0 80px; }
+.legal .wrap { display: block; max-width: 720px; font-family: var(--display); }
+.legal h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); margin: 8px 0 16px; }
+.legal h2 { font-size: 1.5rem; margin: 40px 0 10px; }
+.legal p, .legal li { font-size: 1.0625rem; line-height: 1.6; color: var(--text-2); }
+.legal ul { padding-left: 1.2em; display: grid; gap: 8px; }
+.legal strong { color: var(--ink); }
+.legal-k { font-family: var(--mono); font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.legal-lede { font-size: 1.25rem !important; }
+.legal mark { background: var(--lemon); color: var(--ink); padding: 0 4px; border-radius: 3px; }
+.legal + .site-foot .foot-base a { color: inherit; }
+@media (max-width: 560px) { .legal { padding: 32px 0 56px; } .legal .wrap { padding: 0 16px; } }
 /* ---- hero, URL first (2026-12-04): one big field, then the stroll ----
    Three customers and the AI shopper walk a wireframe of the sample florist,
    stuck points pop up in magenta, and it ends on the promise verdict. 11s loop;
